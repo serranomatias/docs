@@ -23,9 +23,11 @@ This endpoint allows you to retrieve a specific contact using different types of
 
 <ParamField query="identifierType" type="string">
   Specifies what type of identifier is being used. Possible values:
-  - `id` (default): Use when the identifier is the contact's unique ID
+  - `id`: Use when the identifier is the contact's unique ID
   - `phone_number`: Use when the identifier is a phone number
   - `email`: Use when the identifier is an email address
+
+  If you omit it, the type is inferred from the identifier: a UUID is looked up as an `id`, a value containing `@` as an `email`, and anything else as a `phone_number`. An inferred phone number in international format is normalized before the lookup, so `+1 (212) 456-7890` finds the contact saved as `+12124567890`. When you send `identifierType`, the identifier is used exactly as you sent it.
 </ParamField>
 
 ## Headers
@@ -87,7 +89,7 @@ The response is `{ "statusCode": number, "data": object }`. The fields below des
 
 ## Error Codes
 
-- `400 Bad Request` - Invalid identifier format
+- `400 Bad Request` - Invalid identifier format, such as `identifierType=id` with a value that is not a UUID
 - `401 Unauthorized` - Invalid or missing API key
 - `404 Not Found` - Contact not found
 - `500 Internal Server Error` - Server-side error
