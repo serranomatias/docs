@@ -12,11 +12,35 @@ import { Availability } from '/snippets/availability.mdx';
 
 La tarjeta de créditos muestra el saldo en USD. La compra de créditos aparece en planes distintos de Free. Elegí el pack o importe disponible y revisá el total antes de confirmar el pago.
 
-Los importes y tarifas de la app son la referencia para tu cuenta. No conviertas el saldo a minutos con una tarifa única: el costo depende de la operación y del plan.
+Los importes y tarifas de la app son la referencia para tu cuenta. No conviertas el saldo a minutos con una tarifa única: el costo depende del tipo de llamada, del resultado y del plan. Ver [Precios y tarifas](/es/facturacion/precios).
+
+## Créditos del plan
+
+- Cada mes, el plan carga su mismo valor en créditos: 49 USD en Starter, 150 USD en Pro y 799 USD en Growth.
+- Los créditos que no usás se acumulan para el mes siguiente.
+- 1 crédito = 0,01 USD. El saldo se muestra en USD.
+- Los créditos no son reembolsables.
+- Al registrarte recibís 10 USD en créditos de regalo para la prueba de 7 días.
 
 ## Métodos de pago y recarga automática
 
-Administrá las tarjetas en la sección de medios de pago. Si configurás débito o recarga automática, revisá el umbral y el importe que la activan. Una tarjeta guardada no confirma que un cobro haya sido aprobado.
+Administrá las tarjetas en **Facturación → Métodos de pago**. Si configurás débito o recarga automática, revisá el umbral y el importe que la activan. Una tarjeta guardada no confirma que un cobro haya sido aprobado.
+
+### Cambiar la tarjeta de la suscripción
+
+<Steps>
+  <Step title="Agregá la tarjeta nueva">
+    En **Métodos de pago**, hacé clic en **Agregar tarjeta**.
+  </Step>
+  <Step title="Asignala a la suscripción">
+    Abrí **Gestionar suscripción**. En **Método de pago**, hacé clic en **Cambiar**, elegí la tarjeta y confirmá con **Usar esta tarjeta**.
+  </Step>
+  <Step title="Eliminá la tarjeta vieja">
+    En **Métodos de pago**, abrí el menú de la tarjeta y elegí **Eliminar**. Si era la predeterminada, la recarga automática queda desactivada hasta que elijas otra.
+  </Step>
+</Steps>
+
+Se aceptan tarjetas de crédito y débito. Las tarjetas prepagas suelen rechazar los cobros recurrentes.
 
 ## Entender los cargos
 
@@ -29,6 +53,34 @@ Administrá las tarjetas en la sección de medios de pago. Si configurás débit
 | Facturas | Fecha, importe y concepto de cada documento |
 
 Consultar el detalle de una llamada permite revisar los productos cobrados en esa interacción. Los límites de uso y la facturación son controles diferentes.
+
+## Cancelar la suscripción
+
+Abrí **Facturación → Gestionar suscripción** y hacé clic en **Cancelar suscripción**. El diálogo muestra qué cambia antes de confirmar.
+
+- El plan termina de inmediato, no al final del período.
+- La cuenta queda en pausa hasta que elijas otro plan. Mientras tanto solo se puede entrar a **Facturación**.
+- Los créditos no se pierden: quedan congelados y vuelven a estar disponibles cuando reactivás un plan.
+- Los números de teléfono son suscripciones aparte. Cancelar el plan no los cancela: se siguen cobrando hasta que canceles cada uno en **Mis números**. Ver [Mis números](/es/llamadas/mis-numeros).
+
+## Prueba vencida o plan sin pagar
+
+Cuando termina la prueba gratis de 7 días, o si un pago del plan falla, la cuenta queda en pausa y solo se habilita **Facturación**. Elegí un plan o usá **Reintentar pago** para reactivarla. Los créditos que tenías siguen ahí.
+
+## Si te quedás sin créditos
+
+Cuando el saldo baja del 25 % de los créditos mensuales del plan, la app muestra un aviso para agregar créditos. Si el saldo se agota:
+
+| Qué | Qué pasa |
+|---|---|
+| Llamadas salientes y por API | No salen. La app muestra "No tienes créditos suficientes". Para lanzar una llamada, el saldo disponible tiene que cubrir su costo máximo estimado, descontando las llamadas en curso. |
+| Llamadas entrantes | Se rechazan cuando el saldo es de 1 USD o menos. |
+| Widget y llamadas web | No se conectan. Después de recargar, revisá que el widget siga activo. |
+| Campañas de llamadas | Pasan a `CREDITS_REQUIRED` y dejan de llamar. Al recargar, se reanudan solas si se crearon en los últimos 7 días; si no, reanudalas a mano. |
+| Agentes de texto (WhatsApp, Instagram) | Siguen respondiendo. El saldo puede quedar negativo, y la próxima recarga o los créditos del plan cubren esa diferencia. |
+| Llamadas de automatizaciones | No salen y se vuelven a intentar 30 minutos después, sin gastar un intento del contacto. |
+
+Para no llegar a cero, activá la recarga automática en **Métodos de pago**: cuando el saldo baja del umbral que elegís, se cobra el importe configurado a la tarjeta predeterminada. Si el cobro falla 3 veces seguidas, la recarga automática se desactiva.
 
 ## Pagos fallidos
 
@@ -43,6 +95,18 @@ Si aparece un pago fallido o vencido, revisá su estado y el medio de pago. Ante
   <Accordion title="¿Tener saldo garantiza que una campaña pueda salir?">
     También necesitás cumplir límites del plan, configuración y requisitos de la campaña. Revisá el motivo del bloqueo.
   </Accordion>
+  <Accordion title="¿Cómo me doy de baja?">
+    En **Facturación → Gestionar suscripción → Cancelar suscripción**. El plan termina de inmediato. Si tenés números comprados, cancelalos también en **Mis números**: se cobran aparte.
+  </Accordion>
+  <Accordion title="¿Me devuelven el dinero si cancelo?">
+    Los créditos no son reembolsables. Si tenés un cobro que no reconocés, escribí a soporte con la fecha y el importe.
+  </Accordion>
+  <Accordion title="¿Por qué no puedo eliminar mi tarjeta?">
+    Si es la tarjeta de la suscripción, primero asigná otra en **Gestionar suscripción → Método de pago → Cambiar**. Después eliminala desde **Métodos de pago**.
+  </Accordion>
+  <Accordion title="Tenía créditos y ahora no puedo entrar">
+    La cuenta queda en pausa cuando vence la prueba o el plan no está activo. Los créditos no se pierden: elegí un plan en **Facturación** y vuelven a estar disponibles.
+  </Accordion>
   <Accordion title="¿Debo repetir un pago si la pantalla dio error?">
     Comprobá el estado antes. Si hay dudas, enviá a soporte la referencia y hora de la operación.
   </Accordion>
@@ -50,6 +114,7 @@ Si aparece un pago fallido o vencido, revisá su estado y el medio de pago. Ante
 
 ## Ver también
 
+- [Precios y tarifas](/es/facturacion/precios)
 - [Planes](/es/facturacion/planes)
 - [Mis números](/es/llamadas/mis-numeros)
 - [Soporte](/es/comenzar/soporte)

@@ -12,11 +12,35 @@ import { Availability } from '/snippets/availability.mdx';
 
 The credit card shows balance in USD. Credit purchases are shown for plans other than Free. Choose an available pack or amount and review the total before confirming payment.
 
-The app's amounts and rates are the reference for your account. Do not convert balance to minutes using one universal rate: cost depends on the operation and plan.
+The app's amounts and rates are the reference for your account. Do not convert balance to minutes using one universal rate: cost depends on the call type, the outcome and the plan. See [Pricing and rates](/en/billing/pricing).
+
+## Plan credits
+
+- Each month, the plan loads its own price in credits: 49 USD on Starter, 150 USD on Pro and 799 USD on Growth.
+- Credits you do not use roll over to the next month.
+- 1 credit = 0.01 USD. The balance is shown in USD.
+- Credits are non-refundable.
+- When you sign up, you get 10 USD in free credits for the 7-day trial.
 
 ## Payment methods and automatic top-ups
 
-Manage cards in payment methods. If configuring automatic debit or top-ups, check the triggering threshold and amount. A saved card does not confirm a charge was approved.
+Manage cards in **Billing → Payment methods**. If configuring automatic debit or top-ups, check the triggering threshold and amount. A saved card does not confirm a charge was approved.
+
+### Change the subscription card
+
+<Steps>
+  <Step title="Add the new card">
+    In **Payment methods**, click **Add card**.
+  </Step>
+  <Step title="Assign it to the subscription">
+    Open **Manage subscription**. Under **Payment method**, click **Change**, choose the card and confirm with **Use this card**.
+  </Step>
+  <Step title="Remove the old card">
+    In **Payment methods**, open the card menu and choose **Remove**. If it was the default card, automatic top-ups stay off until you choose another one.
+  </Step>
+</Steps>
+
+Credit and debit cards are accepted. Prepaid cards often decline recurring charges.
 
 ## Understand charges
 
@@ -29,6 +53,34 @@ Manage cards in payment methods. If configuring automatic debit or top-ups, chec
 | Invoices | Date, amount and item on each document |
 
 Call details show products charged for that interaction. Usage limits and billing are separate controls.
+
+## Cancel the subscription
+
+Open **Billing → Manage subscription** and click **Cancel subscription**. The dialog shows what changes before you confirm.
+
+- The plan ends immediately, not at the end of the period.
+- The account is paused until you choose another plan. Meanwhile, you can only open **Billing**.
+- Credits are not lost: they are frozen and become available again when you reactivate a plan.
+- Phone numbers are separate subscriptions. Canceling the plan does not cancel them: they keep being charged until you cancel each one in **My numbers**. See [My numbers](/en/calls/my-numbers).
+
+## Expired trial or unpaid plan
+
+When the 7-day free trial ends, or if a plan payment fails, the account is paused and only **Billing** is enabled. Choose a plan or use **Retry payment** to reactivate it. The credits you had are still there.
+
+## If you run out of credits
+
+When the balance drops below 25% of the plan's monthly credits, the app shows a notice to add credits. If the balance runs out:
+
+| What | What happens |
+|---|---|
+| Outbound and API calls | They are not placed. The app shows "You don't have enough credits." To start a call, the available balance must cover its maximum estimated cost, minus calls in progress. |
+| Inbound calls | They are rejected when the balance is 1 USD or less. |
+| Widget and web calls | They do not connect. After topping up, check that the widget is still active. |
+| Call campaigns | They switch to `CREDITS_REQUIRED` and stop calling. After you top up, they resume on their own if they were created in the last 7 days; otherwise, resume them manually. |
+| Text agents (WhatsApp, Instagram) | They keep replying. The balance can go negative, and the next top-up or the plan credits cover the difference. |
+| Calls from automations | They are not placed and are retried 30 minutes later, without using up one of the contact's attempts. |
+
+To avoid reaching zero, turn on automatic top-ups in **Payment methods**: when the balance drops below the threshold you choose, the configured amount is charged to the default card. If the charge fails 3 times in a row, automatic top-ups are turned off.
 
 ## Failed payments
 
@@ -43,6 +95,18 @@ For a failed or overdue payment, review its status and payment method. Before pa
   <Accordion title="Does having balance guarantee a campaign can run?">
     Plan limits, configuration and campaign requirements also apply. Review the blocking reason.
   </Accordion>
+  <Accordion title="How do I cancel?">
+    In **Billing → Manage subscription → Cancel subscription**. The plan ends immediately. If you bought numbers, cancel them too in **My numbers**: they are charged separately.
+  </Accordion>
+  <Accordion title="Do I get a refund if I cancel?">
+    Credits are non-refundable. If you see a charge you do not recognize, email support with the date and amount.
+  </Accordion>
+  <Accordion title="Why can't I remove my card?">
+    If it is the subscription card, first assign another one in **Manage subscription → Payment method → Change**. Then remove it from **Payment methods**.
+  </Accordion>
+  <Accordion title="I had credits and now I can't get in">
+    The account is paused when the trial expires or the plan is not active. Credits are not lost: choose a plan in **Billing** and they become available again.
+  </Accordion>
   <Accordion title="Should I repeat a payment after a screen error?">
     Check its status first. If uncertain, send support the operation reference and time.
   </Accordion>
@@ -50,6 +114,7 @@ For a failed or overdue payment, review its status and payment method. Before pa
 
 ## See also
 
+- [Pricing and rates](/en/billing/pricing)
 - [Plans](/en/billing/plans)
 - [My numbers](/en/calls/my-numbers)
 - [Support](/en/get-started/support)

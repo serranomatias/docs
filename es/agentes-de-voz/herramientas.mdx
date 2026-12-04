@@ -203,6 +203,8 @@ Requiere la integración Google Calendar activa, ver [Google Calendar](/es/integ
 - El formulario de la herramienta personalizada no tiene campos para query params ni para el tiempo de espera. Si la herramienta ya los tenía, se conservan.
 - No hay herramientas nativas para enviar SMS, WhatsApp o correo durante la llamada. Se resuelve con una herramienta personalizada que llame a tu sistema.
 - La transferencia va a un número o a una SIP URI. No transfiere a un usuario ni a una cola del contact center.
+- La transferencia solo funciona en llamadas telefónicas. En llamadas web desde la app o desde el widget no transfiere.
+- Después de transferir, el agente no sabe si la persona atendió ni cómo terminó la llamada. Las etiquetas, el resumen y el webhook de post llamada cubren solo la parte del agente.
 - Calendly no está disponible como herramienta de calendario.
 
 ## Problemas frecuentes

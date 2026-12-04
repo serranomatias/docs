@@ -7,11 +7,11 @@ import { Availability } from '/snippets/availability.mdx';
 
 <Availability lang="en" permission="agents.read" route="Agents → Text" status="nuevo" />
 
-A text agent replies to written inbox conversations. WhatsApp Business is currently the connectable messaging channel. Configure the agent under **Agents → Text**; it handles conversations assigned through a channel. Availability depends on your organization configuration. Contact support if the option is missing.
+A text agent replies to written inbox conversations. WhatsApp Business and Instagram (beta) are currently the connectable messaging channels. Configure the agent under **Agents → Text**; it handles conversations assigned through a channel. Availability depends on your organization configuration. Contact support if the option is missing.
 
 ## Where it works
 
-- WhatsApp Business channels. Instagram and Facebook Messenger are marked as coming soon in the new-channel dialog.
+- WhatsApp Business and Instagram channels (Instagram is in beta and enabled with the ContactShip team). Facebook Messenger is marked as **Coming Soon** in the **New Channel** dialog.
 - `agents.read` allows viewing; `agents.update` allows editing; `agents.delete` allows deletion.
 - Text agents do not make or receive voice calls. Use voice agents for those interactions. They can reply with WhatsApp voice notes; see [Voice notes](/en/text-agents/voice-notes).
 
@@ -105,7 +105,7 @@ Without `agents.update`, the editor displays read-only access. Fields are disabl
 
 ## Not yet available
 
-- Instagram and Facebook Messenger are marked as coming soon.
+- Facebook Messenger is marked as **Coming Soon** in the **New Channel** dialog. Instagram is in beta and is enabled per organization with the ContactShip team: see [Connect Instagram](/en/messages/connect-instagram).
 - Drafts, versions and publication are features of voice agents, not text agents.
 - The app does not offer custom template creation.
 - Channel assignment is configured in channel settings, not in the agent editor.

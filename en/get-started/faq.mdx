@@ -1,0 +1,141 @@
+---
+title: 'Frequently asked questions'
+description: 'Answers to the most common questions before and after signing up for ContactShip: free trial, pricing, countries and numbers, using your own number, WhatsApp on your phone, Instagram, mobile app, integrations, cancellation and support.'
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="en" route="Support" />
+
+The questions the ContactShip team receives most often, with the short answer and a link to the full guide.
+
+## Getting started
+
+<AccordionGroup>
+  <Accordion title="What is ContactShip?">
+    A platform with AI agents that make and receive phone calls and handle WhatsApp and Instagram. It includes a shared message inbox, call and WhatsApp campaigns, contacts with boards, agenda, reports, API and webhooks. See [What is ContactShip?](/en/get-started/what-is-contactship).
+  </Accordion>
+  <Accordion title="How do I try it?">
+    Sign up at app.contactship.ai. You get a 7-day trial with no card and 10 USD in free credits. You can create a voice agent and call yourself, or connect WhatsApp and try a text agent. See [Your first AI call](/en/get-started/first-call) and [Your first WhatsApp agent](/en/get-started/first-whatsapp).
+  </Accordion>
+  <Accordion title="What does the free trial not include?">
+    You cannot buy numbers during the trial, so you cannot receive calls on a number of your own. There are also no campaigns, widgets or API, and calls last at most 3 minutes. For those you need a plan.
+  </Accordion>
+  <Accordion title="What happens when the trial ends?">
+    The account is paused and you can only open **Billing** to choose a plan. Nothing is charged automatically and there is nothing to cancel. See [Credits and payments](/en/billing/credits-and-payments).
+  </Accordion>
+  <Accordion title="Can the trial be extended?">
+    Not as a general rule. The team can extend it in specific campaigns; in that case you receive a message from ContactShip with the link to reactivate it.
+  </Accordion>
+  <Accordion title="Will you help me set up the agent?">
+    The guides in this documentation cover each step, and the app's [AI assistant](/en/get-started/ai-assistant) answers questions while you configure. For Enterprise and custom implementations, the team builds the project with you. See [Support](/en/get-started/support).
+  </Accordion>
+</AccordionGroup>
+
+## Pricing
+
+<AccordionGroup>
+  <Accordion title="How much does it cost?">
+    Starter 49 USD/month, Pro 150 USD/month and Growth 799 USD/month, with no minimum term. Each plan includes its own price in credits every month. Enterprise is quoted on request. See [Pricing and rates](/en/billing/pricing).
+  </Accordion>
+  <Accordion title="How much does each call minute cost?">
+    An answered call costs 0.35 USD/min on Starter, 0.32 on Pro and 0.28 on Growth. Unanswered calls and voicemails have a fixed charge per call. See [Pricing and rates](/en/billing/pricing#call-rates).
+  </Accordion>
+  <Accordion title="How much does each WhatsApp message cost?">
+    Each reply the AI agent sends costs 0.03 USD, on every plan. Messages from the customer and replies sent by a team member are not charged. Meta charges its own WhatsApp fees separately.
+  </Accordion>
+  <Accordion title="What happens if I run out of credits?">
+    Calls stop being placed, inbound calls are rejected and campaigns pause until you top up. Text agents keep replying and the balance can go negative. To avoid it, turn on automatic top-ups. See [If you run out of credits](/en/billing/credits-and-payments#if-you-run-out-of-credits).
+  </Accordion>
+  <Accordion title="How many calls or messages does a plan cover?">
+    It depends on the duration and outcome of each call. For example, the 150 USD in Pro cover about 470 minutes of answered calls, or 5,000 AI replies on WhatsApp. See [How to estimate usage](/en/billing/pricing#how-to-estimate-usage).
+  </Accordion>
+</AccordionGroup>
+
+## Numbers and countries
+
+<AccordionGroup>
+  <Accordion title="Which countries can I buy a number from?">
+    Argentina, Mexico, the United States and Canada (10 USD/month) and Colombia (15 USD/month). When buying, you can search by city or by digits and filter by area code, depending on available numbers. For other countries, the purchase dialog has a request form. See [My numbers](/en/calls/my-numbers).
+  </Accordion>
+  <Accordion title="Are there countries I can't call?">
+    Calls to Venezuela are currently not possible because of a restriction by carriers in the destination country; a number from another country does not solve it. Ecuador has no numbers for calls. WhatsApp works in both countries. For other destinations, check with support before launching a large campaign.
+  </Accordion>
+  <Accordion title="How do I write Argentine numbers?">
+    In international format and, for mobile numbers, with a 9 after the country code: +54 9 11 5555 5555. Without the 9, a call to an Argentine mobile can fail.
+  </Accordion>
+  <Accordion title="Can I use the number I already have?">
+    For calling, yes: verify it as an outbound number and the agent calls showing that number. To receive calls, buy a number in ContactShip and set up call forwarding from your current line to that number. There is no number porting. Integration with phone systems (SIP) is for Enterprise projects. See [My numbers](/en/calls/my-numbers).
+  </Accordion>
+  <Accordion title="What does the agent do if it reaches voicemail?">
+    It hangs up and marks the call as **Voicemail**, with a fixed charge per call. It does not leave a message. In campaigns with retries, the contact is called again 60 minutes later. See [Call campaigns](/en/calls/campaigns#voicemail).
+  </Accordion>
+  <Accordion title="Can the AI transfer the call to a person?">
+    Yes, with the transfer tool, on phone calls. Transfer does not work on web calls from the app or the widget. After transferring, the AI does not know how the call continued. See [Voice agent tools](/en/voice-agents/tools).
+  </Accordion>
+</AccordionGroup>
+
+## WhatsApp, Instagram and other channels
+
+<AccordionGroup>
+  <Accordion title="Is it the official WhatsApp API?">
+    Yes. ContactShip is a verified Meta partner and connects WhatsApp Business through the official API, with **Connect with Facebook**. See [Connect WhatsApp](/en/messages/connect-whatsapp).
+  </Accordion>
+  <Accordion title="Can I keep using WhatsApp on my phone?">
+    Yes. A number that is already in the WhatsApp Business app can be connected without removing it (coexistence). What you write from your phone appears in the inbox. History from before the connection is not imported.
+  </Accordion>
+  <Accordion title="Does it work with Instagram?">
+    Yes, in beta. It is enabled with the team: they send you a tester invite and then you connect the account from **New Channel → Instagram**. See [Connect Instagram](/en/messages/connect-instagram).
+  </Accordion>
+  <Accordion title="Does it work with Facebook Messenger, Telegram, TikTok, LinkedIn or Mercado Libre?">
+    No. Messenger shows **Coming Soon** in the app. Telegram, LinkedIn and Mercado Libre are not available. There is also no SMS or email as an inbox channel.
+  </Accordion>
+  <Accordion title="Does the agent understand audio and photos?">
+    Yes. On WhatsApp it transcribes voice notes and describes images. PDFs are not read by default. See [Text agent tools](/en/text-agents/tools).
+  </Accordion>
+  <Accordion title="Can I send bulk WhatsApp messages?">
+    Yes, with [message campaigns](/en/messages/campaigns) and templates approved by Meta. Each campaign message costs 0.01 USD in ContactShip, plus Meta's fee. ContactShip cannot guarantee that Meta will not restrict a number that sends unwanted messages.
+  </Accordion>
+  <Accordion title="Is there a mobile app?">
+    Yes. The ContactShip app is on the [App Store](https://apps.apple.com/app/contactship/id6790235060) and [Google Play](https://play.google.com/store/apps/details?id=ai.contactship.inbox). It lets you handle the message inbox from your phone.
+  </Accordion>
+  <Accordion title="Can I export all conversations?">
+    No. The app does not export conversations in bulk. Through the API you can read conversations and messages: see [List Conversations](/api-reference/endpoint/list-conversations).
+  </Accordion>
+</AccordionGroup>
+
+## Integrations
+
+<AccordionGroup>
+  <Accordion title="Does it integrate with my CRM?">
+    There are integrations with HubSpot and Freshdesk. For other CRMs, such as Kommo, GoHighLevel, Zoho or an in-house system, use Make, n8n, webhooks or the agent's HTTP tools. See [Integrations](/en/integrations/overview).
+  </Accordion>
+  <Accordion title="Does it integrate with Zapier or Calendly?">
+    No. Zapier and Calendly are not in the catalog. For calendars there are Google Calendar and Cal.com; for automations, Make and n8n.
+  </Accordion>
+  <Accordion title="Does it have an API?">
+    Yes, on all paid plans. See the [API reference](/api-reference/introduction).
+  </Accordion>
+  <Accordion title="Can I use it with Claude, ChatGPT or Cursor?">
+    Yes, with the ContactShip MCP server. See [MCP](/en/mcp/overview).
+  </Accordion>
+</AccordionGroup>
+
+## Account and billing
+
+<AccordionGroup>
+  <Accordion title="How do I cancel my subscription?">
+    In **Billing → Manage subscription → Cancel subscription**. The plan ends immediately. Purchased numbers are canceled separately, in **My numbers**. See [Credits and payments](/en/billing/credits-and-payments#cancel-the-subscription).
+  </Accordion>
+  <Accordion title="I don't receive the verification or password email">
+    Check your spam and promotions folders. If it still does not arrive, email support from the same address you signed up with.
+  </Accordion>
+  <Accordion title="Do you offer white label or an agency program?">
+    Terms for agencies, integrators and resellers are discussed in a meeting with the team. There is a [referral program](/en/billing/referrals) open to everyone.
+  </Accordion>
+</AccordionGroup>
+
+## See also
+
+- [What is ContactShip?](/en/get-started/what-is-contactship)
+- [Pricing and rates](/en/billing/pricing)
+- [Support](/en/get-started/support)

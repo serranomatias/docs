@@ -1,0 +1,82 @@
+---
+title: 'Connect Instagram'
+description: 'Connect Instagram direct messages and comments to the inbox: requirements (professional account, message access), Contactship AI tester invite, connection from New Channel and common errors.'
+tag: 'Beta'
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="en" permission="channels.create" route="Settings → Inbox → Channels → New Channel" status="beta" />
+
+Instagram connects as one more inbox channel. Direct messages and comments arrive in **Messages**, and a text agent or a team member can reply to them, just like on WhatsApp.
+
+The channel is in beta and is enabled per organization together with the ContactShip team. Without that enablement, the **Instagram** card in the **New Channel** dialog shows **Coming Soon**. To request it, contact [support](/en/get-started/support).
+
+## Requirements
+
+- **Professional account.** The Instagram account must be a Business or Creator account. Personal accounts are not supported.
+- **Message access.** In the Instagram app, turn on **Allow access to messages** under **Settings → Messages and story replies → Connected tools**.
+- **The account you will connect.** Log in with that account. No Facebook Page is needed.
+- **A computer.** The invites tab often does not appear in the mobile app.
+
+## Connect the account
+
+<Steps>
+  <Step title="Request the invite">
+    Send the ContactShip team the Instagram username you will connect. The team sends it a tester invite for the **Contactship AI** app.
+  </Step>
+  <Step title="Accept the invite on Instagram">
+    On the computer, log in to instagram.com with the business account. Open `instagram.com/accounts/manage_access/`, go to the **Tester invites** tab and click **Accept** on **Contactship AI**. Once accepted, the invite disappears from the tab.
+  </Step>
+  <Step title="Create the channel in ContactShip">
+    Go to **Settings → Inbox → Channels**, click **New Channel** and choose **Instagram**. Review the requirements and click **Continue with Instagram**.
+  </Step>
+  <Step title="Authorize access">
+    An Instagram window opens. Log in with the same account and click **Allow**. When it finishes, "Account @username connected" appears.
+  </Step>
+  <Step title="Assign an agent and test">
+    Open the channel settings and assign a text agent or an assignment rule. Send a direct message to the account from another profile and check that it arrives in **Messages**.
+  </Step>
+</Steps>
+
+<Tip>"Tester" only means the account can use ContactShip's Instagram connection while the channel is in beta. It does not change anything on your profile.</Tip>
+
+## Not yet available
+
+- Facebook Messenger shows **Coming Soon** in **New Channel**.
+- Bulk campaigns and templates are for WhatsApp. Instagram has no message campaigns.
+
+## Common problems
+
+| What you see | Cause | What to do |
+|---|---|---|
+| The **Tester invites** tab is empty | You are logged in with another account, or the invite has not been sent yet | Log out, log in with the account you gave the team and ask them to resend it |
+| "Your browser blocked the Instagram window." | The browser blocks pop-ups | Allow pop-ups for the site and click **Continue with Instagram** again |
+| "We couldn't connect the Instagram account. Please try again." | The invite was not accepted, or a different account logged in through the window | Accept the invite and repeat the connection with the same account |
+| The **Instagram** card says **Coming Soon** | The channel is not enabled for your organization | Ask support to enable it |
+| Direct messages do not arrive | **Allow access to messages** is off | Turn it on in the Instagram app |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I connect Instagram to ContactShip?">
+    Yes. The channel is in beta and is enabled with the ContactShip team. They send you a tester invite, you accept it on Instagram and then you connect the account from **New Channel → Instagram**.
+  </Accordion>
+  <Accordion title="Can the same agent reply on WhatsApp and Instagram?">
+    Yes. A text agent can be assigned to several channels. Each channel has its own assignment and schedule settings.
+  </Accordion>
+  <Accordion title="Does my personal Instagram account work?">
+    No. Switch it to professional in the app: **Settings → Account type and tools → Switch to professional account**.
+  </Accordion>
+  <Accordion title="Can I connect Facebook Messenger?">
+    Not yet. It shows **Coming Soon** in the **New Channel** dialog.
+  </Accordion>
+  <Accordion title="How much does the Instagram channel cost?">
+    It has no separate cost. AI agent replies are charged the same as on WhatsApp: 0.03 USD per message. See [Pricing and rates](/en/billing/pricing).
+  </Accordion>
+</AccordionGroup>
+
+## See also
+
+- [Connect WhatsApp](/en/messages/connect-whatsapp)
+- [Channel settings](/en/messages/channel-settings)
+- [Inbox](/en/messages/inbox)

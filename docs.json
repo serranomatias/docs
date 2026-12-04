@@ -50,7 +50,8 @@
                   "es/comenzar/conceptos",
                   "es/comenzar/asistente-ia",
                   "es/comenzar/glosario",
-                  "es/comenzar/soporte"
+                  "es/comenzar/soporte",
+                  "es/comenzar/preguntas-frecuentes"
                 ]
               },
               {
@@ -87,6 +88,7 @@
                 "pages": [
                   "es/mensajes/vision-general",
                   "es/mensajes/conectar-whatsapp",
+                  "es/mensajes/conectar-instagram",
                   "es/mensajes/configurar-canal",
                   "es/mensajes/bandeja",
                   "es/mensajes/plantillas",
@@ -170,6 +172,7 @@
                 "group": "Facturación",
                 "icon": "credit-card",
                 "pages": [
+                  "es/facturacion/precios",
                   "es/facturacion/planes",
                   "es/facturacion/creditos-y-pagos",
                   "es/facturacion/referidos"
@@ -358,7 +361,8 @@
                   "en/get-started/concepts",
                   "en/get-started/ai-assistant",
                   "en/get-started/glossary",
-                  "en/get-started/support"
+                  "en/get-started/support",
+                  "en/get-started/faq"
                 ]
               },
               {
@@ -395,6 +399,7 @@
                 "pages": [
                   "en/messages/overview",
                   "en/messages/connect-whatsapp",
+                  "en/messages/connect-instagram",
                   "en/messages/channel-settings",
                   "en/messages/inbox",
                   "en/messages/templates",
@@ -478,6 +483,7 @@
                 "group": "Billing",
                 "icon": "credit-card",
                 "pages": [
+                  "en/billing/pricing",
                   "en/billing/plans",
                   "en/billing/credits-and-payments",
                   "en/billing/referrals"

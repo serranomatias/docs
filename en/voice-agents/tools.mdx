@@ -33,6 +33,8 @@ Choose a fixed international phone number or SIP URI, or let the agent choose a 
 
 Advanced options select the caller ID presented to the destination and custom SIP headers. SIP keys must start with `X-` or be `User-to-User`. A SIP transfer destination does not provide self-service SIP-trunk setup.
 
+Transfer only works on phone calls. It does not transfer web calls from the app or the widget. After the transfer, the agent does not know whether the person answered or how the call ended. Tags, the summary and the post-call webhook cover only the agent's part of the call.
+
 ## Agent handoff
 
 Choose another voice agent in the organization and explain the handoff condition. Choose whether post-call analysis covers both agents or only the destination. A handoff retains the same call. The transfer tool’s destinations are phone numbers or SIP URIs, not contact-center users or queues.

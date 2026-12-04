@@ -71,7 +71,7 @@ Cuando la cierra el agente de IA, el evento llega con `source: ai_follow_up`. Si
 
 ## Alcance por canal
 
-El selector **Channel** limita la regla a un tipo de canal: **All channels**, **WhatsApp**, **Instagram**, **Messenger**, **Web Chat** o **Email**. Hoy solo se pueden conectar canales de WhatsApp Business; los demás figuran en el selector pero no tienen conversaciones. La elección se guarda como condición `channel_type`.
+El selector **Channel** limita la regla a un tipo de canal: **All channels**, **WhatsApp**, **Instagram**, **Messenger**, **Web Chat** o **Email**. Hoy se pueden conectar canales de WhatsApp Business e Instagram (beta); los demás figuran en el selector pero no tienen conversaciones. La elección se guarda como condición `channel_type`.
 
 ## Condiciones
 
@@ -264,7 +264,7 @@ Para esperar entre dos acciones de la misma regla usá **Wait / Delay**, que adm
 - Los operadores **is not**, **greater than**, **less than** y **contains** no se conservan al guardar: la condición vuelve a **is**.
 - No hay acciones para Cal.com, Make ni n8n. Para esos servicios usá **Send Webhook**.
 - No hay modo de prueba: la única forma de ver una regla en acción es que ocurra el evento, y después revisar **Run History**.
-- Solo hay canales de WhatsApp conectables. **Instagram**, **Messenger**, **Web Chat** y **Email** figuran en el selector sin conversaciones.
+- Solo hay canales de WhatsApp e Instagram (beta) conectables. **Messenger**, **Web Chat** y **Email** figuran en el selector sin conversaciones.
 
 ## Problemas frecuentes
 

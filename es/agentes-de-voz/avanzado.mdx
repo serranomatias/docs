@@ -162,7 +162,7 @@ Solo aparece con el permiso `agents.delete`. "Las acciones de esta sección son 
   <Accordion title="¿Qué pasa cuando una llamada llega a la duración máxima?">
     La llamada se corta en ese momento, aunque el agente esté hablando. En Llamadas, el detalle muestra el motivo de desconexión **Duración máxima alcanzada** (`max_duration_reached`). Si te pasa seguido, revisá que el prompt tenga un cierre claro y subí el máximo dentro del tope del plan.
   </Accordion>
-  <Accordion title="¿Tengo que escribir {{contact_info}} en el prompt para que funcione?">
+  <Accordion title="¿Tengo que escribir la variable contact_info en el prompt para que funcione?">
     No. Los cuatro bloques del contexto de entrada ya están referenciados en el prompt que arma la plataforma: con encender la casilla alcanza. Solo escribís la variable a mano cuando querés ese dato en un lugar puntual, o cuando usás una propiedad personalizada o una clave devuelta por tu webhook propio, porque esas no se pueden referenciar de antemano.
   </Accordion>
   <Accordion title="¿El contexto de entrada sirve para llamadas salientes?">

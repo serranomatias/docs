@@ -14,7 +14,7 @@ Un canal es un número de WhatsApp Business API conectado a tu organización. Se
 
 - Necesitás el permiso `channels.read` para ver **Canales** y `channels.create` para ver el botón **New Channel**.
 - Necesitás una cuenta de Facebook con acceso de administrador a un portfolio de Meta Business (Business Portfolio). El registro se hace en una ventana de Facebook, así que tu navegador tiene que permitir ventanas emergentes.
-- Si el número ya se usa en una app de WhatsApp del teléfono, revisá la elegibilidad y las opciones de migración que presenta Meta antes de cambiar esa cuenta. Confirmá el flujo compatible antes de eliminarla como supuesto requisito.
+- Si el número ya se usa en la app WhatsApp Business del teléfono, no hace falta darlo de baja: Meta permite conectarlo y seguir usando la app (coexistencia). Tené la app actualizada y el teléfono a mano para confirmar.
 - Si tu organización ya conectó un portfolio de Meta, podés reutilizarlo sin volver a pasar por Facebook.
 
 ## Abrir el diálogo Nuevo canal
@@ -30,7 +30,7 @@ El diálogo **Nuevo canal** ("Crea un nuevo canal para conectar tu bandeja de en
 | Tarjeta | Descripción en pantalla | Estado |
 |---|---|---|
 | **WhatsApp Business** | Conecta la API de WhatsApp Business para recibir y enviar mensajes. | Disponible. Badge **Socio verificado de Meta**. |
-| **Instagram** | Conecta los mensajes directos de Instagram a tu bandeja de entrada. | Deshabilitada. Badge **Próximamente**. |
+| **Instagram** | Conecta los mensajes directos de Instagram a tu bandeja de entrada. | Badge **Beta** si está habilitado para tu organización; si no, deshabilitada con **Próximamente**. Ver [Conectar Instagram](/es/mensajes/conectar-instagram). |
 | **Facebook Messenger** | Conecta las conversaciones de Messenger. | Deshabilitada. Badge **Próximamente**. |
 
 {/* captura: images/mensajes/nuevo-canal-dialogo-es.png | Diálogo Nuevo canal con WhatsApp Business habilitado e Instagram y Facebook Messenger en Próximamente | app: /settings/inbox/channels?new-channel=true */}
@@ -113,7 +113,7 @@ En **Configuración del canal → Avanzado → Enviar mensaje de prueba** ("Abre
 
 ## Qué no existe todavía
 
-- Instagram y Facebook Messenger: **Próximamente** en el diálogo **Nuevo canal**.
+- Facebook Messenger: **Próximamente** en el diálogo **Nuevo canal**. Instagram está en beta: ver [Conectar Instagram](/es/mensajes/conectar-instagram).
 - Configuración manual con Phone Number ID, Access Token y Business Account ID: el formulario existe, pero responde "Configuración manual próximamente".
 - No hay forma de desconectar un número sin eliminar el canal.
 - La app no muestra la calificación de calidad ni el estado del nombre verificado del número. Esos datos se consultan en Meta Business.
@@ -134,7 +134,7 @@ En **Configuración del canal → Avanzado → Enviar mensaje de prueba** ("Abre
 
 <AccordionGroup>
   <Accordion title="¿Puedo usar el número que ya tengo en la app de WhatsApp Business del teléfono?">
-    No al mismo tiempo. Meta no permite que un número esté activo en la app del teléfono y en la API a la vez. Tenés que darlo de baja de la app antes de conectarlo, o usar otro número. Si necesitás conservar el historial del teléfono, consultá a soporte antes de migrar.
+    Sí. **Conectar con Facebook** acepta números que ya están en la app WhatsApp Business (coexistencia). Tené la app actualizada y el teléfono a mano: Meta te pide confirmarlo desde ahí. Después de conectar, podés seguir escribiendo desde el celular y esos mensajes aparecen en la conversación de la bandeja con el remitente **WhatsApp Business**. El historial anterior a la conexión no se importa.
   </Accordion>
   <Accordion title="¿Necesito una cuenta personal de Facebook?">
     Sí. El registro integrado abre una ventana de Facebook y pide iniciar sesión con una cuenta que administre el portfolio de Meta Business. La cuenta personal no aparece en ContactShip; solo se guarda el vínculo con el portfolio.
@@ -152,7 +152,7 @@ En **Configuración del canal → Avanzado → Enviar mensaje de prueba** ("Abre
     Eliminando el canal desde la lista de **Canales** con el botón de eliminar (permiso `channels.delete`). El diálogo **Delete Channel?** avisa que la acción es permanente.
   </Accordion>
   <Accordion title="¿Puedo conectar Instagram o Messenger?">
-    Todavía no. Las dos tarjetas figuran como **Próximamente** en el diálogo **Nuevo canal** y no se pueden seleccionar.
+    Instagram sí, en beta: se habilita con el equipo de ContactShip y se conecta desde **Nuevo canal → Instagram**. Ver [Conectar Instagram](/es/mensajes/conectar-instagram). Facebook Messenger todavía no: figura como **Próximamente**.
   </Accordion>
 </AccordionGroup>
 

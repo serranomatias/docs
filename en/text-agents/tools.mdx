@@ -45,6 +45,7 @@ Tools act on conversations and query other systems. The AI decides when to invok
 | External API | Sends an HTTP request to your system | Endpoint and parameters for the AI to extract |
 | Send image | Sends a predefined image | JPG or PNG up to 5 MB |
 | Send PDF | Sends a predefined PDF | PDF file up to 10 MB |
+| Release Conversation | The agent unassigns itself from the conversation when it has nothing left to do | When to release it, for example: the customer already got the link and only says thanks |
 | Transfer to agent | Passes the conversation to another AI agent | Fixed destination or agents with selection criteria |
 | Update contact | Updates enabled contact fields | Allowed fields and extraction instructions |
 
@@ -60,6 +61,14 @@ Delegation rules are configured by channel and can distribute across several peo
 | Priority order (`priority_order`) | Follows the configured order |
 
 This is different from **Transfer to agent**, which selects another AI. Direct transfer uses one fixed destination. Smart transfer uses a list of agents with descriptions explaining when to select each. You can also configure an automatic reply and system note.
+
+## Release Conversation
+
+With **Release Conversation**, the agent removes itself from the conversation when its work is done, for example after saying goodbye. The conversation stays open and unassigned, with an internal note saying the agent released it and the reason. The goodbye message is still sent and pending follow-ups are canceled.
+
+If the customer writes again, the conversation goes through the channel's assignment rules again. A courtesy message, such as "thanks" or "ok", does not reassign it. If the channel has no assignment rules, nobody picks it up until a team member assigns it.
+
+The tool is not on by default: add it from the catalog and describe in **When the agent should use it** when to release.
 
 ## Tags, stages and contact data
 
@@ -95,6 +104,9 @@ The HTTP configurator sends a real request to your endpoint. It can change your 
 <AccordionGroup>
   <Accordion title="Is writing ‘send the catalog’ in the instructions enough?">
     Add **Send image** or **Send PDF**, upload the file and describe when to send it. Save **Tools** and test the request in the [sandbox](/en/text-agents/sandbox).
+  </Accordion>
+  <Accordion title="Does the agent understand audio, photos and PDFs the customer sends?">
+    On WhatsApp, it transcribes voice notes and audio (in Spanish) and describes images. For videos and stickers, it only reads the text that comes with them. PDFs and other documents are not read by default: the agent only sees the file name; to turn on document reading, contact support. On Instagram it understands images and audio, but not videos or files. The limit is 100 MB per file.
   </Accordion>
   <Accordion title="Are contact tags and conversation tags the same?">
     No. **Tag conversation** uses inbox tags. Manage contact tags separately under [Contact tags](/en/contacts/tags).

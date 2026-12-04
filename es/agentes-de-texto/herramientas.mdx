@@ -45,6 +45,7 @@ Las herramientas permiten actuar sobre la conversación y consultar sistemas. La
 | API externa | Envía una solicitud HTTP a tu sistema | Endpoint y parámetros que debe extraer la IA |
 | Enviar imagen | Envía una imagen predefinida | JPG o PNG de hasta 5 MB |
 | Enviar PDF | Envía un PDF predefinido | Archivo PDF de hasta 10 MB |
+| Liberar conversación | El agente se desasigna de la conversación cuando ya no tiene nada que hacer | Cuándo liberarla, por ejemplo: el cliente ya recibió el enlace y solo agradece |
 | Transferir a agente | Pasa la conversación a otro agente de IA | Destino fijo o agentes con criterios de selección |
 | Actualizar contacto | Actualiza los campos habilitados del contacto | Campos permitidos e instrucciones de extracción |
 | Integración | Una acción de una integración conectada: crear un negocio en el CRM, abrir un ticket, registrar una llamada | La integración activa, y de dónde sale cada dato que envía |
@@ -61,6 +62,14 @@ Las reglas de delegación se configuran por canal y pueden distribuir entre vari
 | Orden de prioridad (`priority_order`) | Sigue el orden configurado |
 
 No confundas esta delegación con **Transferir a agente**: esa herramienta elige otra IA. En modo directo seleccionás un agente fijo. En modo inteligente agregás destinos y describís cuándo usar cada uno. También podés configurar respuesta automática y nota del sistema.
+
+## Liberar conversación
+
+Con **Liberar conversación**, el agente se quita de la conversación cuando terminó su trabajo, por ejemplo después de despedirse. La conversación queda abierta y sin asignar, con la nota interna "Conversación liberada por el agente" y el motivo. El mensaje de despedida se envía igual y se cancelan los seguimientos pendientes.
+
+Si el cliente vuelve a escribir, la conversación pasa otra vez por las reglas de asignación del canal. Un mensaje de cortesía, como "gracias" u "ok", no la reasigna. Si el canal no tiene reglas de asignación, nadie la toma hasta que alguien del equipo la asigne.
+
+La herramienta no viene activada: agregala desde el catálogo y describí en **Cuándo debe usarla el agente** en qué casos liberar.
 
 ## Etiquetas, etapas y datos del contacto
 
@@ -96,6 +105,9 @@ La prueba HTTP del configurador envía una solicitud al endpoint. Puede producir
 <AccordionGroup>
   <Accordion title="¿Es suficiente escribir «enviá el catálogo» en las instrucciones?">
     Necesitás agregar **Enviar imagen** o **Enviar PDF**, cargar el archivo y describir cuándo enviarlo. Después guardá **Herramientas** y probá esa solicitud en el [sandbox](/es/agentes-de-texto/sandbox).
+  </Accordion>
+  <Accordion title="¿El agente entiende audios, fotos y PDF que manda el cliente?">
+    En WhatsApp, transcribe las notas de voz y los audios (en español) y describe las imágenes. De los videos y stickers solo lee el texto que los acompaña. Los PDF y otros documentos no se leen por defecto: el agente ve solo el nombre del archivo; para activar la lectura de documentos, consultá a soporte. En Instagram entiende imágenes y audios, pero no videos ni archivos. El límite es de 100 MB por archivo.
   </Accordion>
   <Accordion title="¿Las etiquetas del contacto y de la conversación son las mismas?">
     No. **Etiquetar conversación** usa etiquetas del inbox. Las etiquetas del contacto se administran por separado en [Etiquetas de contacto](/es/contactos/etiquetas).

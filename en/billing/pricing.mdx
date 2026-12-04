@@ -1,0 +1,115 @@
+---
+title: 'Pricing and rates'
+description: 'Price of each plan (Starter 49 USD, Pro 150 USD, Growth 799 USD), included credits, limits, per-minute call rates, cost per AI message, 7-day free trial with 10 USD, and Enterprise.'
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="en" route="Billing → Plans" />
+
+ContactShip is paid with a monthly subscription and with credits. The plan sets the limits and includes credits. Credits are deducted based on usage: call minutes, AI messages and other consumption. 1 credit = 0.01 USD.
+
+## Plans
+
+All plans are monthly with no minimum term. Each month, every plan includes its own price in credits.
+
+| | Starter | Pro | Growth | Enterprise |
+|---|---|---|---|---|
+| Price | 49 USD/month | 150 USD/month | 799 USD/month | Custom |
+| Included credits per month | 49 USD | 150 USD | 799 USD | Custom |
+| Agents | 3 | 7 | 10 | Custom |
+| Campaigns | 3 | 5 | 8 | Custom |
+| Contacts | 100,000 | 100,000 | 200,000 | Unlimited |
+| Outbound numbers | 3 | 5 | 6 | Custom |
+| WhatsApp channels | 1 | 2 | 8 | Custom |
+| Members | 2 | 5 | 8 | Custom |
+| Widgets | 2 | 5 | 8 | Custom |
+| Organizations | 1 | 1 | 1 | Custom |
+| API | Yes | Yes | Yes | Yes |
+| Maximum call duration | 7 minutes | 30 minutes | 60 minutes | 60 minutes |
+
+The message inbox and text agents are included in every plan. What changes between plans is the number of channels.
+
+Enterprise has custom limits, pricing and support. It is quoted in a meeting with the team: see [Support](/en/get-started/support).
+
+## Free trial
+
+When you sign up, you get a 7-day trial with no card and 10 USD in free credits. During the trial the organization uses the Free plan: 1 agent, 1 member, 1 WhatsApp channel, calls of up to 3 minutes, no campaigns, no widgets and no API.
+
+When the trial ends, the account is paused and you can only open **Billing** to choose a plan. See [Credits and payments](/en/billing/credits-and-payments).
+
+## Call rates
+
+Calls are charged in credits. The cost depends on the call type, the outcome and the plan.
+
+| Call type | Unit | Free (trial) | Starter | Pro | Growth |
+|---|---|---|---|---|---|
+| Outbound, answered | per minute | 0.40 | 0.35 | 0.32 | 0.28 |
+| Inbound, answered | per minute | 0.30 | 0.35 | 0.32 | 0.28 |
+| Widget, answered | per minute | 0.30 | 0.35 | 0.32 | 0.28 |
+| Web call from the app | per minute | 0.20 | 0.175 | 0.16 | 0.16 |
+| Outbound that reaches voicemail | per call | 0.15 | 0.12 | 0.10 | 0.10 |
+| Outbound, not answered | per call | 0.08 | 0.05 | 0.03 | 0.02 |
+
+Values in USD. Outbound calls started through the API have the same rates, except unanswered calls on Growth: 0.05 USD per call.
+
+Transferring a call to a person has no separate charge in this table. Calls made by people from the [softphone](/en/contact-center/softphone) have their own telephony rate, depending on the country.
+
+## Messaging rates
+
+The same on every plan.
+
+| Item | Unit | Price |
+|---|---|---|
+| AI agent reply | per message sent | 0.03 USD |
+| Welcome, out-of-hours or predefined message | per message sent | 0.03 USD |
+| Automatic agent follow-up | per message sent | 0.03 USD |
+| WhatsApp campaign message | per message sent | 0.01 USD |
+| File sent (image, PDF, video) | per send | 0.02 USD |
+| AI voice note | per 1,000 spoken characters | 0.08 to 0.16 USD, depending on the voice model |
+
+Each message the AI sends is charged, not the conversation. Messages written by the customer and replies sent by a team member from the inbox are not charged. Voice note details: [Voice notes](/en/text-agents/voice-notes#costs).
+
+<Note>Meta charges its own WhatsApp fees separately, for example for marketing templates. Those charges do not come out of ContactShip credits: Meta bills them to the WhatsApp Business account.</Note>
+
+## Phone numbers
+
+Numbers for receiving calls are paid as a monthly subscription separate from the plan: 10 USD/month in Argentina, Mexico, the United States and Canada, and 15 USD/month in Colombia. See [My numbers](/en/calls/my-numbers).
+
+## How to estimate usage
+
+- A campaign of 1,000 answered 2-minute calls on Pro: 1,000 × 2 × 0.32 = 640 USD in credits.
+- A WhatsApp agent that sends 3,000 replies per month: 3,000 × 0.03 = 90 USD in credits.
+
+Unanswered calls and voicemails also consume credits. Check your actual usage in **Billing**.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Does the plan price include credits?">
+    Yes. Each month the plan loads its own price in credits: 49 USD on Starter, 150 USD on Pro and 799 USD on Growth. If they run out, you can buy more or turn on automatic top-ups.
+  </Accordion>
+  <Accordion title="Do I lose the credits I don't use?">
+    No. Unused credits roll over to the next month. Credits are non-refundable.
+  </Accordion>
+  <Accordion title="Am I charged per conversation or per message?">
+    Per message. Each reply the AI sends costs 0.03 USD. Messages from the customer and those sent by a team member are not charged.
+  </Accordion>
+  <Accordion title="Are unanswered calls charged?">
+    Yes, with a fixed amount per call: between 0.02 and 0.05 USD depending on the plan. If the call reaches voicemail, between 0.10 and 0.12 USD. See the call rates table.
+  </Accordion>
+  <Accordion title="Is there a minimum term or an annual contract?">
+    No. Plans are monthly with no minimum term. You can cancel from **Billing → Manage subscription**.
+  </Accordion>
+  <Accordion title="Is there a plan cheaper than Starter?">
+    No. Starter is the entry plan. To try it without paying, there is the 7-day free trial.
+  </Accordion>
+  <Accordion title="How much does Enterprise cost?">
+    It has no public price. A proposal is put together based on volume and operation, after a meeting with the team.
+  </Accordion>
+</AccordionGroup>
+
+## See also
+
+- [Plans and limits](/en/billing/plans)
+- [Credits and payments](/en/billing/credits-and-payments)
+- [My numbers](/en/calls/my-numbers)

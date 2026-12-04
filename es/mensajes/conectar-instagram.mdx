@@ -1,0 +1,82 @@
+---
+title: 'Conectar Instagram'
+description: 'Conectá los mensajes directos y comentarios de Instagram a la bandeja: requisitos (cuenta profesional, acceso a mensajes), invitación de evaluador de Contactship AI, conexión desde Nuevo canal y errores frecuentes.'
+tag: 'Beta'
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="es" permission="channels.create" route="Configuración → Inbox → Canales → Nuevo canal" status="beta" />
+
+Instagram se conecta como un canal más de la bandeja. Los mensajes directos y los comentarios llegan a **Mensajes** y los puede responder un agente de texto o una persona del equipo, igual que en WhatsApp.
+
+El canal está en beta y se habilita por organización junto con el equipo de ContactShip. Sin esa habilitación, la tarjeta **Instagram** del diálogo **Nuevo canal** figura como **Próximamente**. Para pedirla, escribí a [soporte](/es/comenzar/soporte).
+
+## Requisitos
+
+- **Cuenta profesional.** La cuenta de Instagram tiene que ser de Empresa o de Creador. Las cuentas personales no son compatibles.
+- **Acceso a mensajes.** En la app de Instagram, activá **Permitir acceso a mensajes** en **Configuración → Mensajes y respuestas a historias → Herramientas conectadas**.
+- **La cuenta que vas a conectar.** Iniciá sesión con esa cuenta. No hace falta una página de Facebook.
+- **Una computadora.** La pestaña de invitaciones muchas veces no aparece en la app del celular.
+
+## Conectar la cuenta
+
+<Steps>
+  <Step title="Pedí la invitación">
+    Pasale al equipo de ContactShip el usuario de Instagram que vas a conectar. El equipo le envía una invitación de evaluador de la app **Contactship AI**.
+  </Step>
+  <Step title="Aceptá la invitación en Instagram">
+    En la computadora, iniciá sesión en instagram.com con la cuenta de la empresa. Abrí `instagram.com/accounts/manage_access/`, entrá a la pestaña **Invitaciones de evaluador** (en inglés, **Tester invites**) y hacé clic en **Aceptar** en **Contactship AI**. Cuando la aceptás, la invitación desaparece de la pestaña.
+  </Step>
+  <Step title="Creá el canal en ContactShip">
+    Andá a **Configuración → Inbox → Canales**, hacé clic en **Nuevo canal** y elegí **Instagram**. Revisá los requisitos y hacé clic en **Continuar con Instagram**.
+  </Step>
+  <Step title="Autorizá el acceso">
+    Se abre una ventana de Instagram. Iniciá sesión con la misma cuenta y hacé clic en **Permitir**. Al terminar aparece "Cuenta @usuario conectada".
+  </Step>
+  <Step title="Asigná un agente y probá">
+    Abrí la configuración del canal y asigná un agente de texto o una regla de asignación. Mandá un mensaje directo a la cuenta desde otro perfil y comprobá que llegue a **Mensajes**.
+  </Step>
+</Steps>
+
+<Tip>"Evaluador" solo significa que la cuenta puede usar la conexión de ContactShip con Instagram mientras el canal está en beta. No cambia nada en tu perfil.</Tip>
+
+## Qué no existe todavía
+
+- Facebook Messenger figura como **Próximamente** en **Nuevo canal**.
+- Las campañas masivas y las plantillas son de WhatsApp. Instagram no tiene campañas de mensajes.
+
+## Problemas frecuentes
+
+| Qué ves | Causa | Qué hacer |
+|---|---|---|
+| La pestaña **Invitaciones de evaluador** está vacía | La sesión está abierta con otra cuenta, o la invitación todavía no se envió | Cerrá sesión, entrá con la cuenta que pasaste al equipo y pedí que la reenvíen |
+| "Tu navegador bloqueó la ventana de Instagram." | El navegador bloquea ventanas emergentes | Permití ventanas emergentes para el sitio y volvé a hacer clic en **Continuar con Instagram** |
+| "No pudimos conectar la cuenta de Instagram. Intenta de nuevo." | La invitación no se aceptó, o en la ventana se inició sesión con otra cuenta | Aceptá la invitación y repetí la conexión con la misma cuenta |
+| La tarjeta **Instagram** dice **Próximamente** | El canal no está habilitado para tu organización | Pedí la habilitación a soporte |
+| Los mensajes directos no llegan | **Permitir acceso a mensajes** está desactivado | Activalo en la app de Instagram |
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="¿Puedo conectar Instagram a ContactShip?">
+    Sí. El canal está en beta y se habilita con el equipo de ContactShip. Te envían una invitación de evaluador, la aceptás en Instagram y después conectás la cuenta desde **Nuevo canal → Instagram**.
+  </Accordion>
+  <Accordion title="¿El mismo agente responde en WhatsApp y en Instagram?">
+    Sí. Un agente de texto se puede asignar a varios canales. Cada canal tiene su propia configuración de asignación y horario.
+  </Accordion>
+  <Accordion title="¿Mi cuenta personal de Instagram sirve?">
+    No. Cambiala a profesional en la app: **Configuración → Tipo de cuenta y herramientas → Cambiar a cuenta profesional**.
+  </Accordion>
+  <Accordion title="¿Puedo conectar Facebook Messenger?">
+    Todavía no. Figura como **Próximamente** en el diálogo **Nuevo canal**.
+  </Accordion>
+  <Accordion title="¿Cuánto cuesta el canal de Instagram?">
+    No tiene un costo aparte. Las respuestas del agente de IA se cobran igual que en WhatsApp: 0,03 USD por mensaje. Ver [Precios y tarifas](/es/facturacion/precios).
+  </Accordion>
+</AccordionGroup>
+
+## Ver también
+
+- [Conectar WhatsApp](/es/mensajes/conectar-whatsapp)
+- [Configurar un canal](/es/mensajes/configurar-canal)
+- [Bandeja](/es/mensajes/bandeja)

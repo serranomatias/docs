@@ -11,12 +11,22 @@ A campaign organizes outbound calls to a set of contacts. Before publishing, tes
 ## Create the campaign
 
 1. Open **Campaigns**, create a campaign, and select voice when the type picker appears.
-2. In **Details**, enter its name, schedule, calling window, verified caller ID, and retries. The form accepts **1 to 10** retries.
+2. In **Details**, enter its name, schedule, calling hours, verified caller ID, and retries.
 3. In **Agent**, choose the agent prepared for this operation. Review its instructions, tools, and published version.
 4. In **Contacts**, add recipients from a file, board, or existing campaign. Review numbers and counts before proceeding.
 5. Review the summary and publish when you are ready to place real calls according to the schedule.
 
 The calling window determines when the campaign can operate; it is separate from each call’s duration limit. This form has no concurrency control.
+
+## Calling hours and retries
+
+- **Calling hours.** By default, 9:00 to 18:00. The campaign uses each contact's local time, inferred from the phone number prefix or the contact's country. If it cannot be inferred, Bogotá time is used.
+- **Days.** The campaign calls every day within the calling hours, including Saturdays and Sundays. If you don't want to call on weekends, pause it on Friday and resume it on Monday.
+- **Retries.** With **Call retries** on, you choose the maximum **Attempts per contact**, counting the first call (2 to 10). Contacts who did not answer, were busy, failed or reached voicemail are called again. 60 minutes pass between one attempt and the next. An answered call is not retried, even if the outcome was not the expected one.
+
+## Voicemail
+
+When the agent detects voicemail or an answering machine, it hangs up and marks the call as **Voicemail**. It does not leave a recorded message. Each voicemail is charged a fixed amount per call, not per minute: see [Pricing and rates](/en/billing/pricing#call-rates). If the campaign has retries, that contact is called again.
 
 ## Track progress
 
@@ -40,7 +50,13 @@ To stop new attempts, use the campaign’s pause action and inspect calls alread
     Choose a verified number available to the organization in **My numbers**.
   </Accordion>
   <Accordion title="Why did it stop for credits?">
-    Check the balance in Billing and recheck the campaign status after topping up.
+    The campaign switches to `CREDITS_REQUIRED` when the balance drops below 1 USD. After you top up, it resumes on its own if it was created in the last 7 days; otherwise, resume it manually. See [If you run out of credits](/en/billing/credits-and-payments#if-you-run-out-of-credits).
+  </Accordion>
+  <Accordion title="How often does it call back contacts who don't answer?">
+    Every 60 minutes, until it completes the configured attempts, and always within the calling hours in the contact's local time.
+  </Accordion>
+  <Accordion title="Can the agent leave a voicemail message?">
+    No. When it detects voicemail, it hangs up. If you want to try again, turn on retries.
   </Accordion>
   <Accordion title="Where do I configure simultaneous calls?">
     The editor does not offer this setting. Contact support if your operation needs specific capacity.

@@ -1,0 +1,115 @@
+---
+title: 'Precios y tarifas'
+description: 'Precio de cada plan (Starter 49 USD, Pro 150 USD, Growth 799 USD), créditos incluidos, límites, tarifas por minuto de llamadas, costo por mensaje de IA, prueba gratis de 7 días con 10 USD y Enterprise.'
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="es" route="Facturación → Planes" />
+
+ContactShip se paga con una suscripción mensual y con créditos. El plan define los límites y trae créditos incluidos. Los créditos se descuentan según el uso: minutos de llamada, mensajes de IA y otros consumos. 1 crédito = 0,01 USD.
+
+## Planes
+
+Todos los planes son mensuales y sin permanencia. Cada plan incluye cada mes su mismo valor en créditos.
+
+| | Starter | Pro | Growth | Enterprise |
+|---|---|---|---|---|
+| Precio | 49 USD/mes | 150 USD/mes | 799 USD/mes | A medida |
+| Créditos incluidos por mes | 49 USD | 150 USD | 799 USD | A medida |
+| Agentes | 3 | 7 | 10 | A medida |
+| Campañas | 3 | 5 | 8 | A medida |
+| Contactos | 100.000 | 100.000 | 200.000 | Sin límite |
+| Números salientes | 3 | 5 | 6 | A medida |
+| Canales de WhatsApp | 1 | 2 | 8 | A medida |
+| Miembros | 2 | 5 | 8 | A medida |
+| Widgets | 2 | 5 | 8 | A medida |
+| Organizaciones | 1 | 1 | 1 | A medida |
+| API | Sí | Sí | Sí | Sí |
+| Duración máxima por llamada | 7 minutos | 30 minutos | 60 minutos | 60 minutos |
+
+La bandeja de mensajes y los agentes de texto están en todos los planes. Lo que cambia entre planes es la cantidad de canales.
+
+Enterprise tiene límites, precios y soporte a la medida. Se cotiza en una reunión con el equipo: ver [Soporte](/es/comenzar/soporte).
+
+## Prueba gratis
+
+Al registrarte tenés 7 días de prueba sin tarjeta y 10 USD en créditos de regalo. Durante la prueba la organización usa el plan Free: 1 agente, 1 miembro, 1 canal de WhatsApp, llamadas de hasta 3 minutos, sin campañas, sin widgets y sin API.
+
+Cuando termina la prueba, la cuenta queda en pausa y solo se puede entrar a **Facturación** para elegir un plan. Ver [Créditos y pagos](/es/facturacion/creditos-y-pagos).
+
+## Tarifas de llamadas
+
+Se cobran en créditos. El costo depende del tipo de llamada, del resultado y del plan.
+
+| Tipo de llamada | Unidad | Free (prueba) | Starter | Pro | Growth |
+|---|---|---|---|---|---|
+| Saliente contestada | por minuto | 0,40 | 0,35 | 0,32 | 0,28 |
+| Entrante contestada | por minuto | 0,30 | 0,35 | 0,32 | 0,28 |
+| Widget contestada | por minuto | 0,30 | 0,35 | 0,32 | 0,28 |
+| Llamada web desde la app | por minuto | 0,20 | 0,175 | 0,16 | 0,16 |
+| Saliente que cae en buzón de voz | por llamada | 0,15 | 0,12 | 0,10 | 0,10 |
+| Saliente no contestada | por llamada | 0,08 | 0,05 | 0,03 | 0,02 |
+
+Valores en USD. Las llamadas salientes que se inician por API tienen las mismas tarifas, salvo la no contestada en Growth: 0,05 USD por llamada.
+
+Transferir una llamada a una persona no tiene un cargo aparte en esta tabla. Las llamadas de personas desde el [softphone](/es/contact-center/softphone) tienen su propia tarifa de telefonía, según el país.
+
+## Tarifas de mensajería
+
+Iguales en todos los planes.
+
+| Concepto | Unidad | Precio |
+|---|---|---|
+| Respuesta del agente de IA | por mensaje enviado | 0,03 USD |
+| Mensaje de bienvenida, fuera de horario o predefinido | por mensaje enviado | 0,03 USD |
+| Seguimiento automático del agente | por mensaje enviado | 0,03 USD |
+| Mensaje de una campaña de WhatsApp | por mensaje enviado | 0,01 USD |
+| Envío de un archivo (imagen, PDF, video) | por envío | 0,02 USD |
+| Nota de voz de IA | por 1.000 caracteres dichos | 0,08 a 0,16 USD, según el modelo de voz |
+
+Se cobra cada mensaje que envía la IA, no la conversación. Los mensajes que escribe el cliente y los que responde una persona del equipo desde la bandeja no se cobran. Detalle de las notas de voz: [Notas de voz](/es/agentes-de-texto/notas-de-voz#costos).
+
+<Note>Meta cobra aparte sus propias tarifas de WhatsApp, por ejemplo por plantillas de marketing. Esos cargos no salen de los créditos de ContactShip: los factura Meta a la cuenta de WhatsApp Business.</Note>
+
+## Números de teléfono
+
+Los números para recibir llamadas se pagan como una suscripción mensual aparte del plan: 10 USD/mes en Argentina, México, Estados Unidos y Canadá, y 15 USD/mes en Colombia. Ver [Mis números](/es/llamadas/mis-numeros).
+
+## Cómo estimar el consumo
+
+- Una campaña de 1.000 llamadas contestadas de 2 minutos en Pro: 1.000 × 2 × 0,32 = 640 USD en créditos.
+- Un agente de WhatsApp que envía 3.000 respuestas por mes: 3.000 × 0,03 = 90 USD en créditos.
+
+Las llamadas no contestadas y los buzones de voz también consumen. Revisá el consumo real en **Facturación**.
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="¿El precio del plan incluye créditos?">
+    Sí. Cada mes el plan carga su mismo valor en créditos: 49 USD en Starter, 150 USD en Pro y 799 USD en Growth. Si se terminan, podés comprar más o activar la recarga automática.
+  </Accordion>
+  <Accordion title="¿Los créditos que no uso se pierden?">
+    No. Los créditos que no usás se acumulan para el mes siguiente. Los créditos no son reembolsables.
+  </Accordion>
+  <Accordion title="¿Se cobra por conversación o por mensaje?">
+    Por mensaje. Cada respuesta que envía la IA cuesta 0,03 USD. Los mensajes del cliente y los que manda una persona del equipo no se cobran.
+  </Accordion>
+  <Accordion title="¿Se cobran las llamadas que no contestan?">
+    Sí, con un monto fijo por llamada: entre 0,02 y 0,05 USD según el plan. Si cae en buzón de voz, entre 0,10 y 0,12 USD. Ver la tabla de tarifas de llamadas.
+  </Accordion>
+  <Accordion title="¿Hay permanencia o contrato anual?">
+    No. Los planes son mensuales y sin permanencia. Podés cancelar desde **Facturación → Gestionar suscripción**.
+  </Accordion>
+  <Accordion title="¿Hay un plan más barato que Starter?">
+    No. Starter es el plan de entrada. Para probar sin pagar está la prueba gratis de 7 días.
+  </Accordion>
+  <Accordion title="¿Cuánto cuesta Enterprise?">
+    No tiene precio público. Se arma una propuesta según el volumen y la operación, después de una reunión con el equipo.
+  </Accordion>
+</AccordionGroup>
+
+## Ver también
+
+- [Planes y límites](/es/facturacion/planes)
+- [Créditos y pagos](/es/facturacion/creditos-y-pagos)
+- [Mis números](/es/llamadas/mis-numeros)
