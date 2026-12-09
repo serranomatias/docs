@@ -21,13 +21,13 @@ Choose **Add field** or open the full field list. The panel previews up to five 
 |---|---|
 | Type | Text (`string`), Options (`enum`), Yes/No (`boolean`), or Number (`number`). |
 | Name | Unique lowercase key using letters, numbers, and underscores, beginning with a letter. |
-| What to extract | A concrete instruction of up to 300 characters. |
+| What to extract | A concrete instruction of up to 3,000 characters. A counter under the box shows how many you have used. |
 | Choices | For enums: at least two distinct, nonempty choices. |
 | Required | Requests a value on every analyzed call; it does not create evidence absent from the conversation. |
 
 For example, extract `requested_service` as text and `appointment_confirmed` as a boolean, explaining that merely discussing a time is not a confirmed booking. Review the transcript and tool result before interpreting extracted values as completed external actions.
 
-**Edit as JSON** accepts an array with `type`, `name`, `description`, `required`, and enum `choices`. Valid edits update the draft. **Copy example for AI** provides the expected format for preparing fields elsewhere. Removing a field stops future extraction after publication and preserves previously collected data.
+**Edit as JSON** accepts an array with `type`, `name`, `description`, `required`, and enum `choices`. Each `description` takes up to 3,000 characters, spaces included; a longer one is rejected with a message that names the field. Valid edits update the draft. **Copy example for AI** provides the expected format for preparing fields elsewhere. Removing a field stops future extraction after publication and preserves previously collected data.
 
 ## Attach evaluations
 

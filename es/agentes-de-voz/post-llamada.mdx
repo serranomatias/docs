@@ -33,7 +33,7 @@ La subsección muestra hasta 5 campos como vista previa. **Ver todos** o **Ver t
 |---|---|---|---|
 | **Tipo** | Cómo devuelve el valor el agente. | **Texto** (`string`): "Texto libre, como un nombre completo o un resumen." **Opciones** (`enum`): "Un valor de una lista que tú defines." **Sí / No** (`boolean`): "Verdadero o falso." **Número** (`number`): "Un valor numérico, como una cantidad o una puntuación." | Texto |
 | **Nombre del campo** | "Es la clave que recibes de vuelta." | Minúsculas, números y guiones bajos, empezando por una letra. Único dentro del agente. | vacío |
-| **Qué extraer** | "El agente lee esto para decidir qué extraer. Sé concreto." | Hasta 300 caracteres. | vacío |
+| **Qué extraer** | "El agente lee esto para decidir qué extraer. Sé concreto." | Hasta 3000 caracteres. Un contador debajo del cuadro muestra cuántos llevás. | vacío |
 | **Opciones** | Solo con el tipo Opciones. Los valores permitidos. | Al menos 2, distintas entre sí y no vacías. **Añadir opción** agrega filas. | 2 filas vacías |
 | **Obligatorio** | "El agente debe devolver un valor para este campo en todas las llamadas." | Activado o desactivado | desactivado |
 
@@ -43,7 +43,7 @@ Al editar un campo: "Los cambios se aplican a las llamadas analizadas a partir d
 
 En el panel lateral, **Editar como JSON** muestra todos los campos como un array. "Pega o edita todo el array. Los cambios se aplican mientras escribes, en cuanto el JSON es válido." **Formatear** ordena la sangría. **Copiar ejemplo para IA** copia al portapapeles un prompt con el formato exacto y un ejemplo, para pegarlo en tu asistente de IA y pedirle los campos que necesitás; después pegás la respuesta en el editor.
 
-Cada objeto acepta `type`, `name`, `description`, `required` y, solo con `enum`, `choices`.
+Cada objeto acepta `type`, `name`, `description`, `required` y, solo con `enum`, `choices`. Cada `description` admite hasta 3000 caracteres, espacios incluidos; si una pasa el límite, el editor avisa qué campo es.
 
 ### Ejemplo: agente de cobranzas
 
@@ -140,10 +140,11 @@ El campo es parte del borrador. Si cambiás la URL y no publicás, las llamadas 
 | "Ponle un nombre al campo." | Guardaste un campo de análisis sin nombre. | Completá **Nombre del campo**. |
 | "Usa minúsculas, números y guiones bajos, empezando por una letra." | El nombre tiene mayúsculas, espacios, tildes o empieza con número. | Usá el formato `nombre_cliente`. |
 | "Ya hay otro campo con este nombre." | El agente ya tiene un campo con esa clave. | Cambiá el nombre o editá el campo existente. |
-| "La descripción no puede pasar de 300 caracteres." | **Qué extraer** supera el límite. | Acortá la descripción. |
+| "Usa como máximo 3000 caracteres." | **Qué extraer** pasa de 3000 caracteres. | Acortá la descripción; el contador debajo del cuadro muestra cuánto sobra. |
 | "Añade al menos dos opciones." / "Las opciones deben ser distintas entre sí." / "Las opciones no pueden estar vacías." | Un campo **Opciones** tiene menos de dos valores, valores repetidos o filas vacías. | Corregí la lista de opciones. |
 | "Esto no es JSON válido. Revisa si falta una coma, una comilla o un corchete." | El texto del editor JSON no se puede leer. | Corregí la sintaxis; los cambios se aplican cuando el JSON vuelve a ser válido. |
 | "El nivel superior tiene que ser un array de campos, entre [ ]." | Pegaste un objeto suelto en lugar de una lista. | Envolvé los campos entre corchetes. |
+| "El campo 2 (motivo) tiene una «description» de 3120 caracteres. Usa como máximo 3000." | En el editor JSON, la `description` de un campo pasa de 3000 caracteres. El número es la posición del campo en el array; si tiene nombre, va entre paréntesis. | Acortá esa `description`; los cambios se aplican cuando el JSON vuelve a ser válido. |
 | "Un agente puede tener como máximo 15 evaluaciones" | Intentaste conectar el criterio 16. | Desconectá uno antes de conectar otro. |
 | "No se pudieron cargar las evaluaciones. Revisá tu conexión e intentá de nuevo." | Falló la carga de criterios. | Presioná **Reintentar**. |
 | "No se pudo actualizar la asignación de tablero" | Falló el guardado del tablero. | Volvé a elegir el tablero; si persiste, contactá a soporte. |
