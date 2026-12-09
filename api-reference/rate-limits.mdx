@@ -23,6 +23,7 @@ Send `limit` and `offset` together on endpoints that support them. Begin with a 
 |---|---|
 | Read-only GET | Retry transient failures with bounded backoff. |
 | Validation or authentication error | Correct the request or credentials first. |
+| Plan inactive (`403` with `code` `PLAN_INACTIVE`) | Do not retry. The owner of the organization chooses a paid plan at `upgrade_url`. |
 | Create a call, message, task, or comment | Check whether the first request succeeded before repeating it. |
 | Send events | Repeat the whole request with the same `event_id` values: events already stored come back as `duplicate`. |
 | Agent update | Read the current configuration before resubmitting an uncertain update. |

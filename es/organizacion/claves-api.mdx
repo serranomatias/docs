@@ -4,9 +4,9 @@ description: "Generá y administrá la clave de tu organización. Revisá acceso
 ---
 import { Availability } from '/snippets/availability.mdx';
 
-<Availability lang="es" route="Claves API" permission="organization.create para generar" plan="Plan con acceso a API" />
+<Availability lang="es" route="Claves API" permission="organization.create para generar" plan="Todos los planes · Free durante la prueba" />
 
-La clave API identifica a tu organización ante la API pública de ContactShip. La app admite una clave por organización. El plan debe incluir acceso a la API; un permiso administrativo no reemplaza ese requisito.
+La clave API identifica a tu organización ante la API pública de ContactShip. La app admite una clave por organización. Todos los planes incluyen acceso a la API; en el plan Free, la clave funciona hasta que termina la prueba gratuita.
 
 ## Generar y usar
 
@@ -25,7 +25,7 @@ Reemplazá `YOUR_API_KEY` en tu entorno privado. No incluyas la clave en página
 
 | Requisito | Aplicación |
 |---|---|
-| Acceso API del plan | Necesario para generar la clave |
+| Plan | Cualquier plan puede generar la clave. En Free, las solicitudes dejan de funcionar cuando termina la prueba gratuita |
 | `organization.create` | Generar |
 | `organization.delete` | Eliminar desde el menú de la clave |
 | Organización activa | Determina a qué organización pertenece la clave |
@@ -45,7 +45,7 @@ Si necesitás reemplazarla, coordiná la eliminación, generación y actualizaci
 | Situación | Qué revisar |
 |---|---|
 | Ya existe una clave para la organización | Revisá la tarjeta existente; la app no genera una segunda clave simultánea. |
-| La app muestra un límite de plan | Comprobá el acceso API en **Planes**. |
+| Las solicitudes responden `403` con `code` `PLAN_INACTIVE` | Terminó la prueba gratuita. El propietario de la organización elige un plan en **Planes** y la misma clave vuelve a funcionar. Ver [el error en la referencia de la API](/api-reference/introduction#plan-inactive). |
 | No aparece el botón para generar | Revisá `organization.create`. |
 | La integración recibe un error de autenticación | Comprobá encabezado, clave vigente y organización. No compartas el secreto con soporte. |
 
