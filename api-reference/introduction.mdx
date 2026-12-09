@@ -7,7 +7,7 @@ The ContactShip API connects your systems to the operations documented in this r
 
 ## Authenticate
 
-Create an organization key in **Organization → API Keys** with a plan that includes API access and the required permissions. The key belongs to one organization. Send it in the `x-api-key` header and keep it in a server-side credential store.
+Create an organization key in **Organization → API Keys** with the required permissions. Every plan includes API access; on the Free plan, it lasts until the free trial ends. The key belongs to one organization. Send it in the `x-api-key` header and keep it in a server-side credential store.
 
 Start with a read-only balance request:
 
@@ -30,12 +30,30 @@ Creation or update can have immediate effects. API voice-agent creation publishe
 
 - For validation errors, correct the fields rather than retrying unchanged.
 - For authentication failures, check the key, organization, and access.
+- For `403` with `code` `PLAN_INACTIVE`, the free trial of the organization has ended. See [Plan inactive](#plan-inactive).
 - For `429`, honor `Retry-After` when present and reduce request frequency.
 - After a timeout on a write, inspect the resulting resource before repeating it to avoid duplicate calls, comments, or tasks.
 
 A `401` response alone does not establish that a URL is a supported endpoint. Use the contracts in this reference.
 
 See [Rate limits](/api-reference/rate-limits), [Webhooks](/api-reference/webhooks), and [API keys](/en/organization/api-keys). Contact [support@contactship.ai](mailto:support@contactship.ai) with the method, endpoint, timestamp, and sanitized response when investigating an integration.
+
+### Plan inactive
+
+When the owner of the organization is on the Free plan and the free trial has ended, every request with a key of that organization answers `403` with `code` `PLAN_INACTIVE` and the link to choose a plan in `upgrade_url`:
+
+```json
+{
+  "statusCode": 403,
+  "message": "The free trial of this organization has ended. Upgrade to a paid plan to keep using the API: https://app.contactship.ai/settings/billing/plans",
+  "code": "PLAN_INACTIVE",
+  "upgrade_url": "https://app.contactship.ai/settings/billing/plans"
+}
+```
+
+Read `code` rather than the message text. Every endpoint returns `code` and `upgrade_url`; the other fields follow the usual error format of the endpoint, so legacy integration endpoints send `success: false` instead of `statusCode`.
+
+Do not retry the request: it gets the same answer until the owner chooses a paid plan in **Plans**. After that, the same key works again, without generating a new one. Paid plans, Enterprise included, never get this error.
 
 
 ## Plan your integration

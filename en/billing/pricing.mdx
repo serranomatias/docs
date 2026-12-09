@@ -33,9 +33,9 @@ Enterprise has custom limits, pricing and support. It is quoted in a meeting wit
 
 ## Free trial
 
-When you sign up, you get a 7-day trial with no card and 10 USD in free credits. During the trial the organization uses the Free plan: 1 agent, 1 member, 1 WhatsApp channel, calls of up to 3 minutes, no campaigns, no widgets and no API.
+When you sign up, you get a 7-day trial with no card and 10 USD in free credits. During the trial the organization uses the Free plan: 1 agent, 1 member, 1 WhatsApp channel, calls of up to 3 minutes, API access, no campaigns and no widgets.
 
-When the trial ends, the account is paused and you can only open **Billing** to choose a plan. See [Credits and payments](/en/billing/credits-and-payments).
+When the trial ends, the account is paused and you can only open **Billing** to choose a plan. Until you choose one, API requests answer `403` with `code` `PLAN_INACTIVE` ([details](/api-reference/introduction#plan-inactive)). See [Credits and payments](/en/billing/credits-and-payments).
 
 ## Call rates
 

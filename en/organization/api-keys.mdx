@@ -4,9 +4,9 @@ description: "Generate and manage your organization key. Check plan access, perm
 ---
 import { Availability } from '/snippets/availability.mdx';
 
-<Availability lang="en" route="API keys" permission="organization.create to generate" plan="Plan with API access" />
+<Availability lang="en" route="API keys" permission="organization.create to generate" plan="All plans · Free during the trial" />
 
-The API key identifies your organization to ContactShip's public API. The app supports one key per organization. Your plan must include API access; administrative permissions do not replace that requirement.
+The API key identifies your organization to ContactShip's public API. The app supports one key per organization. Every plan includes API access; on the Free plan, the key works until the free trial ends.
 
 ## Generate and use
 
@@ -25,7 +25,7 @@ Replace `YOUR_API_KEY` in your private environment. Do not place keys in public 
 
 | Requirement | Application |
 |---|---|
-| Plan with API access | Required to generate a key |
+| Plan | Any plan can generate a key. On Free, requests stop working when the free trial ends |
 | `organization.create` | Generate |
 | `organization.delete` | Delete from the key menu |
 | Active organization | Determines the organization that owns the key |
@@ -45,7 +45,7 @@ Coordinate deletion, generation and dependent system updates. A coexistence peri
 | Situation | What to check |
 |---|---|
 | A key already exists | Review the existing card; the app does not generate a second simultaneous key. |
-| A plan restriction appears | Check API access under **Plans**. |
+| Requests answer `403` with `code` `PLAN_INACTIVE` | The free trial ended. The owner of the organization chooses a plan in **Plans** and the same key works again. See [Plan inactive](/api-reference/introduction#plan-inactive). |
 | Generate button is missing | Check `organization.create`. |
 | Integration authentication fails | Check the header, current key and organization. Do not share the secret with support. |
 
