@@ -284,7 +284,16 @@
                   "api-reference/endpoint/list-agents",
                   "api-reference/endpoint/update-agent",
                   "api-reference/endpoint/delete-agent",
-                  "api-reference/endpoint/list-voices"
+                  "api-reference/endpoint/assign-agent-board",
+                  "api-reference/endpoint/list-agent-versions",
+                  "api-reference/endpoint/get-published-agent-version",
+                  "api-reference/endpoint/get-agent-draft",
+                  "api-reference/endpoint/open-agent-draft",
+                  "api-reference/endpoint/update-agent-draft",
+                  "api-reference/endpoint/publish-agent-version",
+                  "api-reference/endpoint/rollback-agent-version",
+                  "api-reference/endpoint/list-voices",
+                  "api-reference/endpoint/get-voice"
                 ]
               },
               {
@@ -629,7 +638,16 @@
                   "api-reference/endpoint/list-agents",
                   "api-reference/endpoint/update-agent",
                   "api-reference/endpoint/delete-agent",
-                  "api-reference/endpoint/list-voices"
+                  "api-reference/endpoint/assign-agent-board",
+                  "api-reference/endpoint/list-agent-versions",
+                  "api-reference/endpoint/get-published-agent-version",
+                  "api-reference/endpoint/get-agent-draft",
+                  "api-reference/endpoint/open-agent-draft",
+                  "api-reference/endpoint/update-agent-draft",
+                  "api-reference/endpoint/publish-agent-version",
+                  "api-reference/endpoint/rollback-agent-version",
+                  "api-reference/endpoint/list-voices",
+                  "api-reference/endpoint/get-voice"
                 ]
               },
               {

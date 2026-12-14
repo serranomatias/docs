@@ -1,0 +1,175 @@
+---
+title: 'List Agent Versions'
+api: 'GET /v1/agents/{agentId}/versions'
+description: 'List every version of a voice agent: the draft, the published one and the archived ones'
+---
+
+Lists the versions of a voice agent, newest first. Every change to a voice agent is saved as a version, in one of three states:
+
+- `draft`: changes being prepared. They reach no call until they are published. An agent has one draft at most.
+- `published`: the configuration that calls use. An agent has one published version.
+- `archived`: versions that were published before. You can bring one back with [Roll Back Agent Version](/api-reference/endpoint/rollback-agent-version).
+
+To prepare changes without affecting calls, [open a draft](/api-reference/endpoint/open-agent-draft), [change it](/api-reference/endpoint/update-agent-draft) as many times as you need and [publish it](/api-reference/endpoint/publish-agent-version). [Update Agent](/api-reference/endpoint/update-agent) does the three steps in one call.
+
+## Path Parameters
+
+<ParamField path="agentId" type="string" required>
+  The UUID of the agent. Get it from [List Agents](/api-reference/endpoint/list-agents).
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. A personal key needs the `agents.read` permission.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": array }`. Each version has:
+
+<ResponseField name="id" type="string">
+  Version ID (UUID). Use it to [publish](/api-reference/endpoint/publish-agent-version) a version or to [roll back](/api-reference/endpoint/rollback-agent-version) to it.
+</ResponseField>
+
+<ResponseField name="agent_id" type="string">
+  ID of the agent.
+</ResponseField>
+
+<ResponseField name="version_number" type="number">
+  Number of the version, counting from 1.
+</ResponseField>
+
+<ResponseField name="status" type="string">
+  `draft`, `published` or `archived`.
+</ResponseField>
+
+<ResponseField name="changelog" type="string | null">
+  What changed, or `null`. The first version says `Initial version`, a change made with [Update Agent](/api-reference/endpoint/update-agent) says `API update` and a roll back says `Rollback to v<number>`.
+</ResponseField>
+
+<ResponseField name="author_id" type="string | null">
+  User who made the change, when known. `null` for changes made with an organization key.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  When the version was created (ISO 8601).
+</ResponseField>
+
+<ResponseField name="published_at" type="string | null">
+  When the version was published (ISO 8601). `null` for a draft. An archived version keeps the date it was published.
+</ResponseField>
+
+Each version also carries the configuration of the agent at that version: the fields described in [Update Agent](/api-reference/endpoint/update-agent), such as `prompt`, `voice_id`, `begin_message` and `tools`. The `name` is not part of a version: it belongs to the agent.
+
+## Error Codes
+
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `agents.read`
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X GET "https://api.contactship.ai/v1/agents/7c2e9f4a-1b6d-4e83-a5f0-3d8b6c1e9a27/versions" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const agentId = '7c2e9f4a-1b6d-4e83-a5f0-3d8b6c1e9a27';
+const response = await fetch(`https://api.contactship.ai/v1/agents/${agentId}/versions`, {
+  headers: { 'x-api-key': 'your-api-key' },
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const { data: versions } = await response.json();
+const published = versions.find((version) => version.status === 'published');
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": [
+    {
+      "person_name": "Ana",
+      "language": "es-419",
+      "webhook_url": null,
+      "conversation_purpose": "Answer showroom questions.",
+      "prompt": "Answer only with the business information provided. Ask a person for help when information is missing.",
+      "volume": 1,
+      "voice_id": "voice_2d7f9a1c4b8e6f0a3c5d7e9b",
+      "interruption_sensitivity": 1,
+      "ambient_sound": null,
+      "ambient_sound_volume": null,
+      "voice_speed": 1,
+      "voice_temperature": 1,
+      "post_call_analysis_data": null,
+      "tools": [
+        {
+          "name": "end_call",
+          "type": "end_call",
+          "description": "End call if both parts are saying goodbye"
+        }
+      ],
+      "begin_message": "Hi, this is Ana from the showroom. Are you calling about a visit?",
+      "max_call_duration_ms": null,
+      "voice_model": null,
+      "begin_message_delay_ms": 0,
+      "timezone": "America/Mexico_City",
+      "start_speaker": null,
+      "responsiveness": 1,
+      "boosted_keywords": null,
+      "id": "e8b4f2a6-3c9d-4f17-8a5e-1b7d9c3f6e40",
+      "agent_id": "7c2e9f4a-1b6d-4e83-a5f0-3d8b6c1e9a27",
+      "version_number": 2,
+      "status": "published",
+      "changelog": "New opening line",
+      "author_id": null,
+      "created_at": "2026-12-14T22:38:01.38+00:00",
+      "published_at": "2026-12-14T22:38:03.849+00:00"
+    },
+    {
+      "person_name": "Ana",
+      "language": "es-419",
+      "webhook_url": null,
+      "conversation_purpose": "Answer showroom questions.",
+      "prompt": "Answer only with the business information provided. Ask a person for help when information is missing.",
+      "volume": 1,
+      "voice_id": "voice_2d7f9a1c4b8e6f0a3c5d7e9b",
+      "interruption_sensitivity": 1,
+      "ambient_sound": null,
+      "ambient_sound_volume": null,
+      "voice_speed": 1,
+      "voice_temperature": 1,
+      "post_call_analysis_data": null,
+      "tools": [
+        {
+          "name": "end_call",
+          "type": "end_call",
+          "description": "End call if both parts are saying goodbye"
+        }
+      ],
+      "begin_message": "Hi, this is Ana from the showroom. How can I help you?",
+      "max_call_duration_ms": null,
+      "voice_model": null,
+      "begin_message_delay_ms": 0,
+      "timezone": "America/Mexico_City",
+      "start_speaker": null,
+      "responsiveness": 1,
+      "boosted_keywords": null,
+      "id": "5d1a8c3e-7f2b-4a96-b0e4-9c6f2d8a1b53",
+      "agent_id": "7c2e9f4a-1b6d-4e83-a5f0-3d8b6c1e9a27",
+      "version_number": 1,
+      "status": "archived",
+      "changelog": "Initial version",
+      "author_id": null,
+      "created_at": "2026-12-14T22:37:41.95+00:00",
+      "published_at": "2026-12-14T22:37:42.824+00:00"
+    }
+  ]
+}
+```
+</ResponseExample>
