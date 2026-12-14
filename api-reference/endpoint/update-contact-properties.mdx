@@ -1,0 +1,138 @@
+---
+title: 'Update Contact Properties'
+api: 'PUT /v1/organization/contact-properties'
+description: 'Replace the custom contact fields of your organization'
+---
+
+Changes your organization's contact properties. Send `properties` with the **complete** list: it replaces the current one, and any property you leave out is removed from the configuration. `external_data`, when you send it, replaces the stored one too. A body parameter you leave out stays as it is.
+
+The values already saved in your contacts do not change. To add one property without losing the others, read the current list with [Get Contact Properties](/api-reference/endpoint/get-contact-properties), append it and send the whole list.
+
+Your organization needs a configuration first: if it has none, create it with [Create Contact Properties](/api-reference/endpoint/create-contact-properties).
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key can change the configuration. A personal key needs the `contacts.update` permission.
+</ParamField>
+
+## Body Parameters
+
+<ParamField body="properties" type="array">
+  The complete list of custom contact fields.
+  <Expandable title="Property object">
+    <ParamField body="type" type="string" required>
+      Kind of value: `text`, `number`, `boolean`, `date`, `select` or `multiselect`.
+    </ParamField>
+    <ParamField body="field" type="string" required>
+      Key of the property. It is stored in snake_case: `Services Customer`, `services-customer` and `ServicesCustomer` are all saved as `services_customer`. Characters other than unaccented letters, digits and `_` are removed, so `Interés` is saved as `inters`.
+    </ParamField>
+    <ParamField body="label" type="string" required>
+      Name shown in the contact's profile.
+    </ParamField>
+    <ParamField body="index" type="number" required>
+      Position of the property in the profile, starting at `0`.
+    </ParamField>
+    <ParamField body="options" type="array">
+      For `select` and `multiselect`: the choices. Each one needs a `label` (shown) and a `value` (stored), both non-empty strings.
+    </ParamField>
+    <ParamField body="required" type="boolean">
+      Marks the property as required.
+    </ParamField>
+    <ParamField body="placeholder" type="string">
+      Hint shown in the empty input.
+    </ParamField>
+    <ParamField body="description" type="string">
+      Description of the property.
+    </ParamField>
+    <ParamField body="default" type="any">
+      Default value.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="external_data" type="object">
+  Fields mapped for an external system: each key is the name of the system and its value is an array of property objects with the same shape as `properties`.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": object }`, with the configuration after the change: `properties`, `external_data`, `created_at` and `updated_at`, as described in [Get Contact Properties](/api-reference/endpoint/get-contact-properties).
+
+## Error Codes
+
+- `400 Bad Request` — Invalid body: `properties` not an array, a property without `type`, `field`, `label` or `index`, a `type` outside the list, or an invalid `external_data`
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contacts.update`
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error, also returned when the organization has no configuration yet
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X PUT "https://api.contactship.ai/v1/organization/contact-properties" \
+  -H "x-api-key: your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "properties": [
+      { "type": "text", "field": "interes", "label": "Interés", "index": 0, "required": false, "placeholder": "" },
+      { "type": "text", "field": "segmento", "label": "Segmento", "index": 1, "required": false, "placeholder": "" },
+      { "type": "text", "field": "origen_del_lead", "label": "Origen del lead", "index": 2, "required": false, "placeholder": "" }
+    ]
+  }'
+```
+
+```javascript JavaScript — add one property
+const base = 'https://api.contactship.ai/v1/organization/contact-properties';
+const headers = { 'x-api-key': 'your-api-key', 'Content-Type': 'application/json' };
+
+const { data } = await (await fetch(base, { headers })).json();
+const properties = [
+  ...data.properties,
+  { type: 'text', field: 'canal_preferido', label: 'Canal preferido', index: data.properties.length },
+];
+
+const response = await fetch(base, { method: 'PUT', headers, body: JSON.stringify({ properties }) });
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": {
+    "properties": [
+      {
+        "type": "text",
+        "field": "interes",
+        "index": 0,
+        "label": "Interés",
+        "required": false,
+        "placeholder": ""
+      },
+      {
+        "type": "text",
+        "field": "segmento",
+        "index": 1,
+        "label": "Segmento",
+        "required": false,
+        "placeholder": ""
+      },
+      {
+        "type": "text",
+        "field": "origen_del_lead",
+        "index": 2,
+        "label": "Origen del lead",
+        "required": false,
+        "placeholder": ""
+      }
+    ],
+    "external_data": null,
+    "created_at": "2026-11-26T17:20:09.353257+00:00",
+    "updated_at": "2026-12-14T17:01:41.789+00:00"
+  }
+}
+```
+</ResponseExample>

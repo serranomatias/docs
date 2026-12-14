@@ -1,0 +1,130 @@
+---
+title: 'Create Contact Properties'
+api: 'POST /v1/organization/contact-properties'
+description: 'Define the custom contact fields of your organization for the first time'
+---
+
+Creates your organization's contact properties: the custom fields shown in each contact's profile and accepted in a contact's `additional_data`. Your organization has a single configuration, so this endpoint works once. If the organization already has one, it answers `409 Conflict`: change it with [Update Contact Properties](/api-reference/endpoint/update-contact-properties) instead.
+
+Check what is defined today with [Get Contact Properties](/api-reference/endpoint/get-contact-properties).
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key can create the configuration. A personal key needs the `contacts.update` permission.
+</ParamField>
+
+## Body Parameters
+
+<ParamField body="properties" type="array" required>
+  The custom contact fields.
+  <Expandable title="Property object">
+    <ParamField body="type" type="string" required>
+      Kind of value: `text`, `number`, `boolean`, `date`, `select` or `multiselect`.
+    </ParamField>
+    <ParamField body="field" type="string" required>
+      Key of the property. It is stored in snake_case: `Services Customer`, `services-customer` and `ServicesCustomer` are all saved as `services_customer`. Characters other than unaccented letters, digits and `_` are removed, so `Interés` is saved as `inters`.
+    </ParamField>
+    <ParamField body="label" type="string" required>
+      Name shown in the contact's profile.
+    </ParamField>
+    <ParamField body="index" type="number" required>
+      Position of the property in the profile, starting at `0`.
+    </ParamField>
+    <ParamField body="options" type="array">
+      For `select` and `multiselect`: the choices. Each one needs a `label` (shown) and a `value` (stored), both non-empty strings.
+    </ParamField>
+    <ParamField body="required" type="boolean">
+      Marks the property as required.
+    </ParamField>
+    <ParamField body="placeholder" type="string">
+      Hint shown in the empty input.
+    </ParamField>
+    <ParamField body="description" type="string">
+      Description of the property.
+    </ParamField>
+    <ParamField body="default" type="any">
+      Default value.
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="external_data" type="object">
+  Fields mapped for an external system: each key is the name of the system and its value is an array of property objects with the same shape as `properties`.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 201, "data": object }`, with the configuration you created: `properties`, `external_data`, `created_at` and `updated_at`, as described in [Get Contact Properties](/api-reference/endpoint/get-contact-properties).
+
+## Error Codes
+
+- `400 Bad Request` — Invalid body: `properties` missing or not an array, a property without `type`, `field`, `label` or `index`, a `type` outside the list, or an invalid `external_data`
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contacts.update`
+- `409 Conflict` — `Organization already has contact properties configured`: use [Update Contact Properties](/api-reference/endpoint/update-contact-properties)
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X POST "https://api.contactship.ai/v1/organization/contact-properties" \
+  -H "x-api-key: your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "properties": [
+      { "type": "text", "field": "interes", "label": "Interés", "index": 0 },
+      {
+        "type": "select",
+        "field": "segmento",
+        "label": "Segmento",
+        "index": 1,
+        "options": [
+          { "label": "Pymes", "value": "pymes" },
+          { "label": "Corporativo", "value": "corporativo" }
+        ]
+      }
+    ]
+  }'
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 201,
+  "data": {
+    "properties": [
+      {
+        "type": "text",
+        "field": "interes",
+        "index": 0,
+        "label": "Interés"
+      },
+      {
+        "type": "select",
+        "field": "segmento",
+        "index": 1,
+        "label": "Segmento",
+        "options": [
+          { "label": "Pymes", "value": "pymes" },
+          { "label": "Corporativo", "value": "corporativo" }
+        ]
+      }
+    ],
+    "external_data": null,
+    "created_at": "2026-12-14T17:01:41.789+00:00",
+    "updated_at": "2026-12-14T17:01:41.789+00:00"
+  }
+}
+```
+
+```json 409 Already configured
+{
+  "statusCode": 409,
+  "message": "Organization already has contact properties configured"
+}
+```
+</ResponseExample>

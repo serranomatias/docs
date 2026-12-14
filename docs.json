@@ -271,7 +271,9 @@
               {
                 "group": "Organización",
                 "pages": [
-                  "api-reference/endpoint/get-credits"
+                  "api-reference/endpoint/get-credits",
+                  "api-reference/endpoint/validate-api-key",
+                  "api-reference/endpoint/list-organization-users"
                 ]
               },
               {
@@ -294,12 +296,16 @@
                   "api-reference/endpoint/get-contact-call-history",
                   "api-reference/endpoint/get-contact-call-history-by-phone",
                   "api-reference/endpoint/update-contact",
+                  "api-reference/endpoint/update-contact-additional-data",
                   "api-reference/endpoint/delete-contact",
                   "api-reference/endpoint/get-contact-comments",
                   "api-reference/endpoint/create-comment",
                   "api-reference/endpoint/get-contact-tags",
                   "api-reference/endpoint/add-contact-tag",
-                  "api-reference/endpoint/remove-contact-tag"
+                  "api-reference/endpoint/remove-contact-tag",
+                  "api-reference/endpoint/get-contact-properties",
+                  "api-reference/endpoint/create-contact-properties",
+                  "api-reference/endpoint/update-contact-properties"
                 ]
               },
               {
@@ -582,7 +588,9 @@
               {
                 "group": "Organization",
                 "pages": [
-                  "api-reference/endpoint/get-credits"
+                  "api-reference/endpoint/get-credits",
+                  "api-reference/endpoint/validate-api-key",
+                  "api-reference/endpoint/list-organization-users"
                 ]
               },
               {
@@ -605,12 +613,16 @@
                   "api-reference/endpoint/get-contact-call-history",
                   "api-reference/endpoint/get-contact-call-history-by-phone",
                   "api-reference/endpoint/update-contact",
+                  "api-reference/endpoint/update-contact-additional-data",
                   "api-reference/endpoint/delete-contact",
                   "api-reference/endpoint/get-contact-comments",
                   "api-reference/endpoint/create-comment",
                   "api-reference/endpoint/get-contact-tags",
                   "api-reference/endpoint/add-contact-tag",
-                  "api-reference/endpoint/remove-contact-tag"
+                  "api-reference/endpoint/remove-contact-tag",
+                  "api-reference/endpoint/get-contact-properties",
+                  "api-reference/endpoint/create-contact-properties",
+                  "api-reference/endpoint/update-contact-properties"
                 ]
               },
               {
