@@ -1,0 +1,80 @@
+---
+title: 'Assign Board to Agent'
+api: 'PUT /v1/agents/{agentId}/board/{boardId}'
+description: 'Link a voice agent to a board of your CRM, or unlink it'
+---
+
+Links a voice agent to a board of your CRM, or unlinks it with `assign=false`. After each analyzed call of the agent with a contact, the stage of that contact in the board is chosen from the call. An agent has one board at most: linking another board replaces it.
+
+## Path Parameters
+
+<ParamField path="agentId" type="string" required>
+  The UUID of the agent. Get it from [List Agents](/api-reference/endpoint/list-agents).
+</ParamField>
+
+<ParamField path="boardId" type="string" required>
+  The UUID of the board. Get it from [List Boards](/api-reference/endpoint/list-boards).
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="assign" type="boolean" default="true">
+  `true` links the board to the agent. `false` unlinks it.
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. The agent and the board have to be of your organization. A personal key needs the `agents.update` permission.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": true }`.
+
+## Error Codes
+
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `agents.update`
+- `404 Not Found` — `Agent not found` or `Board not found`: the agent or the board is not of your organization. With `assign=false` the board is not looked up
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X PUT "https://api.contactship.ai/v1/agents/7c2e9f4a-1b6d-4e83-a5f0-3d8b6c1e9a27/board/5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18" \
+  -H "x-api-key: your-api-key"
+
+# Unlink the board
+curl -X PUT "https://api.contactship.ai/v1/agents/7c2e9f4a-1b6d-4e83-a5f0-3d8b6c1e9a27/board/5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18?assign=false" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const agentId = '7c2e9f4a-1b6d-4e83-a5f0-3d8b6c1e9a27';
+const boardId = '5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18';
+const response = await fetch(
+  `https://api.contactship.ai/v1/agents/${agentId}/board/${boardId}`,
+  { method: 'PUT', headers: { 'x-api-key': 'your-api-key' } }
+);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": true
+}
+```
+
+```json 404 Board not found
+{
+  "statusCode": 404,
+  "message": "Board not found"
+}
+```
+</ResponseExample>

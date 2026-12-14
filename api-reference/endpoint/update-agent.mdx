@@ -10,7 +10,7 @@ Update a voice agent through its draft and publish the resulting configuration.
 
 <ParamField header="x-api-key" type="string" required>Organization API key. Keep it on your server or in a credential store.</ParamField>
 
-This endpoint publishes the updated configuration. It is not a draft-only save. Retrieve the agent first and send only intended changes. Review open draft work before an API update.
+This endpoint publishes the updated configuration. It is not a draft-only save. Retrieve the agent first and send only intended changes. If a draft is open, the update is applied to it and the whole draft is published, including the changes prepared in it: review it first with [Get Agent Draft](/api-reference/endpoint/get-agent-draft).
 
 <ParamField path="agentId" type="string" required>Agent ID in your organization.</ParamField>
 
