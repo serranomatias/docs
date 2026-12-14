@@ -17,13 +17,13 @@ Returns the stage where a contact is in a board, and the contact's card. Use it 
 </ParamField>
 
 <ParamField path="contactId" type="string" required>
-  The UUID of the contact.
+  The UUID of a contact of your organization.
 </ParamField>
 
 ## Headers
 
 <ParamField header="x-api-key" type="string" required>
-  Your API key for authentication. An organization key reads any board of the organization. A personal key needs the `contact_board.read` permission.
+  Your API key for authentication. An organization key reads any board of the organization. A personal key needs the `contact_board.read` permission, and the contact has to be inside the key's `contacts.read` scope.
 </ParamField>
 
 ## Response
@@ -58,8 +58,8 @@ The response is `{ "statusCode": 200, "data": object }`.
 ## Error Codes
 
 - `401 Unauthorized` — Invalid or missing API key, or `Unauthorized to access this board`: the board belongs to another organization
-- `403 Forbidden` — The personal key lacks `contact_board.read`
-- `404 Not Found` — `Contact not found in board`: the contact has no card. `Stage not found in board`: the contact's card is in another board
+- `403 Forbidden` — The personal key lacks `contact_board.read`, or the contact is outside its `contacts.read` scope
+- `404 Not Found` — `Contact not found`: the contact is not a contact of your organization. `Contact not found in board`: the contact has no card. `Stage not found in board`: the contact's card is in another board
 - `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
 - `500 Internal Server Error` — Server-side error, also returned when no board has this ID
 
@@ -120,6 +120,13 @@ if (response.status === 404) {
 {
   "statusCode": 404,
   "message": "Contact not found in board"
+}
+```
+
+```json 404 Contact outside the organization
+{
+  "statusCode": 404,
+  "message": "Contact not found"
 }
 ```
 </ResponseExample>

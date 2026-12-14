@@ -44,8 +44,8 @@ Changes a task. Fields you leave out stay as they are. The type and the creator 
   Custom data of the task. It replaces the current object.
 </ParamField>
 
-<ParamField body="contact_id" type="string">
-  The UUID of the contact of your organization that the task is about.
+<ParamField body="contact_id" type="string | null">
+  The UUID of the contact of your organization that the task is about. With a personal key, the contact has to be inside the key's `contacts.read` scope. Send `null` to unlink the task from its contact.
 </ParamField>
 
 Sending `type`, `created_by` or any other field is rejected with `400`.
@@ -58,8 +58,8 @@ The response is `{ "statusCode": 200, "data": object }`: the task after the chan
 
 - `400 Bad Request` — A field that cannot change, for example `property type should not exist`; a value outside the lists above; or `Some users could not be assigned. [User with email … not found or does not belong to organization]`
 - `401 Unauthorized` — Invalid or missing API key, or `You are not authorized to update this task`: the task belongs to another organization
-- `403 Forbidden` — The personal key lacks `contacts.read`, or the task is outside its scope
-- `404 Not Found` — `Task not found`: there is no task with this ID
+- `403 Forbidden` — The personal key lacks `contacts.read`, or the task or the new contact is outside its scope
+- `404 Not Found` — `Task not found`: there is no task with this ID. `Contact not found`: the `contact_id` is not a contact of your organization
 - `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
 - `500 Internal Server Error` — Server-side error
 
@@ -137,6 +137,13 @@ const { data: task } = await response.json();
 {
   "statusCode": 404,
   "message": "Task not found"
+}
+```
+
+```json 404 Contact outside the organization
+{
+  "statusCode": 404,
+  "message": "Contact not found"
 }
 ```
 </ResponseExample>
