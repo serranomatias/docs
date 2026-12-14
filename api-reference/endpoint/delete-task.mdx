@@ -1,0 +1,64 @@
+---
+title: 'Delete Task'
+api: 'DELETE /v1/tasks/{taskId}'
+description: 'Delete a task permanently'
+---
+
+Deletes a task. The deletion is permanent: the task cannot be recovered. To keep it in the history, change its status to `done` or `canceled` with [Update Task](/api-reference/endpoint/update-task) instead.
+
+## Path Parameters
+
+<ParamField path="taskId" type="string" required>
+  The UUID of the task. Get it from [List Tasks](/api-reference/endpoint/list-tasks) or from the response of [Create Task](/api-reference/endpoint/create-task).
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key can delete any task of the organization. A personal key needs the `contacts.read` permission. If its role does not see every contact of the organization, the key reaches a task linked to a contact only when that contact is in its scope, and a task without a contact only when its user created the task or is assigned to it.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": true }`.
+
+## Error Codes
+
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contacts.read`, or the task is outside its scope
+- `404 Not Found` — `Task not found`: there is no task with this ID in your organization, or it was already deleted
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X DELETE "https://api.contactship.ai/v1/tasks/1c7e9a3b-5d2f-4b68-9e04-a6f3c8d2b175" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  'https://api.contactship.ai/v1/tasks/1c7e9a3b-5d2f-4b68-9e04-a6f3c8d2b175',
+  { method: 'DELETE', headers: { 'x-api-key': 'your-api-key' } }
+);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": true
+}
+```
+
+```json 404 Not found
+{
+  "statusCode": 404,
+  "message": "Task not found"
+}
+```
+</ResponseExample>
