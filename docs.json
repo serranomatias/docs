@@ -253,6 +253,7 @@
                   "api-reference/endpoint/waba-send-message",
                   "api-reference/endpoint/waba-send-template",
                   "api-reference/endpoint/waba-send-media",
+                  "api-reference/endpoint/waba-send-voice",
                   "api-reference/endpoint/waba-send-location",
                   "api-reference/endpoint/waba-get-templates"
                 ]
@@ -360,7 +361,8 @@
                   "api-reference/endpoint/list-calls",
                   "api-reference/endpoint/get-call",
                   "api-reference/endpoint/get-call-status",
-                  "api-reference/endpoint/stop-call"
+                  "api-reference/endpoint/stop-call",
+                  "api-reference/endpoint/cancel-call"
                 ]
               },
               {
@@ -607,6 +609,7 @@
                   "api-reference/endpoint/waba-send-message",
                   "api-reference/endpoint/waba-send-template",
                   "api-reference/endpoint/waba-send-media",
+                  "api-reference/endpoint/waba-send-voice",
                   "api-reference/endpoint/waba-send-location",
                   "api-reference/endpoint/waba-get-templates"
                 ]
@@ -714,7 +717,8 @@
                   "api-reference/endpoint/list-calls",
                   "api-reference/endpoint/get-call",
                   "api-reference/endpoint/get-call-status",
-                  "api-reference/endpoint/stop-call"
+                  "api-reference/endpoint/stop-call",
+                  "api-reference/endpoint/cancel-call"
                 ]
               },
               {

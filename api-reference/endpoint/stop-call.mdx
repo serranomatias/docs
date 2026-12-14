@@ -8,7 +8,7 @@ Ends a call on the phone while it is ringing or in progress. Use it when the per
 
 The call is then closed like any other: it reaches `call_status: ended` with `disconnection_reason: user_hangup`, and your call webhooks fire as usual. Poll [Get Call Status](/api-reference/endpoint/get-call-status) to see it finish.
 
-Stopping is idempotent: a call that already finished answers `stopped: false` instead of an error. A call that is still queued has not reached the phone yet and answers `409` — retry in a few seconds. To cancel a scheduled call, use the cancel endpoint instead.
+Stopping is idempotent: a call that already finished answers `stopped: false` instead of an error. A call that is still queued has not reached the phone yet and answers `409` — retry in a few seconds. To cancel a scheduled call, use [Cancel Scheduled Call](/api-reference/endpoint/cancel-call) instead.
 
 ## Path Parameters
 
