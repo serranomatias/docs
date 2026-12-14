@@ -1,0 +1,126 @@
+---
+title: 'List Boards'
+api: 'GET /v1/board/list'
+description: 'Retrieve the boards of your organization of one type, without their stages or cards'
+---
+
+Returns the boards of your organization of the type you ask for in `entityType`. Use it to find the ID of a board, then read its stages and cards with [Get Board](/api-reference/endpoint/get-board).
+
+The list has no pagination and does not include stages or cards. Deleted boards do not appear.
+
+<Note>
+  Send `entityType`. Without it the response is an empty list, even if your organization has boards.
+</Note>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key lists every board. A personal key needs the `contact_board.read` permission.
+</ParamField>
+
+## Query Parameters
+
+<ParamField query="entityType" type="string" required>
+  Type of board: `CONTACT` (boards of contacts), `TASK` (boards of tasks) or `DEAL` (deal boards created in the app).
+</ParamField>
+
+## Response
+
+The response contains `statusCode` and a `data` array.
+
+<ResponseField name="data" type="array">
+  Array of boards.
+  <Expandable title="Board object">
+    <ResponseField name="id" type="string">
+      Board ID (UUID).
+    </ResponseField>
+    <ResponseField name="name" type="string">
+      Name of the board.
+    </ResponseField>
+    <ResponseField name="description" type="string">
+      Description of the board. `null` when it has none.
+    </ResponseField>
+    <ResponseField name="entity_type" type="string">
+      Type of board: `CONTACT`, `TASK` or `DEAL`.
+    </ResponseField>
+    <ResponseField name="organization_id" type="string">
+      ID of your organization.
+    </ResponseField>
+    <ResponseField name="created_by" type="string">
+      User ID sent as `created_by` when the board was created. Can be `null`.
+    </ResponseField>
+    <ResponseField name="created_at" type="string">
+      When the board was created (ISO 8601).
+    </ResponseField>
+    <ResponseField name="updated_at" type="string">
+      When the board was last changed (ISO 8601). `null` if it never changed.
+    </ResponseField>
+    <ResponseField name="deleted_at" type="string">
+      Always `null` in this list.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Error Codes
+
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contact_board.read`
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X GET "https://api.contactship.ai/v1/board/list?entityType=CONTACT" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.contactship.ai/v1/board/list?entityType=CONTACT', {
+  headers: { 'x-api-key': 'your-api-key' },
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const { data: boards } = await response.json();
+```
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.contactship.ai/v1/board/list",
+    headers={"x-api-key": "your-api-key"},
+    params={"entityType": "CONTACT"},
+)
+response.raise_for_status()
+boards = response.json()["data"]
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": [
+    {
+      "id": "1e7a4c9b-6d2f-4b8a-93c5-0f4e8d2a6b71",
+      "created_at": "2026-08-18T17:07:55.838529+00:00",
+      "name": "Lead routing",
+      "description": null,
+      "organization_id": "3d9f6a21-7c4b-4f0e-a8d2-61b5e9c04f37",
+      "updated_at": null,
+      "deleted_at": null,
+      "created_by": null,
+      "entity_type": "CONTACT"
+    }
+  ]
+}
+```
+
+```json Without entityType
+{
+  "statusCode": 200,
+  "data": []
+}
+```
+</ResponseExample>

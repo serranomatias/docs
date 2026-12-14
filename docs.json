@@ -309,6 +309,25 @@
                 ]
               },
               {
+                "group": "Tableros",
+                "pages": [
+                  "api-reference/endpoint/list-boards",
+                  "api-reference/endpoint/get-board",
+                  "api-reference/endpoint/get-contact-board-card",
+                  "api-reference/endpoint/create-board",
+                  "api-reference/endpoint/update-board",
+                  "api-reference/endpoint/delete-board",
+                  "api-reference/endpoint/create-stage",
+                  "api-reference/endpoint/update-stage",
+                  "api-reference/endpoint/reorder-stages",
+                  "api-reference/endpoint/delete-stage",
+                  "api-reference/endpoint/create-card",
+                  "api-reference/endpoint/move-card",
+                  "api-reference/endpoint/reorder-cards",
+                  "api-reference/endpoint/delete-card"
+                ]
+              },
+              {
                 "group": "Eventos",
                 "pages": [
                   "api-reference/endpoint/send-events",
@@ -623,6 +642,25 @@
                   "api-reference/endpoint/get-contact-properties",
                   "api-reference/endpoint/create-contact-properties",
                   "api-reference/endpoint/update-contact-properties"
+                ]
+              },
+              {
+                "group": "Boards",
+                "pages": [
+                  "api-reference/endpoint/list-boards",
+                  "api-reference/endpoint/get-board",
+                  "api-reference/endpoint/get-contact-board-card",
+                  "api-reference/endpoint/create-board",
+                  "api-reference/endpoint/update-board",
+                  "api-reference/endpoint/delete-board",
+                  "api-reference/endpoint/create-stage",
+                  "api-reference/endpoint/update-stage",
+                  "api-reference/endpoint/reorder-stages",
+                  "api-reference/endpoint/delete-stage",
+                  "api-reference/endpoint/create-card",
+                  "api-reference/endpoint/move-card",
+                  "api-reference/endpoint/reorder-cards",
+                  "api-reference/endpoint/delete-card"
                 ]
               },
               {
