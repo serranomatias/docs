@@ -326,7 +326,8 @@
                   "api-reference/endpoint/create-card",
                   "api-reference/endpoint/move-card",
                   "api-reference/endpoint/reorder-cards",
-                  "api-reference/endpoint/delete-card"
+                  "api-reference/endpoint/delete-card",
+                  "api-reference/endpoint/remove-contacts-from-board"
                 ]
               },
               {
@@ -671,7 +672,8 @@
                   "api-reference/endpoint/create-card",
                   "api-reference/endpoint/move-card",
                   "api-reference/endpoint/reorder-cards",
-                  "api-reference/endpoint/delete-card"
+                  "api-reference/endpoint/delete-card",
+                  "api-reference/endpoint/remove-contacts-from-board"
                 ]
               },
               {

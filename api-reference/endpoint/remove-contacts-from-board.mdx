@@ -1,0 +1,135 @@
+---
+title: 'Remove Contacts from Board'
+api: 'DELETE /v1/card/batch'
+description: 'Take up to 100 contacts out of a board in one call'
+---
+
+Takes contacts out of a board by deleting every card they have in its stages. A contact can have more than one card on the same board, and all of them go. The contacts themselves are not deleted, and you can add them to a board again with [Add Contact to Board](/api-reference/endpoint/create-card).
+
+Use it to clean up a board: read it with [Get Board](/api-reference/endpoint/get-board), pick the cards whose `updated_at` (when the card was added or last changed stage) is older than you want, and send their `entity_id` here. To delete one card by its ID, use [Delete Card](/api-reference/endpoint/delete-card).
+
+<Warning>
+  A deleted card cannot be restored: adding the contact again creates a new card, and the SLA timers, tags and call log kept on the old card are deleted with it. Each removal shows up in the contact's activity.
+</Warning>
+
+<Note>
+  It also works on a deleted board. Through the API a contact can have a single card, so taking the contacts out of a deleted board lets you add them to another one.
+</Note>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key can remove contacts from any board of the organization. A personal key needs the `contact_board.delete` permission, and if its role reads only some contacts, every contact with a card on the board has to be one of them.
+</ParamField>
+
+## Body Parameters
+
+<ParamField body="board_id" type="string" required>
+  The UUID of the board. Get it from [List Boards](/api-reference/endpoint/list-boards).
+</ParamField>
+
+<ParamField body="contact_ids" type="string[]" required>
+  The UUIDs of the contacts to take out of the board, from 1 to 100. A repeated ID counts once.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": object }`.
+
+<ResponseField name="data" type="object">
+  <Expandable title="properties">
+    <ResponseField name="board_id" type="string">
+      The board.
+    </ResponseField>
+    <ResponseField name="removed_contact_ids" type="string[]">
+      The contacts that had a card on the board and no longer have one, in the order you sent them.
+    </ResponseField>
+    <ResponseField name="not_on_board_contact_ids" type="string[]">
+      The contacts that had no card on the board, so nothing was done for them. An ID that is not a contact of your organization comes back here too.
+    </ResponseField>
+    <ResponseField name="deleted_cards" type="number">
+      How many cards were deleted. It can be more than the contacts removed, since a contact can have more than one card on a board.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+Sending the same request again is safe: the contacts already removed come back in `not_on_board_contact_ids` and nothing else changes.
+
+## Error Codes
+
+- `400 Bad Request` — Invalid body: `board_id` missing or not a UUID; `contact_ids` empty, with more than 100 IDs or with one that is not a UUID; or a field that does not exist
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contact_board.delete`, or one of the contacts on the board is outside the contacts its role reads. Nothing is removed
+- `404 Not Found` — `Board not found`: there is no board with this ID in your organization
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X DELETE "https://api.contactship.ai/v1/card/batch" \
+  -H "x-api-key: your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "board_id": "5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18",
+    "contact_ids": [
+      "2f6d1b8a-4c3e-4a9f-b7d2-8e5a0c1f3b64",
+      "9c1e7a3d-5b2f-4e86-a0d4-3f8b6c2e1a57"
+    ]
+  }'
+```
+
+```javascript JavaScript — remove the contacts whose card has not changed stage in 30 days
+const base = 'https://api.contactship.ai/v1';
+const headers = { 'x-api-key': 'your-api-key', 'Content-Type': 'application/json' };
+const boardId = '5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18';
+const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+
+// The first 100 cards of each stage; read the rest with offset, as in Get Board
+const board = await fetch(`${base}/board/${boardId}?limit=100`, { headers });
+if (!board.ok) throw new Error(`HTTP ${board.status}`);
+const { data } = await board.json();
+const stale = data.stages
+  .flatMap((stage) => stage.cards)
+  .filter((card) => card.entity_type === 'CONTACT' && Date.parse(card.updated_at) < cutoff)
+  .map((card) => card.entity_id);
+
+for (let i = 0; i < stale.length; i += 100) {
+  const response = await fetch(`${base}/card/batch`, {
+    method: 'DELETE',
+    headers,
+    body: JSON.stringify({ board_id: boardId, contact_ids: stale.slice(i, i + 100) }),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+}
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": {
+    "board_id": "5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18",
+    "removed_contact_ids": ["2f6d1b8a-4c3e-4a9f-b7d2-8e5a0c1f3b64"],
+    "not_on_board_contact_ids": ["9c1e7a3d-5b2f-4e86-a0d4-3f8b6c2e1a57"],
+    "deleted_cards": 1
+  }
+}
+```
+
+```json 400 Too many contacts
+{
+  "statusCode": 400,
+  "message": "contact_ids must contain no more than 100 elements"
+}
+```
+
+```json 404 Board of another organization
+{
+  "statusCode": 404,
+  "message": "Board not found"
+}
+```
+</ResponseExample>
