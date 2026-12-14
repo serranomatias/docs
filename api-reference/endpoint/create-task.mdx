@@ -20,8 +20,9 @@ Create an organization task with a description, creator, status, and optional as
 <ParamField body="status" type="string">`backlog`, `todo`, `in_progress`, `done`, `blocked`, or `canceled`. Default: `todo`.</ParamField>
 <ParamField body="priority" type="string">`low`, `medium`, or `high`. Default: `high`.</ParamField>
 <ParamField body="additional_data" type="object">Optional additional values.</ParamField>
+<ParamField body="contact_id" type="string">UUID of a contact of your organization, to link the task to that contact.</ParamField>
 
-Organization is derived from the key; do not send `organization_id`. Contact linkage is not supported by this creation flow: although a contact field appears in some schema metadata, it is not persisted by task creation.
+Organization is derived from the key; do not send `organization_id`. A `contact_id` that is not a contact of your organization is rejected with 404 `Contact not found`. With a personal key, a contact outside the key's `contacts.read` scope is rejected with 403.
 
 ## Example
 
