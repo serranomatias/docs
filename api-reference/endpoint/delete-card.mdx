@@ -1,0 +1,64 @@
+---
+title: 'Delete Card'
+api: 'DELETE /v1/card/{cardId}'
+description: 'Take a contact or task out of its board by deleting its card'
+---
+
+Deletes a card: the contact (or task) leaves the board. The contact or task itself is not deleted, and it can be added to a board again with [Add Contact to Board](/api-reference/endpoint/create-card).
+
+## Path Parameters
+
+<ParamField path="cardId" type="string" required>
+  The UUID of the card. Get it from [Get Board](/api-reference/endpoint/get-board) or [Get Contact Card in Board](/api-reference/endpoint/get-contact-board-card).
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key can delete any card of the organization. A personal key needs the `contact_board.delete` permission.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": true }`.
+
+## Error Codes
+
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contact_board.delete`
+- `404 Not Found` — `Card not found`: there is no card with this ID in your organization
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X DELETE "https://api.contactship.ai/v1/card/d6f0a3c8-5e2b-4a91-b7c4-9e1d8f2a6b53" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  'https://api.contactship.ai/v1/card/d6f0a3c8-5e2b-4a91-b7c4-9e1d8f2a6b53',
+  { method: 'DELETE', headers: { 'x-api-key': 'your-api-key' } }
+);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": true
+}
+```
+
+```json 404 Not found
+{
+  "statusCode": 404,
+  "message": "Card not found"
+}
+```
+</ResponseExample>

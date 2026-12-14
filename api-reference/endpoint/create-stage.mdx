@@ -1,0 +1,110 @@
+---
+title: 'Create Stage'
+api: 'POST /v1/stage/{boardId}'
+description: 'Add a stage to a board'
+---
+
+Adds a stage to a board. The board is the one in `board_id` of the body: the ID in the path is required by the route but not used, so send the board ID in both places.
+
+`order` sets the position of the stage: [Get Board](/api-reference/endpoint/get-board) sorts stages by this number. The other stages are not renumbered, so to insert a stage between two existing ones, change their order afterwards with [Reorder Stages](/api-reference/endpoint/reorder-stages).
+
+## Path Parameters
+
+<ParamField path="boardId" type="string" required>
+  Not used: the board comes from `board_id` in the body. Send the same board ID.
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key can add stages to any board of the organization. A personal key needs the `contact_board.create` permission.
+</ParamField>
+
+## Body Parameters
+
+<ParamField body="board_id" type="string" required>
+  The UUID of the board.
+</ParamField>
+
+<ParamField body="name" type="string" required>
+  Name of the stage.
+</ParamField>
+
+<ParamField body="order" type="string" required>
+  Position of the stage, as a number in a string (`"0"`, `"1"`…).
+</ParamField>
+
+<ParamField body="color" type="string" required>
+  Color of the stage, for example `#2563EB`.
+</ParamField>
+
+<ParamField body="description" type="string">
+  Description of the stage, at least 10 characters long.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 201, "data": object }`: the stage, with the fields described in [Get Board](/api-reference/endpoint/get-board), without cards.
+
+## Error Codes
+
+- `400 Bad Request` — Invalid body: `board_id`, `name`, `order` or `color` missing, a `description` shorter than 10 characters, or a field that does not exist (`property … should not exist`)
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contact_board.create`
+- `404 Not Found` — `Board not found`: there is no board with this `board_id` in your organization
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X POST "https://api.contactship.ai/v1/stage/5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18" \
+  -H "x-api-key: your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "board_id": "5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18",
+    "name": "Qualified",
+    "description": "Leads ready for a sales call",
+    "order": "1",
+    "color": "#2563EB"
+  }'
+```
+
+```javascript JavaScript
+const boardId = '5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18';
+const response = await fetch(`https://api.contactship.ai/v1/stage/${boardId}`, {
+  method: 'POST',
+  headers: { 'x-api-key': 'your-api-key', 'Content-Type': 'application/json' },
+  body: JSON.stringify({ board_id: boardId, name: 'Qualified', order: '1', color: '#2563EB' }),
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const { data: stage } = await response.json();
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 201,
+  "data": {
+    "id": "8a2f5c9e-1b47-4d3a-b6e8-0c7f2a5d9b34",
+    "created_at": "2026-12-14T17:23:07.908+00:00",
+    "updated_at": "2026-12-14T17:23:07.908+00:00",
+    "name": "Qualified",
+    "order": "1",
+    "board_id": "5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18",
+    "color": "#2563EB",
+    "settings": null,
+    "description": "Leads ready for a sales call"
+  }
+}
+```
+
+```json 400 Short description
+{
+  "statusCode": 400,
+  "message": "Description must be at least 10 characters long"
+}
+```
+</ResponseExample>

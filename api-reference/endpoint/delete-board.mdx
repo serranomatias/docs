@@ -1,0 +1,79 @@
+---
+title: 'Delete Board'
+api: 'DELETE /v1/board/{boardId}'
+description: 'Remove a board from the list of boards of your organization'
+---
+
+Deletes a board: it stops appearing in [List Boards](/api-reference/endpoint/list-boards). The deletion is soft: [Get Board](/api-reference/endpoint/get-board) still returns it, with `deleted_at` set, and its stages and cards are kept.
+
+<Warning>
+  The cards of a deleted board still count. A contact with a card in it cannot be added to another board through the API until that card is deleted with [Delete Card](/api-reference/endpoint/delete-card). To empty the board first, delete its stages with [Delete Stage](/api-reference/endpoint/delete-stage), which also deletes their cards.
+</Warning>
+
+## Path Parameters
+
+<ParamField path="boardId" type="string" required>
+  The UUID of the board.
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key can delete any board of the organization. A personal key needs the `contact_board.delete` permission.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": true }`.
+
+## Error Codes
+
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contact_board.delete`
+- `404 Not Found` — `Board not found`: there is no board with this ID in your organization
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X DELETE "https://api.contactship.ai/v1/board/5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  'https://api.contactship.ai/v1/board/5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18',
+  { method: 'DELETE', headers: { 'x-api-key': 'your-api-key' } }
+);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": true
+}
+```
+
+```json Get Board after emptying and deleting it
+{
+  "statusCode": 200,
+  "data": {
+    "id": "5b7c2e1a-8d4f-4a63-9e21-7f0c3b9d6a18",
+    "created_at": "2026-12-14T17:23:07.056+00:00",
+    "name": "Website leads",
+    "description": "Leads that came from the website form",
+    "organization_id": "3d9f6a21-7c4b-4f0e-a8d2-61b5e9c04f37",
+    "updated_at": "2026-12-14T17:23:07.562+00:00",
+    "deleted_at": "2026-12-14T17:23:15.717+00:00",
+    "created_by": "6f1c2a9e-3b7d-4e21-9c55-0a8b4d2e7f10",
+    "entity_type": "CONTACT",
+    "stages": []
+  }
+}
+```
+</ResponseExample>

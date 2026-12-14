@@ -1,0 +1,68 @@
+---
+title: 'Delete Stage'
+api: 'DELETE /v1/stage/{stageId}'
+description: 'Delete a stage of a board, together with its cards'
+---
+
+Deletes a stage and every card in it.
+
+<Warning>
+  The cards of the stage are deleted permanently and cannot be recovered. The contacts and tasks themselves are not deleted, only their cards. To keep the cards, move them to another stage first with [Move Card](/api-reference/endpoint/move-card).
+</Warning>
+
+## Path Parameters
+
+<ParamField path="stageId" type="string" required>
+  The UUID of the stage.
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key can delete any stage of the organization. A personal key needs the `contact_board.delete` permission.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": true }`.
+
+## Error Codes
+
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contact_board.delete`
+- `404 Not Found` — `Stage not found`: there is no stage with this ID in your organization
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X DELETE "https://api.contactship.ai/v1/stage/8a2f5c9e-1b47-4d3a-b6e8-0c7f2a5d9b34" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  'https://api.contactship.ai/v1/stage/8a2f5c9e-1b47-4d3a-b6e8-0c7f2a5d9b34',
+  { method: 'DELETE', headers: { 'x-api-key': 'your-api-key' } }
+);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": true
+}
+```
+
+```json 404 Not found
+{
+  "statusCode": 404,
+  "message": "Stage not found"
+}
+```
+</ResponseExample>
