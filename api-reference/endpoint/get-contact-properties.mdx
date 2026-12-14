@@ -1,0 +1,128 @@
+---
+title: 'Get Contact Properties'
+api: 'GET /v1/organization/contact-properties'
+description: 'Retrieve the custom contact fields defined for your organization'
+---
+
+Returns the custom fields your organization defined for its contacts, the ones shown in each contact's profile. The `field` of each property is the key you use in a contact's `additional_data`, for example with [Update Contact Additional Data](/api-reference/endpoint/update-contact-additional-data).
+
+Your organization has a single configuration that holds every property. Create it with [Create Contact Properties](/api-reference/endpoint/create-contact-properties) and change it with [Update Contact Properties](/api-reference/endpoint/update-contact-properties).
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. An organization key reads the configuration. A personal key needs the `contacts.read` permission.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": object }`. If your organization has not defined any property yet, the response has no `data`.
+
+<ResponseField name="properties" type="array">
+  The custom contact fields. `index` gives the position of each one in the profile.
+  <Expandable title="Property object">
+    <ResponseField name="type" type="string">
+      Kind of value: `text`, `number`, `boolean`, `date`, `select` or `multiselect`.
+    </ResponseField>
+    <ResponseField name="field" type="string">
+      Key of the property, in snake_case. It is the `field` you use in a contact's `additional_data`.
+    </ResponseField>
+    <ResponseField name="label" type="string">
+      Name shown in the contact's profile.
+    </ResponseField>
+    <ResponseField name="index" type="number">
+      Position of the property in the profile, starting at `0`.
+    </ResponseField>
+    <ResponseField name="required" type="boolean">
+      Whether the property is marked as required.
+    </ResponseField>
+    <ResponseField name="placeholder" type="string">
+      Hint shown in the empty input.
+    </ResponseField>
+    <ResponseField name="description" type="string">
+      Description of the property, when it has one.
+    </ResponseField>
+    <ResponseField name="options" type="array">
+      For `select` and `multiselect`: the choices, each with a `label` (shown) and a `value` (stored).
+    </ResponseField>
+    <ResponseField name="default" type="any">
+      Default value, when the property has one.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="external_data" type="object">
+  Fields mapped for an external system: each key is the name of the system and its value is an array of property objects. `null` when not configured.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  When the configuration was created (ISO 8601).
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  When the configuration was last changed (ISO 8601).
+</ResponseField>
+
+## Error Codes
+
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `contacts.read`
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X GET "https://api.contactship.ai/v1/organization/contact-properties" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const response = await fetch('https://api.contactship.ai/v1/organization/contact-properties', {
+  headers: { 'x-api-key': 'your-api-key' },
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const { data } = await response.json();
+const fields = (data?.properties ?? []).map((p) => p.field);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": {
+    "properties": [
+      {
+        "type": "text",
+        "field": "interes",
+        "index": 0,
+        "label": "Interés",
+        "required": false,
+        "placeholder": ""
+      },
+      {
+        "type": "text",
+        "field": "segmento",
+        "index": 1,
+        "label": "Segmento",
+        "required": false,
+        "placeholder": ""
+      },
+      {
+        "type": "text",
+        "field": "origen_del_lead",
+        "index": 2,
+        "label": "Origen del lead",
+        "required": false,
+        "placeholder": ""
+      }
+    ],
+    "external_data": null,
+    "created_at": "2026-11-26T17:20:09.353257+00:00",
+    "updated_at": "2026-11-27T00:42:41.797+00:00"
+  }
+}
+```
+</ResponseExample>
