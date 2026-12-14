@@ -13,7 +13,7 @@ Like any free-form WhatsApp message, a voice note only goes out within the 24-ho
 ## Headers
 
 <ParamField header="x-api-key" type="string" required>
-  Your API key for authentication. A personal key needs the `messages.create` permission.
+  Your API key for authentication. A personal key needs the `messages.create` permission, and the channel has to be inside its scope.
 </ParamField>
 
 ## Body
@@ -73,7 +73,7 @@ The response is `{ "statusCode": 201, "data": object }`.
 
 - `400 Bad Request` — A required field is missing, for example `Channel ID required` or `media_data (audio, url o base64) requerido`; the channel is not a WABA channel; or Meta rejected the request (`message` carries the reason Meta gave, for example a 24-hour window that closed)
 - `401 Unauthorized` — Invalid or missing API key
-- `403 Forbidden` — The channel is not of your organization, or the personal key lacks `messages.create`
+- `403 Forbidden` — The channel is not of your organization, or the personal key lacks `messages.create` or the channel is outside its scope
 - `404 Not Found` — `Contacto no encontrado en esta organización`: the contact is not of your organization
 - `429 Too Many Requests` — Meta rate limit; retry after a pause
 - `500 Internal Server Error` — Upload or server-side failure
