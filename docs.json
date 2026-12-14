@@ -300,6 +300,8 @@
                   "api-reference/endpoint/delete-contact",
                   "api-reference/endpoint/get-contact-comments",
                   "api-reference/endpoint/create-comment",
+                  "api-reference/endpoint/update-comment",
+                  "api-reference/endpoint/delete-comment",
                   "api-reference/endpoint/get-contact-tags",
                   "api-reference/endpoint/add-contact-tag",
                   "api-reference/endpoint/remove-contact-tag",
@@ -357,7 +359,14 @@
                 "pages": [
                   "api-reference/endpoint/list-tasks",
                   "api-reference/endpoint/get-task",
-                  "api-reference/endpoint/create-task"
+                  "api-reference/endpoint/create-task",
+                  "api-reference/endpoint/update-task",
+                  "api-reference/endpoint/delete-task",
+                  "api-reference/endpoint/list-general-tasks",
+                  "api-reference/endpoint/get-general-task",
+                  "api-reference/endpoint/create-general-task",
+                  "api-reference/endpoint/update-general-task",
+                  "api-reference/endpoint/delete-general-task"
                 ]
               },
               {
@@ -636,6 +645,8 @@
                   "api-reference/endpoint/delete-contact",
                   "api-reference/endpoint/get-contact-comments",
                   "api-reference/endpoint/create-comment",
+                  "api-reference/endpoint/update-comment",
+                  "api-reference/endpoint/delete-comment",
                   "api-reference/endpoint/get-contact-tags",
                   "api-reference/endpoint/add-contact-tag",
                   "api-reference/endpoint/remove-contact-tag",
@@ -693,7 +704,14 @@
                 "pages": [
                   "api-reference/endpoint/list-tasks",
                   "api-reference/endpoint/get-task",
-                  "api-reference/endpoint/create-task"
+                  "api-reference/endpoint/create-task",
+                  "api-reference/endpoint/update-task",
+                  "api-reference/endpoint/delete-task",
+                  "api-reference/endpoint/list-general-tasks",
+                  "api-reference/endpoint/get-general-task",
+                  "api-reference/endpoint/create-general-task",
+                  "api-reference/endpoint/update-general-task",
+                  "api-reference/endpoint/delete-general-task"
                 ]
               },
               {
