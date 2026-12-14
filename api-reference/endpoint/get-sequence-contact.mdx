@@ -1,0 +1,194 @@
+---
+title: 'Get Sequence Contact'
+api: 'GET /v1/sequences/{sequenceId}/contacts/{enrollmentId}'
+description: 'One contact in a sequence, with its history'
+---
+
+Returns one contact in a sequence: where it is, what it waits for and every step it went through. The history lists the calls and their results, the WhatsApp messages, the waits for a call window, the AI decisions and why it ended, oldest first.
+
+Read the history before you assume something failed: a call that did not happen yet is usually waiting for the call hours, or the sequence is in Simulation. In Simulation, the result of a call says `Llamada simulada (Simulación)`. Titles and details of the history come in Spanish.
+
+## Path Parameters
+
+<ParamField path="sequenceId" type="string" required>
+  The UUID of a sequence of your organization.
+</ParamField>
+
+<ParamField path="enrollmentId" type="string" required>
+  The `enrollment_id` returned by [List Sequence Contacts](/api-reference/endpoint/list-sequence-contacts) or [Enroll in Sequence](/api-reference/endpoint/enroll-in-sequence).
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. A personal key needs the `campaigns.read` permission.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": object }`. It has every field of an enrollment in [List Sequence Contacts](/api-reference/endpoint/list-sequence-contacts), `contact` also carries `email`, and it adds:
+
+<ResponseField name="source" type="string | null">
+  How it entered: `manual` (from the app), `file` (an import), `rule`, `webhook` or `api`. A contact enrolled with [Enroll in Sequence](/api-reference/endpoint/enroll-in-sequence) shows `webhook`.
+</ResponseField>
+
+<ResponseField name="history" type="array">
+  What happened, oldest first, up to 500 events.
+  <Expandable title="event object">
+    <ResponseField name="at" type="string">
+      When it happened.
+    </ResponseField>
+    <ResponseField name="type" type="string">
+      `call`, `call_result`, `retry`, `whatsapp`, `whatsapp_reply`, `wait`, `scheduled` (out of the call hours: it calls later), `goto`, `ai`, `ai_decision`, `action`, `webhook`, `webhook_reply`, `done`, `exited` or `error`.
+    </ResponseField>
+    <ResponseField name="step" type="object | null">
+      The step of the event, with `id`, `kind` and `title`.
+    </ResponseField>
+    <ResponseField name="title" type="string">
+      What happened, in words. For example `No contestó`.
+    </ResponseField>
+    <ResponseField name="detail" type="string | null">
+      More about it, for example the attempt number or the WhatsApp template.
+    </ResponseField>
+    <ResponseField name="data" type="object | null">
+      Facts of the event: `outcome`, `seconds` and `call_id` of a call; `scheduled_for` when it waits for the call hours; `until` of a wait; `choice` of the AI; `route` of a webhook; `button` of a WhatsApp reply; `goal`; `timed_out`.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Error Codes
+
+- `400 Bad Request` — `sequenceId` or `enrollmentId` is not a valid UUID
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `campaigns.read`
+- `404 Not Found` — `Sequence not found`: the sequence is not of your organization, or it is archived. `Contacto no encontrado en esta secuencia`: the enrollment is not of this sequence
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl "https://api.contactship.ai/v1/sequences/9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59/contacts/6b1e9d4f-2a7c-4f83-b5d0-9c3e8a1f7b24" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const sequenceId = '9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59';
+const enrollmentId = '6b1e9d4f-2a7c-4f83-b5d0-9c3e8a1f7b24';
+const response = await fetch(
+  `https://api.contactship.ai/v1/sequences/${sequenceId}/contacts/${enrollmentId}`,
+  { headers: { 'x-api-key': 'your-api-key' } }
+);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const { data: enrollment } = await response.json();
+for (const event of enrollment.history) console.log(event.at, event.title);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": {
+    "enrollment_id": "6b1e9d4f-2a7c-4f83-b5d0-9c3e8a1f7b24",
+    "state": "done",
+    "step": null,
+    "waiting_for": null,
+    "next_run_at": null,
+    "total_calls": 1,
+    "attempts": [
+      { "at": "2026-12-14T23:46:00.598Z", "key": "6b1e9d4f-2a7c-4f83-b5d0-9c3e8a1f7b24:c-7m2kq9xa:1" }
+    ],
+    "end_reason": "Habló con el agente",
+    "goal": null,
+    "entered_at": "2026-12-14T23:45:56.126933+00:00",
+    "updated_at": "2026-12-14T23:46:00.884317+00:00",
+    "ended_at": "2026-12-14T23:46:00.884317+00:00",
+    "version": 1,
+    "timezone": "America/Los_Angeles",
+    "is_test": false,
+    "contact": {
+      "id": "8c3f1a7e-5b2d-4e96-a1f8-4d7b2c9e6a03",
+      "full_name": "Valeria Gómez",
+      "phone_number": "+12135550147",
+      "email": null
+    },
+    "source": "webhook",
+    "history": [
+      {
+        "at": "2026-12-14T23:46:00.598+00:00",
+        "type": "call",
+        "step": { "id": "c-7m2kq9xa", "kind": "call", "title": "Primera llamada" },
+        "title": "Primera llamada",
+        "detail": "Intento 1",
+        "data": null
+      },
+      {
+        "at": "2026-12-14T23:46:00.875+00:00",
+        "type": "call_result",
+        "step": { "id": "c-7m2kq9xa", "kind": "call", "title": "Primera llamada" },
+        "title": "Contestó · 95 s",
+        "detail": "Llamada simulada (Simulación)",
+        "data": { "outcome": "answered", "seconds": 95 }
+      },
+      {
+        "at": "2026-12-14T23:46:00.875+00:00",
+        "type": "done",
+        "step": { "id": "e-4pt8w1zd", "kind": "end", "title": "Fin: Habló con el agente" },
+        "title": "Habló con el agente",
+        "detail": null,
+        "data": null
+      }
+    ]
+  }
+}
+```
+
+```json Taken out
+{
+  "statusCode": 200,
+  "data": {
+    "enrollment_id": "d4a8f2c6-9e1b-4d57-8c3a-2f6b0e9d1c85",
+    "state": "exited",
+    "step": null,
+    "waiting_for": null,
+    "next_run_at": null,
+    "total_calls": 0,
+    "attempts": [],
+    "end_reason": "Lo sacó una persona",
+    "goal": null,
+    "entered_at": "2026-12-14T23:48:51.162532+00:00",
+    "updated_at": "2026-12-14T23:48:51.772494+00:00",
+    "ended_at": "2026-12-14T23:48:51.772494+00:00",
+    "version": 1,
+    "timezone": "America/Los_Angeles",
+    "is_test": false,
+    "contact": {
+      "id": "5a9d2e7b-3c1f-4b68-9e4a-1d7c8f2b6e30",
+      "full_name": "Daniel Ortiz",
+      "phone_number": "+12135550148",
+      "email": null
+    },
+    "source": "webhook",
+    "history": [
+      {
+        "at": "2026-12-14T23:48:51.772494+00:00",
+        "type": "exited",
+        "step": null,
+        "title": "Lo sacó una persona",
+        "detail": null,
+        "data": null
+      }
+    ]
+  }
+}
+```
+
+```json 404 Not in this sequence
+{
+  "statusCode": 404,
+  "message": "Contacto no encontrado en esta secuencia"
+}
+```
+</ResponseExample>

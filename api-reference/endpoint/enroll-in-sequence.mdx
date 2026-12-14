@@ -1,0 +1,173 @@
+---
+title: 'Enroll in Sequence'
+api: 'POST /v1/sequences/{sequenceId}/enroll'
+description: 'Put a contact in a sequence by phone number'
+---
+
+Puts a contact in the first step of a sequence. The contact is found by phone number in your organization, or created if it does not exist. From then on, the sequence takes it through its steps on its own schedule: the call hours in the contact's time zone and the call limits per day and per week.
+
+<Warning>
+Check the sequence's `mode` with [Get Sequence](/api-reference/endpoint/get-sequence) first. In a `live` sequence the contact is called or messaged for real, within the sequence's hours. In a `shadow` sequence (Simulation) nothing goes out.
+</Warning>
+
+The contact enters the version that is published at that moment. A paused sequence also takes contacts: they wait until it resumes.
+
+`entered: false` is not an error: `reason` says why the contact did not enter. The reasons come in Spanish:
+
+| `reason` | Why |
+|---|---|
+| `Ya está en esta secuencia` | The contact is already in progress in this sequence. `enrollment_id` is that enrollment. |
+| `Tiene una prueba en curso en esta secuencia` | A test started from the app with this number is running. |
+| `Está en otra secuencia activa` | The contact is in progress in another sequence, and this one does not take them (`entry.skip_if_in_another_sequence`). |
+| `Pasó por esta secuencia hace poco` | The contact left this sequence, for any reason, less than `entry.cooldown_days` days ago. |
+| `El contacto está bloqueado` | The contact is blocked in your contacts. |
+
+## Path Parameters
+
+<ParamField path="sequenceId" type="string" required>
+  The UUID of a sequence of your organization, as returned by [List Sequences](/api-reference/endpoint/list-sequences).
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. A personal key needs the `campaigns.update` permission.
+</ParamField>
+
+## Body
+
+<ParamField body="phone_number" type="string" required>
+  Phone number of the contact, with country code, for example `+12135550147`. If a contact with this number exists in your organization it is used; otherwise it is created.
+</ParamField>
+
+<ParamField body="full_name" type="string">
+  Full name of the contact, up to 160 characters. Used only when the contact is created.
+</ParamField>
+
+<ParamField body="email" type="string">
+  Email of the contact. It is saved on the contact.
+</ParamField>
+
+<ParamField body="additional_data" type="object">
+  Extra data that the voice agent can use as `{{key}}` in its prompt, with text, number or boolean values. It is merged into the contact.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": object }`, with status `200` also when the contact did not enter.
+
+<ResponseField name="sequence_id" type="string">
+  The UUID of the sequence.
+</ResponseField>
+
+<ResponseField name="contact_id" type="string">
+  The contact that was found or created.
+</ResponseField>
+
+<ResponseField name="enrollment_id" type="string | null">
+  The enrollment just created, or the one already in progress when `reason` is `Ya está en esta secuencia`. Use it to follow the contact or to take it out. `null` when the contact did not enter for another reason.
+</ResponseField>
+
+<ResponseField name="entered" type="boolean">
+  Whether the contact entered the sequence.
+</ResponseField>
+
+<ResponseField name="reason" type="string | null">
+  Why the contact did not enter; `null` when it entered.
+</ResponseField>
+
+<ResponseField name="mode" type="string">
+  `shadow`: nothing real goes out for now. `live`: the contact will be called or messaged, within the sequence's hours.
+</ResponseField>
+
+## Error Codes
+
+- `400 Bad Request` — `sequenceId` is not a valid UUID, or a body field is invalid, for example `phone_number must be a valid phone number`
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `campaigns.update`
+- `404 Not Found` — `Sequence not found`: the sequence is not of your organization, or it is archived
+- `409 Conflict` — `The sequence is not published: publish it before enrolling contacts`. Nothing is created, not even the contact
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X POST "https://api.contactship.ai/v1/sequences/9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59/enroll" \
+  -H "x-api-key: your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "phone_number": "+12135550147",
+    "full_name": "Valeria Gómez",
+    "additional_data": { "plan_interes": "Anual" }
+  }'
+```
+
+```javascript JavaScript
+const sequenceId = '9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59';
+const response = await fetch(`https://api.contactship.ai/v1/sequences/${sequenceId}/enroll`, {
+  method: 'POST',
+  headers: { 'x-api-key': 'your-api-key', 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    phone_number: '+12135550147',
+    full_name: 'Valeria Gómez',
+    additional_data: { plan_interes: 'Anual' },
+  }),
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const { data } = await response.json();
+if (!data.entered) console.log(`Did not enter: ${data.reason}`);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": {
+    "sequence_id": "9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59",
+    "contact_id": "8c3f1a7e-5b2d-4e96-a1f8-4d7b2c9e6a03",
+    "enrollment_id": "6b1e9d4f-2a7c-4f83-b5d0-9c3e8a1f7b24",
+    "entered": true,
+    "reason": null,
+    "mode": "shadow"
+  }
+}
+```
+
+```json Already in the sequence
+{
+  "statusCode": 200,
+  "data": {
+    "sequence_id": "9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59",
+    "contact_id": "8c3f1a7e-5b2d-4e96-a1f8-4d7b2c9e6a03",
+    "enrollment_id": "6b1e9d4f-2a7c-4f83-b5d0-9c3e8a1f7b24",
+    "entered": false,
+    "reason": "Ya está en esta secuencia",
+    "mode": "shadow"
+  }
+}
+```
+
+```json Left it recently
+{
+  "statusCode": 200,
+  "data": {
+    "sequence_id": "9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59",
+    "contact_id": "8c3f1a7e-5b2d-4e96-a1f8-4d7b2c9e6a03",
+    "enrollment_id": null,
+    "entered": false,
+    "reason": "Pasó por esta secuencia hace poco",
+    "mode": "shadow"
+  }
+}
+```
+
+```json 409 Not published
+{
+  "statusCode": 409,
+  "message": "The sequence is not published: publish it before enrolling contacts"
+}
+```
+</ResponseExample>

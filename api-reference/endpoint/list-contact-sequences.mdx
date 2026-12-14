@@ -1,0 +1,132 @@
+---
+title: 'List Contact Sequences'
+api: 'GET /v1/sequences/enrollments'
+description: 'The sequences a contact is or was in'
+---
+
+Lists every enrollment of a contact in the sequences of your organization: the ones in progress first, then the ended ones, and within each group the most recent activity first. Each one says the step it is at or why it ended. Enrollments in archived sequences are left out.
+
+A contact that was never in a sequence returns an empty array, and so does a `contact_id` that is not a contact of your organization.
+
+## Query Parameters
+
+<ParamField query="contact_id" type="string" required>
+  The UUID of the contact.
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. A personal key needs the `campaigns.read` permission.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": array }`. Each enrollment has:
+
+<ResponseField name="enrollment_id" type="string">
+  The UUID of the enrollment, for [Get Sequence Contact](/api-reference/endpoint/get-sequence-contact) or [Unenroll from Sequence](/api-reference/endpoint/unenroll-from-sequence).
+</ResponseField>
+
+<ResponseField name="sequence" type="object">
+  The sequence, with `id`, `name`, `status` and `mode` (`shadow` or `live`).
+</ResponseField>
+
+<ResponseField name="state" type="string">
+  `ready`, `waiting` or `paused` while in progress; `done`, `exited` or `failed` once ended. See [List Sequence Contacts](/api-reference/endpoint/list-sequence-contacts).
+</ResponseField>
+
+<ResponseField name="step" type="object | null">
+  The step it is at, with `id`, `kind` and `title`; `null` once it ended.
+</ResponseField>
+
+<ResponseField name="next_run_at" type="string | null">
+  When it acts next.
+</ResponseField>
+
+<ResponseField name="end_reason" type="string | null">
+  Why it ended, in Spanish.
+</ResponseField>
+
+<ResponseField name="goal" type="string | null">
+  The goal it reached.
+</ResponseField>
+
+<ResponseField name="entered_at" type="string">
+  When it entered.
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  Date of the last change.
+</ResponseField>
+
+<ResponseField name="ended_at" type="string | null">
+  When it ended.
+</ResponseField>
+
+<ResponseField name="is_test" type="boolean">
+  A test started from the app with a real number.
+</ResponseField>
+
+## Error Codes
+
+- `400 Bad Request` — `contact_id must be a UUID`: it is missing or is not a valid UUID
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `campaigns.read`
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl "https://api.contactship.ai/v1/sequences/enrollments?contact_id=8c3f1a7e-5b2d-4e96-a1f8-4d7b2c9e6a03" \
+  -H "x-api-key: your-api-key"
+```
+
+```javascript JavaScript
+const contactId = '8c3f1a7e-5b2d-4e96-a1f8-4d7b2c9e6a03';
+const response = await fetch(
+  `https://api.contactship.ai/v1/sequences/enrollments?contact_id=${contactId}`,
+  { headers: { 'x-api-key': 'your-api-key' } }
+);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const { data: enrollments } = await response.json();
+const inProgress = enrollments.filter((e) => !e.ended_at);
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": [
+    {
+      "enrollment_id": "6b1e9d4f-2a7c-4f83-b5d0-9c3e8a1f7b24",
+      "sequence": {
+        "id": "9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59",
+        "name": "Reactivación",
+        "status": "active",
+        "mode": "shadow"
+      },
+      "state": "ready",
+      "step": { "id": "c-7m2kq9xa", "kind": "call", "title": "Primera llamada" },
+      "next_run_at": "2026-12-14T23:45:56.126933+00:00",
+      "end_reason": null,
+      "goal": null,
+      "entered_at": "2026-12-14T23:45:56.126933+00:00",
+      "updated_at": "2026-12-14T23:45:56.126933+00:00",
+      "ended_at": null,
+      "is_test": false
+    }
+  ]
+}
+```
+
+```json 400 No contact
+{
+  "statusCode": 400,
+  "message": "contact_id must be a UUID"
+}
+```
+</ResponseExample>
