@@ -1,0 +1,167 @@
+---
+title: 'Unenroll from Sequence'
+api: 'POST /v1/sequences/{sequenceId}/unenroll'
+description: 'Take contacts out of a sequence'
+---
+
+Takes contacts out of a sequence. Send exactly one of `enrollment_ids`, `contact_id` or `phone_number`. What they had queued does not go out, but a call that is already dialing is not cut.
+
+<Warning>
+Taking a contact out cannot be undone. If it is enrolled again, it starts from the first step, and the sequence's waiting days (`entry.cooldown_days` in [Get Sequence](/api-reference/endpoint/get-sequence)) can refuse it with `Pasó por esta secuencia hace poco`.
+</Warning>
+
+A contact counted as `busy` is being processed at that very moment and was not taken out: send the request again in a few seconds. Tests started from the app are left alone unless you send `include_tests`.
+
+## Path Parameters
+
+<ParamField path="sequenceId" type="string" required>
+  The UUID of a sequence of your organization.
+</ParamField>
+
+## Headers
+
+<ParamField header="x-api-key" type="string" required>
+  Your API key for authentication. A personal key needs the `campaigns.update` permission.
+</ParamField>
+
+## Body
+
+<ParamField body="enrollment_ids" type="string[]">
+  Enrollments to take out, from 1 to 1000, as returned by [List Sequence Contacts](/api-reference/endpoint/list-sequence-contacts).
+</ParamField>
+
+<ParamField body="contact_id" type="string">
+  Takes this contact out of the sequence.
+</ParamField>
+
+<ParamField body="phone_number" type="string">
+  Takes out whoever is in progress with this phone number, however the number was saved. With country code, for example `+12135550147`.
+</ParamField>
+
+<ParamField body="include_tests" type="boolean" default="false">
+  With `contact_id` or `phone_number`: also end a test that is running with that number.
+</ParamField>
+
+## Response
+
+The response is `{ "statusCode": 200, "data": object }`.
+
+<ResponseField name="sequence_id" type="string">
+  The UUID of the sequence.
+</ResponseField>
+
+<ResponseField name="matched" type="number">
+  Enrollments the request pointed to. With `contact_id` or `phone_number`, only the ones in progress.
+</ResponseField>
+
+<ResponseField name="exited" type="number">
+  Taken out now.
+</ResponseField>
+
+<ResponseField name="busy" type="number">
+  Being processed at this moment and not taken out: retry in a few seconds.
+</ResponseField>
+
+<ResponseField name="already_ended" type="number">
+  Had already ended: nothing changed.
+</ResponseField>
+
+<ResponseField name="not_found" type="number">
+  IDs that are not enrollments of this sequence.
+</ResponseField>
+
+<ResponseField name="enrollment_ids" type="string[]">
+  The enrollments the request pointed to.
+</ResponseField>
+
+## Error Codes
+
+- `400 Bad Request` — `Send exactly one of enrollment_ids, contact_id or phone_number`, `sequenceId` is not a valid UUID, or a body field is invalid
+- `401 Unauthorized` — Invalid or missing API key
+- `403 Forbidden` — The personal key lacks `campaigns.update`
+- `404 Not Found` — `Sequence not found`: the sequence is not of your organization, or it is archived
+- `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
+- `500 Internal Server Error` — Server-side error
+
+## Code Examples
+
+<RequestExample>
+```bash cURL
+curl -X POST "https://api.contactship.ai/v1/sequences/9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59/unenroll" \
+  -H "x-api-key: your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{ "contact_id": "5a9d2e7b-3c1f-4b68-9e4a-1d7c8f2b6e30" }'
+```
+
+```javascript JavaScript
+const sequenceId = '9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59';
+const unenroll = async () => {
+  const response = await fetch(`https://api.contactship.ai/v1/sequences/${sequenceId}/unenroll`, {
+    method: 'POST',
+    headers: { 'x-api-key': 'your-api-key', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phone_number: '+12135550148' }),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return (await response.json()).data;
+};
+let result = await unenroll();
+for (let i = 0; result.busy > 0 && i < 3; i++) {
+  await new Promise((resolve) => setTimeout(resolve, 5000));
+  result = await unenroll();
+}
+```
+</RequestExample>
+
+<ResponseExample>
+```json Example Response
+{
+  "statusCode": 200,
+  "data": {
+    "sequence_id": "9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59",
+    "matched": 1,
+    "exited": 1,
+    "busy": 0,
+    "already_ended": 0,
+    "not_found": 0,
+    "enrollment_ids": ["d4a8f2c6-9e1b-4d57-8c3a-2f6b0e9d1c85"]
+  }
+}
+```
+
+```json Already ended
+{
+  "statusCode": 200,
+  "data": {
+    "sequence_id": "9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59",
+    "matched": 1,
+    "exited": 0,
+    "busy": 0,
+    "already_ended": 1,
+    "not_found": 0,
+    "enrollment_ids": ["6b1e9d4f-2a7c-4f83-b5d0-9c3e8a1f7b24"]
+  }
+}
+```
+
+```json Nobody in progress
+{
+  "statusCode": 200,
+  "data": {
+    "sequence_id": "9e4b2c7a-5d1f-4a83-b6e0-2c8f7d1a3e59",
+    "matched": 0,
+    "exited": 0,
+    "busy": 0,
+    "already_ended": 0,
+    "not_found": 0,
+    "enrollment_ids": []
+  }
+}
+```
+
+```json 400 More than one
+{
+  "statusCode": 400,
+  "message": "Send exactly one of enrollment_ids, contact_id or phone_number"
+}
+```
+</ResponseExample>

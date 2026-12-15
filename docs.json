@@ -366,6 +366,19 @@
                 ]
               },
               {
+                "group": "Secuencias",
+                "pages": [
+                  "api-reference/endpoint/list-sequences",
+                  "api-reference/endpoint/get-sequence",
+                  "api-reference/endpoint/list-sequence-contacts",
+                  "api-reference/endpoint/get-sequence-contact",
+                  "api-reference/endpoint/list-contact-sequences",
+                  "api-reference/endpoint/enroll-in-sequence",
+                  "api-reference/endpoint/unenroll-from-sequence",
+                  "api-reference/endpoint/set-sequence-status"
+                ]
+              },
+              {
                 "group": "Tareas",
                 "pages": [
                   "api-reference/endpoint/list-tasks",
@@ -719,6 +732,19 @@
                   "api-reference/endpoint/get-call-status",
                   "api-reference/endpoint/stop-call",
                   "api-reference/endpoint/cancel-call"
+                ]
+              },
+              {
+                "group": "Sequences",
+                "pages": [
+                  "api-reference/endpoint/list-sequences",
+                  "api-reference/endpoint/get-sequence",
+                  "api-reference/endpoint/list-sequence-contacts",
+                  "api-reference/endpoint/get-sequence-contact",
+                  "api-reference/endpoint/list-contact-sequences",
+                  "api-reference/endpoint/enroll-in-sequence",
+                  "api-reference/endpoint/unenroll-from-sequence",
+                  "api-reference/endpoint/set-sequence-status"
                 ]
               },
               {
