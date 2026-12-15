@@ -1,0 +1,176 @@
+---
+title: "Contact AI en cada integración"
+description: "Qué hace cada integración según quién la usa: agentes de voz, agentes de texto, automatizaciones y Contact AI. Acciones reales de Freshdesk, n8n, HubSpot, Shopify, Google Calendar, Google Sheets, Cal.com y Make."
+sidebarTitle: "En cada integración"
+tag: "Beta"
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="es" route="Contact AI; Integraciones" permission="integrations.read" status="beta" />
+
+Conectar una integración no hace que todo ContactShip pueda usarla. Cada integración sirve a partes distintas del producto. Esta página muestra qué hace cada una hoy y qué puede hacer Contact AI con ella.
+
+## Resumen
+
+| Integración | Agentes de voz | Agentes de texto | Automatizaciones | Contact AI |
+|---|---|---|---|---|
+| Freshdesk | 4 acciones | 4 acciones | Sí | Opera tickets desde el chat |
+| n8n | No | No | No | Lee, crea y cambia flujos |
+| HubSpot | 10 acciones | 10 acciones | Sí | Conecta y configura |
+| Shopify | 7 acciones | 7 acciones | Sí | Conecta y configura |
+| Google Calendar | Disponibilidad y reserva | Solo a través de la Agenda | No | Conecta y configura |
+| Google Sheets | No | No | 2 acciones | Conecta |
+| Cal.com | Reserva | No | No | Conecta |
+| Make | No | No | No | Conecta |
+
+«Opera» significa que Contact AI lee y cambia datos dentro de ese sistema. «Conecta y configura» significa que muestra la tarjeta para conectar la cuenta, informa si está conectada y puede agregar la herramienta a un agente de voz cuando no necesita más configuración. En ese caso no lee ni cambia datos del sistema externo.
+
+Para usar una integración desde el chat, abrí el menú del cuadro de mensaje y elegí **Conectores**.
+
+## Freshdesk
+
+Es la integración que Contact AI opera de punta a punta. Necesitás Freshdesk conectado y el permiso `integrations.read`.
+
+| Acción en Contact AI | Qué hace | Pide aprobación |
+|---|---|---|
+| Buscar tickets | Por agente asignado, estado, grupo, prioridad, etiqueta, fecha o cliente. | No |
+| Ver un ticket | Propiedades, pedido del cliente y últimos mensajes. | No |
+| Ver agentes, grupos y estados | Lista los agentes y grupos del helpdesk y los estados de ticket de la cuenta. | No |
+| Actualizar un ticket | Estado, prioridad, agente, grupo, tipo, etiquetas o campos propios. | Sí, siempre |
+| Responder un ticket | Envía una respuesta al cliente dentro del ticket. | Sí, siempre |
+| Agregar nota a un ticket | Suma una nota, pública o solo para el equipo. | Sí, siempre |
+
+Ejemplos de pedidos: «¿Cuántos casos tiene asignados Ana en estado pendiente?», «Resumime el ticket 4521», «Pasá el ticket 4521 a prioridad alta y asignalo al grupo de garantías».
+
+Límites:
+
+- Contact AI no crea tickets, no los elimina ni los fusiona.
+- Lee los tickets con la conexión de la organización. Quien tiene `integrations.read` puede consultar cualquier ticket del helpdesk desde el chat.
+- Si tu rol oculta el teléfono o el correo de los contactos, Contact AI recibe esos datos recortados también en los tickets.
+- Después de leer un ticket, todo cambio de esa conversación pide aprobación.
+
+Fuera de Contact AI, Freshdesk ofrece:
+
+| Dónde | Acciones |
+|---|---|
+| Agentes de voz y de texto | **Crear ticket**, **Consultar tickets**, **Sincronizar contacto**, **Agregar nota a un ticket** |
+| Automatizaciones del inbox | Sincronizar contacto, crear ticket, agregar nota de la conversación |
+| Softphone | Tickets del contacto de los últimos 5 días, detalle del ticket y creación de un ticket desde la llamada |
+
+## n8n
+
+La conexión de n8n existe para Contact AI. Los agentes de voz, los agentes de texto y las automatizaciones no la usan. Se conecta en **Integraciones → n8n** con la URL de la instancia y una clave API de n8n.
+
+| Acción en Contact AI | Qué hace | Pide aprobación |
+|---|---|---|
+| Listar y contar flujos | Cuáles están activos y qué los dispara. | No |
+| Buscar dentro de los flujos | Encuentra los flujos que mencionan un texto en sus nodos, no solo en el nombre. | No |
+| Leer un flujo | Todos los nodos en resumen y cómo se conectan. No muestra secretos. | No |
+| Listar y leer ejecuciones | Qué pasó en una corrida: qué nodo falló y con qué error. | No |
+| Crear un flujo | Lo crea inactivo, para que una persona lo revise antes de activarlo. | Sí |
+| Cambiar un flujo | Aplica cambios puntuales sin tocar el resto. | Sí, siempre |
+| Activar o desactivar un flujo | Activado, corre solo con datos reales cada vez que se dispara. | Sí, siempre |
+
+Límites:
+
+- Contact AI no elimina flujos ni ejecuta un flujo a mano.
+- No crea ni lee credenciales de n8n.
+- Después de leer un flujo o una ejecución, todo cambio de esa conversación pide aprobación.
+
+Para llamar a la API de ContactShip desde un flujo, seguí la página de [n8n](/es/integraciones/n8n).
+
+## HubSpot
+
+Contact AI no lee ni cambia contactos, negocios ni tickets de HubSpot. Muestra la tarjeta de conexión, informa si la cuenta está conectada y puede agregar una acción de HubSpot a un agente de voz cuando no requiere más configuración.
+
+| Dónde | Acciones |
+|---|---|
+| Agentes de voz y de texto | **Buscar contacto**, **Crear contacto**, **Actualizar contacto**, **Agregar nota al contacto**, **Buscar negocios del contacto**, **Crear negocio**, **Mover negocio de etapa**, **Registrar llamada**, **Crear tarea de seguimiento**, **Crear ticket** |
+| Automatizaciones | Las mismas 10 acciones, más disparadores de contacto creado, actualizado o eliminado y de negocio que cambió de etapa |
+| Sincronización | Contactos en las dos direcciones y etapas del pipeline con columnas de un tablero |
+
+El detalle está en [HubSpot](/es/integraciones/hubspot).
+
+## Shopify
+
+Shopify es un add-on que se activa a pedido. Contact AI no lee ni cambia pedidos ni productos de la tienda de Shopify. Con el add-on de Pedidos, Contact AI trabaja sobre los pedidos de ContactShip: los lista, lee el menú y cambia su estado.
+
+| Dónde | Acciones |
+|---|---|
+| Agentes de voz y de texto | **Ver qué vende la tienda**, **Detalle de un producto**, **Ver el pedido en la tienda**, **Marcar la decisión del cliente en el pedido**, **Corregir la dirección de envío**, **Cancelar el pedido**, **Pedir un reembolso (lo aprueba una persona)** |
+| Automatizaciones | Las mismas 7 acciones |
+
+Pedir un reembolso deja la solicitud para que una persona la apruebe. No devuelve dinero.
+
+## Google Calendar
+
+Contact AI no lee tu calendario ni crea eventos. Muestra la tarjeta de conexión e informa si la cuenta está conectada.
+
+| Dónde | Acciones |
+|---|---|
+| Agentes de voz | Herramienta **Google Calendar**: consulta disponibilidad y crea eventos. Una por agente. |
+| Agentes de texto | No tienen herramienta directa. Agendan con la **Agenda de ContactShip**, que puede sincronizar sus reservas con Google Calendar. |
+| Automatizaciones | Sin acciones. |
+
+## Google Sheets
+
+Contact AI no lee ni escribe en tus hojas de Google. Para trabajar con una planilla en el chat, adjuntala como archivo Excel o CSV.
+
+| Dónde | Acciones |
+|---|---|
+| Automatizaciones del inbox | **Agregar fila a la hoja**, **Actualizar fila de la hoja** |
+| Agentes de voz y de texto | Sin herramienta. |
+
+## Cal.com
+
+Contact AI no consulta ni crea reservas en Cal.com. Muestra la tarjeta de conexión.
+
+| Dónde | Acciones |
+|---|---|
+| Agentes de voz | Herramienta **Cal.com**: reserva sobre un tipo de evento y propone otros horarios si el pedido está ocupado. Una por agente. |
+| Agentes de texto y automatizaciones | Sin acciones. |
+
+## Make
+
+La tarjeta de Make abre el enlace para instalar ContactShip en Make. Los escenarios usan la API pública con una clave de la organización. Contact AI no lee ni cambia escenarios de Make.
+
+## WhatsApp en una llamada
+
+No es una integración externa, pero suele confundirse. La herramienta **Enviar WhatsApp** existe solo para agentes de voz: envía una plantilla aprobada o un mensaje durante la llamada. Los agentes de texto ya responden por el canal donde está la conversación.
+
+## Qué no existe todavía
+
+- Zapier no figura entre las integraciones.
+- Contact AI no opera HubSpot, Shopify, Google Calendar, Google Sheets, Cal.com ni Make. Hoy opera Freshdesk y n8n.
+- Las secuencias no tienen pasos nativos de integraciones. Tienen un paso de webhook.
+- Los agentes de texto no usan Cal.com ni la herramienta directa de Google Calendar.
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="Conecté HubSpot. ¿Por qué Contact AI no me muestra mis negocios?">
+    Contact AI todavía no opera HubSpot. Los negocios los usan tus agentes de voz y de texto, las automatizaciones y la sincronización con el tablero. Para verlos, abrí el tablero sincronizado o HubSpot.
+  </Accordion>
+  <Accordion title="¿Contact AI puede responderle a un cliente en Freshdesk?">
+    Sí. Redacta la respuesta, te muestra el ticket y el texto completo, y la envía cuando aprobás. Sin tu aprobación no sale nada.
+  </Accordion>
+  <Accordion title="¿Quién puede ver tickets de Freshdesk desde el chat?">
+    Cualquier miembro con el permiso `integrations.read`. La consulta usa la conexión de la organización, no un usuario de Freshdesk por persona.
+  </Accordion>
+  <Accordion title="¿Contact AI puede activar un flujo de n8n por error?">
+    No sin tu aprobación. Crear un flujo lo deja inactivo. Activarlo o cambiar un flujo existente siempre muestra una tarjeta con lo que cambia.
+  </Accordion>
+  <Accordion title="¿Mi agente de WhatsApp puede agendar en Google Calendar?">
+    Sí, a través de la Agenda de ContactShip sincronizada con Google Calendar. La herramienta directa de Google Calendar es para agentes de voz.
+  </Accordion>
+  <Accordion title="No veo n8n o Shopify en Integraciones. ¿Por qué?">
+    La tarjeta de n8n aparece en las organizaciones con Contact AI. La de Shopify aparece con el add-on de Shopify. Consultá a soporte para activarlos.
+  </Accordion>
+</AccordionGroup>
+
+## Ver también
+
+- [Qué puede hacer Contact AI](/es/contact-ai/que-puede-hacer)
+- [Catálogo de integraciones](/es/integraciones/vision-general)
+- [Freshdesk](/es/integraciones/freshdesk)
+- [HubSpot](/es/integraciones/hubspot)

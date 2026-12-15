@@ -1,0 +1,176 @@
+---
+title: "Contact AI in each integration"
+description: "What each integration does depending on who uses it: voice agents, text agents, automations and Contact AI. Real actions for Freshdesk, n8n, HubSpot, Shopify, Google Calendar, Google Sheets, Cal.com and Make."
+sidebarTitle: "In each integration"
+tag: "Beta"
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="en" route="Contact AI; Integrations" permission="integrations.read" status="beta" />
+
+Connecting an integration does not make every part of ContactShip able to use it. Each integration serves different parts of the product. This page shows what each one does today and what Contact AI can do with it.
+
+## Summary
+
+| Integration | Voice agents | Text agents | Automations | Contact AI |
+|---|---|---|---|---|
+| Freshdesk | 4 actions | 4 actions | Yes | Operates tickets from the chat |
+| n8n | No | No | No | Reads, creates and changes workflows |
+| HubSpot | 10 actions | 10 actions | Yes | Connects and sets up |
+| Shopify | 7 actions | 7 actions | Yes | Connects and sets up |
+| Google Calendar | Availability and booking | Only through the Agenda | No | Connects and sets up |
+| Google Sheets | No | No | 2 actions | Connects |
+| Cal.com | Booking | No | No | Connects |
+| Make | No | No | No | Connects |
+
+"Operates" means Contact AI reads and changes data inside that system. "Connects and sets up" means it shows the card to connect the account, tells you whether it is connected, and can add the tool to a voice agent when it needs no further setup. In that case it does not read or change data in the external system.
+
+To use an integration from the chat, open the message box menu and choose **Connectors**.
+
+## Freshdesk
+
+It is the integration Contact AI operates end to end. You need Freshdesk connected and the `integrations.read` permission.
+
+| Action in Contact AI | What it does | Asks for approval |
+|---|---|---|
+| Search tickets | By assigned agent, status, group, priority, tag, date or customer. | No |
+| View a ticket | Properties, the customer's request and the latest messages. | No |
+| View agents, groups and statuses | Lists the helpdesk agents and groups and the account's ticket statuses. | No |
+| Update a ticket | Status, priority, agent, group, type, tags or custom fields. | Yes, always |
+| Reply to a ticket | Sends a reply to the customer inside the ticket. | Yes, always |
+| Add a note to a ticket | Adds a note, public or for the team only. | Yes, always |
+
+Example requests: "How many pending cases are assigned to Ana?", "Summarize ticket 4521", "Set ticket 4521 to high priority and assign it to the warranty group".
+
+Limits:
+
+- Contact AI does not create, delete or merge tickets.
+- It reads tickets with the organization's connection. Anyone with `integrations.read` can look up any helpdesk ticket from the chat.
+- If your role hides the phone or email of contacts, Contact AI receives that data trimmed in tickets too.
+- After reading a ticket, every change in that conversation asks for approval.
+
+Outside Contact AI, Freshdesk offers:
+
+| Where | Actions |
+|---|---|
+| Voice and text agents | Create ticket, look up tickets, sync contact, add a note to a ticket |
+| Inbox automations | Sync contact, create ticket, add a conversation note |
+| Softphone | The contact's tickets from the last 5 days, ticket detail and creating a ticket from the call |
+
+## n8n
+
+The n8n connection exists for Contact AI. Voice agents, text agents and automations do not use it. Connect it in **Integrations → n8n** with the instance URL and an n8n API key.
+
+| Action in Contact AI | What it does | Asks for approval |
+|---|---|---|
+| List and count workflows | Which ones are active and what triggers them. | No |
+| Search inside workflows | Finds the workflows that mention a text in their nodes, not only in the name. | No |
+| Read a workflow | Every node in summary and how they connect. It does not show secrets. | No |
+| List and read executions | What happened in a run: which node failed and with what error. | No |
+| Create a workflow | It is created inactive, so a person reviews it before activating it. | Yes |
+| Change a workflow | Applies specific changes without touching the rest. | Yes, always |
+| Activate or deactivate a workflow | Once active, it runs by itself with real data every time it is triggered. | Yes, always |
+
+Limits:
+
+- Contact AI does not delete workflows or run a workflow manually.
+- It does not create or read n8n credentials.
+- After reading a workflow or an execution, every change in that conversation asks for approval.
+
+To call the ContactShip API from a workflow, follow the [n8n](/en/integrations/n8n) page.
+
+## HubSpot
+
+Contact AI does not read or change HubSpot contacts, deals or tickets. It shows the connection card, tells you whether the account is connected, and can add a HubSpot action to a voice agent when it needs no further setup.
+
+| Where | Actions |
+|---|---|
+| Voice and text agents | Find contact, create contact, update contact, add a note to the contact, find the contact's deals, create deal, move deal to a stage, log call, create follow-up task, create ticket |
+| Automations | The same 10 actions, plus triggers for contact created, updated or deleted and for a deal that changed stage |
+| Sync | Contacts in both directions and pipeline stages with the columns of a board |
+
+See [HubSpot](/en/integrations/hubspot) for details.
+
+## Shopify
+
+Shopify is an add-on enabled on request. Contact AI does not read or change orders or products in the Shopify store. With the Orders add-on, Contact AI works on ContactShip orders: it lists them, reads the menu and changes their status.
+
+| Where | Actions |
+|---|---|
+| Voice and text agents | See what the store sells, product detail, view the order in the store, record the customer's decision on the order, fix the shipping address, cancel the order, request a refund (a person approves it) |
+| Automations | The same 7 actions |
+
+Requesting a refund leaves the request for a person to approve. It does not return money.
+
+## Google Calendar
+
+Contact AI does not read your calendar or create events. It shows the connection card and tells you whether the account is connected.
+
+| Where | Actions |
+|---|---|
+| Voice agents | **Google Calendar** tool: checks availability and creates events. One per agent. |
+| Text agents | No direct tool. They book with the **ContactShip Agenda**, which can sync its bookings with Google Calendar. |
+| Automations | No actions. |
+
+## Google Sheets
+
+Contact AI does not read or write your Google sheets. To work with a spreadsheet in the chat, attach it as an Excel or CSV file.
+
+| Where | Actions |
+|---|---|
+| Inbox automations | Add a row to the sheet, update a row of the sheet |
+| Voice and text agents | No tool. |
+
+## Cal.com
+
+Contact AI does not look up or create bookings in Cal.com. It shows the connection card.
+
+| Where | Actions |
+|---|---|
+| Voice agents | **Cal.com** tool: books on an event type and proposes other times when the requested one is taken. One per agent. |
+| Text agents and automations | No actions. |
+
+## Make
+
+The Make card opens the link to install ContactShip in Make. Scenarios use the public API with an organization key. Contact AI does not read or change Make scenarios.
+
+## WhatsApp during a call
+
+It is not an external integration, but it is often confused with one. The send WhatsApp tool exists for voice agents only: it sends an approved template or a message during the call. Text agents already answer on the channel where the conversation is.
+
+## What does not exist yet
+
+- Zapier is not among the integrations.
+- Contact AI does not operate HubSpot, Shopify, Google Calendar, Google Sheets, Cal.com or Make. Today it operates Freshdesk and n8n.
+- Sequences have no native integration steps. They have a webhook step.
+- Text agents do not use Cal.com or the direct Google Calendar tool.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="I connected HubSpot. Why does Contact AI not show my deals?">
+    Contact AI does not operate HubSpot yet. Deals are used by your voice and text agents, automations and the board sync. To see them, open the synced board or HubSpot.
+  </Accordion>
+  <Accordion title="Can Contact AI reply to a customer in Freshdesk?">
+    Yes. It drafts the reply, shows you the ticket and the full text, and sends it when you approve. Nothing goes out without your approval.
+  </Accordion>
+  <Accordion title="Who can see Freshdesk tickets from the chat?">
+    Any member with the `integrations.read` permission. The lookup uses the organization's connection, not a Freshdesk user per person.
+  </Accordion>
+  <Accordion title="Can Contact AI activate an n8n workflow by mistake?">
+    Not without your approval. A new workflow is created inactive. Activating one or changing an existing workflow always shows a card with what changes.
+  </Accordion>
+  <Accordion title="Can my WhatsApp agent book in Google Calendar?">
+    Yes, through the ContactShip Agenda synced with Google Calendar. The direct Google Calendar tool is for voice agents.
+  </Accordion>
+  <Accordion title="I do not see n8n or Shopify in Integrations. Why?">
+    The n8n card appears in organizations with Contact AI. The Shopify card appears with the Shopify add-on. Contact support to enable them.
+  </Accordion>
+</AccordionGroup>
+
+## See also
+
+- [What Contact AI can do](/en/contact-ai/what-it-can-do)
+- [Integrations catalog](/en/integrations/overview)
+- [Freshdesk](/en/integrations/freshdesk)
+- [HubSpot](/en/integrations/hubspot)
