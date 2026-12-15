@@ -7,7 +7,7 @@ description: 'Remove a board from the list of boards of your organization'
 Deletes a board: it stops appearing in [List Boards](/api-reference/endpoint/list-boards). The deletion is soft: [Get Board](/api-reference/endpoint/get-board) still returns it, with `deleted_at` set, and its stages and cards are kept.
 
 <Warning>
-  The cards of a deleted board still count. A contact with a card in it cannot be added to another board through the API until that card is deleted with [Delete Card](/api-reference/endpoint/delete-card). To empty the board first, delete its stages with [Delete Stage](/api-reference/endpoint/delete-stage), which also deletes their cards.
+  The cards of a deleted board still count. A contact with a card in it cannot be added to another board through the API until that card is deleted with [Delete Card](/api-reference/endpoint/delete-card) or [Remove Contacts from Board](/api-reference/endpoint/remove-contacts-from-board). To empty the board first, delete its stages with [Delete Stage](/api-reference/endpoint/delete-stage), which also deletes their cards.
 </Warning>
 
 ## Path Parameters
