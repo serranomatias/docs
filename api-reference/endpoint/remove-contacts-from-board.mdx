@@ -60,7 +60,7 @@ Sending the same request again is safe: the contacts already removed come back i
 - `400 Bad Request` — Invalid body: `board_id` missing or not a UUID; `contact_ids` empty, with more than 100 IDs or with one that is not a UUID; or a field that does not exist
 - `401 Unauthorized` — Invalid or missing API key
 - `403 Forbidden` — The personal key lacks `contact_board.delete`, or one of the contacts on the board is outside the contacts its role reads. Nothing is removed
-- `404 Not Found` — `Board not found`: there is no board with this ID in your organization
+- `404 Not Found` — `Board not found`: there is no board with this ID in your organization. With a personal key whose role reads only some contacts, `Contact not found`: one of the contacts sent was deleted but still has a card on the board. Nothing is removed, and an organization key can remove that card
 - `429 Too Many Requests` — Rate limit exceeded; honor `Retry-After` when present and use bounded backoff. See [Rate Limits](/api-reference/rate-limits)
 - `500 Internal Server Error` — Server-side error
 
