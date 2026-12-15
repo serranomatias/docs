@@ -1,0 +1,180 @@
+---
+title: "What Contact AI can do"
+description: "Full map of Contact AI: what it reads, what it changes, what it asks you to approve and what it does not do across agents, sequences, contacts, messages, calls and reports."
+sidebarTitle: "What it can do"
+tag: "Beta"
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="en" route="Contact AI" status="beta" />
+
+Contact AI is the ContactShip assistant, in the form of a chat. You write what you need and it works on your organization: it reads data, builds agents and sequences, and prepares changes. This page lists what it does today, area by area, and what it does not do yet.
+
+Contact AI acts with your session and your role. If your role cannot see or change something in the app, Contact AI cannot either.
+
+## How it works
+
+| What it does | How you see it |
+|---|---|
+| Reads | It reads data from your organization and answers with the result. It does not ask for approval. |
+| Changes | It shows a **Contact AI wants to make a change** card with every value. You approve with **Approve and run**, cancel with **Cancel change** or ask for adjustments with **Request changes**. |
+| Prepares for you to send | It drafts a message or fills in a template in a card. It only goes out when you press **Send**. |
+| Shows | It opens a contact, a call, an agent or a sequence in the side panel, without leaving the chat. |
+
+Which changes it makes without asking depends on the approval mode. See [Approvals, models and caps](/en/contact-ai/approvals-models-and-caps).
+
+## Voice agents
+
+| You can ask it to | Detail |
+|---|---|
+| Create an agent | It writes the instructions, the greeting and the language, and leaves it ready to test. |
+| Duplicate an agent | It copies instructions, voice and tools, and replaces the names you indicate. |
+| Fix or rewrite instructions | Changes go to the draft. Calls keep using the published version. |
+| Choose the voice | It shows a card with voices to listen to and pick. |
+| Set up the transfer | It sets the number and when to transfer. |
+| Define post-call data | It adds or changes the data the agent extracts from each call. |
+| Connect tools and knowledge bases | It connects the ones that need no further setup. For the rest it opens the agent screen. |
+| Publish | It publishes the draft. It always asks for approval. |
+| Test | It shows a card to call from the browser or to a phone, and then reads the transcript. |
+
+## Text agents
+
+| You can ask it to | Detail |
+|---|---|
+| Create or duplicate an agent | With complete instructions, model and time zone. |
+| Fix instructions | It proposes the change as fragments: you see what is added and what is removed before approving. |
+| Connect tools | Search the knowledge, leave a note, hand off to one person or to several in turns. |
+| Assign the agent to a channel | From then on it answers real customers on that channel. It always asks for approval. |
+| Test with automatic cases | It plans cases, runs test conversations and returns a report with what failed and why. No customer sees those conversations and tools do not act. |
+| Measure a change before publishing it | It compares the new instructions with the published ones on the same cases. |
+| Create a test link | It opens a screen that looks like WhatsApp to test the agent without connecting a number. Each reply uses credits. |
+
+Automatic tests exist for text agents only. A voice agent is tested with a call.
+
+## Sequences
+
+| You can ask it to | Detail |
+|---|---|
+| Create a sequence and build its flow | Call steps, messages, waits, decisions, schedule, goals and exits. |
+| Edit a sequence | Changes go to the draft. Enrolled contacts keep running the published version. |
+| Publish | It always asks for approval. |
+| Pause, resume or archive | It asks for approval. |
+| Switch from simulation to live | In simulation nobody is called or messaged. Live reaches real customers and uses credits. |
+| Check who would enter | It counts how many contacts of a board, a stage or a list would enter, and why the rest stay out. |
+| Enroll contacts | By list, by board or by stage. Also from an attached spreadsheet: it cleans the phone numbers and creates the new contacts. |
+| Remove contacts | The sequence stops running for those contacts. |
+| Adjust the call pace | From 1 to 10 calls at once, for every sequence of the organization. |
+| See results | Launches, the status of each contact and the step-by-step history of one contact. |
+
+## Contacts and boards
+
+| You can ask it to | Detail |
+|---|---|
+| Find and count contacts | By name, phone, email, tag, stage, assignee, country or a custom field. |
+| Create a contact | One at a time, with the phone in international format. |
+| Update a contact | Name, phone, email, country, description, assignment and custom fields. |
+| Move to a stage | It moves or adds the contact to a stage of a board. |
+| Tag | It adds or removes tags that already exist. |
+| Leave a comment | It is signed by you. Customers do not see it. |
+| Create and update tasks | For you or for a teammate, with priority and status. |
+
+## Messages
+
+| You can ask it to | Detail |
+|---|---|
+| List and read conversations | By channel, status, assignee, tag or unread. |
+| Summarize a conversation | It reads the latest messages and answers with a summary. |
+| Draft a reply | It shows it in an editable card. It is sent when you press **Send**. |
+| Prepare a WhatsApp template | It fills in the variables of an approved template. It is sent when you press **Send template**. |
+| Close, reopen, assign or tag | It also marks a conversation as read. |
+| See templates and message campaigns | It lists templates with their Meta status and campaigns with their schedule. |
+
+## Calls
+
+| You can ask it to | Detail |
+|---|---|
+| Find calls | With the call log filters: text, status, type, who attended, agent, tag and dates. |
+| Analyze a call | It reads summary, sentiment, outcome and transcript. |
+| Tag a call | With call tags that already exist. |
+| Call contacts | A voice agent calls up to 25 contacts, one after another. These are real calls and use credits. It always asks for approval. |
+
+## Reports and credits
+
+| You can ask it to | Detail |
+|---|---|
+| Call summaries | By status, success rate, average duration, peak hours, disconnection reasons, by agent and by campaign. |
+| Custom questions | It uses the [Custom reports](/en/reports/custom-reports) engine on calls and conversations, with filters and breakdowns. |
+| Charts and tables | It shows the result as a chart, a table or cards inside the chat. |
+| Credit usage | Balance, days it lasts at the current pace, and spend for a period. |
+| Export | It creates an Excel, CSV, PDF or Markdown file to download. |
+
+## Knowledge base, team and orders
+
+| You can ask it to | Detail |
+|---|---|
+| Knowledge bases | It lists bases and documents, creates a base, adds a text and connects it to an agent. |
+| Team | It lists members and roles, and invites a person by email with the role you choose. It always asks for approval. |
+| Connections | It shows which channels, numbers and integrations are connected, and offers a card to connect the missing ones. |
+| Orders | With the Orders add-on: it lists orders, reads the menu and changes the status of an order. Changing the status always asks for approval. |
+
+## Files, web and documentation
+
+You can attach up to 4 files per message: PDF, images, Excel, CSV, text or audio. Audio is transcribed. You can also dictate with the microphone.
+
+| You can ask it to | Detail |
+|---|---|
+| Read a spreadsheet | It filters, counts and finds rows that are empty, repeated or have invalid phones or emails. |
+| Clean a spreadsheet | It returns an Excel file with the clean rows, the rejected ones with their reason and a summary. |
+| Search the web | Only with **Web search** turned on in the message box menu. |
+| Explain ContactShip | It searches this documentation and links the page it used. |
+| Report a problem | It reports to the ContactShip team an error it found while working. |
+
+After reading a web page, an n8n workflow or a ticket, Contact AI asks for approval for every change in that conversation. That content is written by third parties and could carry hidden instructions.
+
+## Integrations
+
+Contact AI operates Freshdesk and n8n from the chat. For the other integrations it connects the account and sets up the agents that use them. See [Contact AI in each integration](/en/contact-ai/integrations).
+
+## What it does not do yet
+
+- It does not delete contacts, agents, sequences, knowledge bases or conversations.
+- It does not send messages on its own. It drafts the message or the template and you press **Send**.
+- It does not send templates that carry an image, a video or a document. Send those from **Messages**.
+- It does not create or edit call campaigns or message campaigns.
+- It does not create or edit WhatsApp templates.
+- It does not import contacts in bulk, except when enrolling a spreadsheet in a sequence.
+- It does not buy numbers. It shows a card that takes you to the purchase screen.
+- It does not edit the Orders menu.
+- It does not change roles, permissions or plans, and it does not top up the balance.
+- It does not configure queues, the softphone, routing rules or the Agenda.
+- It does not run automatic tests on voice agents.
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can Contact AI do something my role does not allow?">
+    No. It works with your session and your permissions. If you lack a permission, it answers that it cannot do that action.
+  </Accordion>
+  <Accordion title="Can it send a WhatsApp message to a customer without me seeing it?">
+    No. It prepares the message or the template in a card and you send it. Actions that reach customers always ask for your approval: calling contacts, publishing a sequence or switching it to live, enrolling contacts, assigning an agent to a channel and replying to a Freshdesk ticket.
+  </Accordion>
+  <Accordion title="Do changes to a voice agent reach calls right away?">
+    No. They go to the draft. Calls, test calls included, use the published version until you approve publishing.
+  </Accordion>
+  <Accordion title="Can I undo a change I approved?">
+    Contact AI has no undo button. Ask it for the opposite change or fix it on the corresponding screen. A call that was placed or an order that was cancelled cannot be reverted.
+  </Accordion>
+  <Accordion title="Is Contact AI the agent that serves my customers?">
+    No. Contact AI works with your team inside the app. Customers are served by the voice and text agents you set up.
+  </Accordion>
+  <Accordion title="How much does it cost to use?">
+    Each reply uses credits of the organization. The cost depends on the model and the length of the conversation. An admin can set caps in **Settings → Contact AI**.
+  </Accordion>
+</AccordionGroup>
+
+## See also
+
+- [Contact AI in each integration](/en/contact-ai/integrations)
+- [Approvals, models and caps](/en/contact-ai/approvals-models-and-caps)
+- [Roles and permissions](/en/organization/roles-and-permissions)
+- [AI assistant and command palette](/en/get-started/ai-assistant)

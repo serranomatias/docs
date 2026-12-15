@@ -1,0 +1,122 @@
+---
+title: "Contact AI approvals, models and caps"
+description: "When Contact AI asks for approval, which models your team can use, how to set spending caps per organization and per person, and how its memory works."
+sidebarTitle: "Approvals, models and caps"
+tag: "Beta"
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="en" route="Contact AI; Settings → Contact AI" status="beta" />
+
+Contact AI never decides on its own whether a change needs your approval: the platform decides it with fixed rules based on the action. This page explains those rules and the controls an admin has: models, spending caps and access per person.
+
+## When it asks for approval
+
+In the message box you choose the mode under **When it asks for approval**.
+
+| Mode | What it does |
+|---|---|
+| **Automatic** | It does what carries no risk by itself and asks before changing what is already in use or publishing it. It is the default mode. |
+| **Always ask** | It asks for approval before every change. |
+
+In **Automatic** mode, each action falls into one of these groups:
+
+| Group | Actions | Asks for approval |
+|---|---|---|
+| No risk | Create or duplicate an agent, create a sequence, edit the draft of a sequence or of a voice agent, create a contact, tag a contact or a call, leave a comment, create or update a task, create a knowledge base, create a personal test link | No |
+| Changes something in use | Edit a text agent, update a contact, move to a stage, close or assign a conversation, add text to a knowledge base, connect a knowledge base to an agent, connect a tool to a text agent, pause or archive a sequence, switch it back to simulation, remove contacts from a sequence, change the call pace, create an n8n workflow | Yes |
+| Reaches customers or goes live | Publish a voice agent or a sequence, resume a sequence, switch it to live, enroll contacts, call contacts, assign an agent to a channel, change the status of an order, invite a member, change or activate an n8n workflow, update or reply to a Freshdesk ticket or add a note to it | Yes |
+
+Two rules apply in any mode:
+
+- After reading content written by third parties (a web page, an n8n workflow, a ticket), every change in that conversation asks for approval.
+- An action the platform does not recognize is treated as high risk.
+
+## Models
+
+In the message box, **Model** shows the models available to your organization.
+
+| Model | Hint in the app |
+|---|---|
+| Claude Haiku 5.5 | Recommended: fast and low-cost. Hands the writing of an agent to a stronger model. |
+| Claude Sonnet 5.5 | More judgment on every step. Costs several times more per reply. |
+| Claude Opus 5.5 | The most capable, for hard tasks. The most expensive. |
+| GPT-5.5 | OpenAI model. |
+| Gemini 3.5 Flash | Google model, fast. |
+
+An admin chooses which models the team can use in **Settings → Contact AI → Models**:
+
+- Each model has a switch. A model that is off does not appear in the chat and receives no work from another model.
+- **Default model** is the one each person starts with. Whoever already picked another keeps it while it is on.
+- The default cannot be turned off. Choose another default first.
+- The screen shows the price of each model relative to the reference one and its usage this month.
+- The change is saved when you flip the switch and applies to everyone in less than a minute.
+
+If your organization restricted the models, the picker shows **Your organization chose which models can be used.**
+
+## Cost and caps
+
+Each Contact AI reply uses credits from the organization's balance. The cost depends on the model and on how much it had to read and write. The month runs from day 1 to the last day, in UTC.
+
+In **Settings → Contact AI** an admin sees the month's spend, the number of replies and the average per reply, and configures:
+
+| Control | What it does |
+|---|---|
+| **Organization cap** | When it is reached, Contact AI stops answering for everyone. |
+| **Cap per person** | What each person can spend in the month. |
+| A person's own cap | In the **People** table: **Everyone's**, **Their own** or **No cap**. |
+| **Access** | Turns Contact AI on or off for each person. |
+
+The reply that crosses a cap is delivered. The next one waits for the following month or for an admin to raise the cap. Changes apply from the next reply.
+
+## Memory and context
+
+Contact AI remembers how your team works so it does not ask every time. You see and edit it under **Memory**, in the **Context center**.
+
+| Scope | Who sees it |
+|---|---|
+| **Team** | The whole organization. Contact AI uses it with any person. |
+| **Personal** | Only you: your preferences and the way you work. |
+| **Suggested** | Proposals from members to apply to everyone. An admin approves or dismisses them. |
+
+- **Complete with AI** adds context from what already exists in your workspace.
+- **Use memory in answers** turns memory off: Contact AI neither reads nor proposes memories.
+- Customer data, phone numbers, emails and keys are not stored.
+
+## Common problems
+
+| Message | What to do |
+|---|---|
+| Contact AI is not available for your organization yet. | Contact support. |
+| An administrator turned off your access to Contact AI. | Ask an admin to turn it on in **Settings → Contact AI → People**. |
+| Your organization has run out of balance. | Top up credits. Contact AI answers again once there is balance. |
+| Contact AI is paused: the monthly cap was reached | An admin raises the cap, or wait for the following month. |
+| You sent many messages in a row. | Wait a few seconds and send again. |
+| The message and its attachments are too long to read at once. | Send a shorter file or split it into parts. |
+
+## Frequently asked questions
+
+<AccordionGroup>
+  <Accordion title="Can I make Contact AI change nothing without asking me?">
+    Yes. Choose **Always ask** under **When it asks for approval**. Contact AI asks for approval before every change.
+  </Accordion>
+  <Accordion title="Who can change the models and the caps?">
+    The people who manage Contact AI in the organization. Everyone else sees the model picker already filtered and their own cap notices.
+  </Accordion>
+  <Accordion title="What happens to a conversation when the cap is reached?">
+    It is kept as it is. Contact AI answers again the following month, or sooner if an admin raises the cap.
+  </Accordion>
+  <Accordion title="Which model should be the default?">
+    The app recommends Claude Haiku 5.5 for daily use. When the instructions of an agent have to be written, it hands that work to a stronger model, if it is on.
+  </Accordion>
+  <Accordion title="Does deleting a conversation undo the changes?">
+    No. The conversation leaves your history. The changes Contact AI made on the platform stay.
+  </Accordion>
+</AccordionGroup>
+
+## See also
+
+- [What Contact AI can do](/en/contact-ai/what-it-can-do)
+- [Contact AI in each integration](/en/contact-ai/integrations)
+- [Credits and payments](/en/billing/credits-and-payments)
+- [Roles and permissions](/en/organization/roles-and-permissions)

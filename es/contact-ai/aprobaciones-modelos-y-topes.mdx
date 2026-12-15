@@ -1,0 +1,122 @@
+---
+title: "Aprobaciones, modelos y topes de Contact AI"
+description: "Cuándo Contact AI pide aprobación, qué modelos puede usar tu equipo, cómo fijar topes de gasto por organización y por persona, y cómo funciona su memoria."
+sidebarTitle: "Aprobaciones, modelos y topes"
+tag: "Beta"
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="es" route="Contact AI; Ajustes → Contact AI" status="beta" />
+
+Contact AI nunca decide por su cuenta si un cambio necesita tu aprobación: lo decide la plataforma con reglas fijas según la acción. Esta página explica esas reglas y los controles que tiene un administrador: modelos, topes de gasto y acceso por persona.
+
+## Cuándo pide aprobación
+
+En el cuadro de mensaje elegís el modo en **Cuándo te pide aprobación**.
+
+| Modo | Qué hace |
+|---|---|
+| **Automática** | Hace sola lo que no tiene riesgo y pide aprobación para cambiar lo que ya está en uso o publicarlo. Es el modo por defecto. |
+| **Pedir siempre** | Pide aprobación antes de cada cambio. |
+
+En modo **Automática**, cada acción cae en uno de estos grupos:
+
+| Grupo | Acciones | Pide aprobación |
+|---|---|---|
+| Sin riesgo | Crear o duplicar un agente, crear una secuencia, editar el borrador de una secuencia o de un agente de voz, crear un contacto, etiquetar un contacto o una llamada, dejar un comentario, crear o actualizar una tarea, crear una base de conocimiento, crear un enlace de prueba personal | No |
+| Cambia algo en uso | Editar un agente de texto, actualizar un contacto, mover de etapa, cerrar o asignar una conversación, agregar texto a una base de conocimiento, conectar una base de conocimiento a un agente, conectar una herramienta a un agente de texto, pausar o archivar una secuencia, volverla a simulación, sacar contactos de una secuencia, cambiar el ritmo de llamadas, crear un flujo de n8n | Sí |
+| Llega a clientes o queda en vivo | Publicar un agente de voz o una secuencia, reanudar una secuencia, pasarla a en vivo, inscribir contactos, llamar a contactos, asignar un agente a un canal, cambiar el estado de un pedido, invitar a un miembro, cambiar o activar un flujo de n8n, actualizar o responder un ticket de Freshdesk o agregarle una nota | Sí |
+
+Dos reglas valen en cualquier modo:
+
+- Después de leer contenido escrito por terceros (una página web, un flujo de n8n, un ticket), todo cambio de esa conversación pide aprobación.
+- Una acción que la plataforma no reconoce se trata como de riesgo alto.
+
+## Modelos
+
+En el cuadro de mensaje, **Modelo** muestra los modelos disponibles para tu organización.
+
+| Modelo | Indicación de la app |
+|---|---|
+| Claude Haiku 5.5 | Recomendado: rápido y económico. Pasa la redacción de un agente a un modelo más potente. |
+| Claude Sonnet 5.5 | Más criterio en cada paso. Cuesta varias veces más por respuesta. |
+| Claude Opus 5.5 | El más capaz, para tareas difíciles. El más caro. |
+| GPT-5.5 | Modelo de OpenAI. |
+| Gemini 3.5 Flash | Modelo de Google, rápido. |
+
+Un administrador elige qué modelos puede usar el equipo en **Ajustes → Contact AI → Modelos**:
+
+- Cada modelo tiene un interruptor. Un modelo apagado no aparece en el chat ni recibe trabajo de otro modelo.
+- **Modelo predeterminado** es con el que empieza cada persona. Quien ya eligió otro lo conserva mientras esté encendido.
+- El predeterminado no se puede apagar. Elegí otro predeterminado primero.
+- La pantalla muestra el precio de cada modelo en relación con el de referencia y su uso del mes.
+- El cambio se guarda al tocar el interruptor y vale para todos en menos de un minuto.
+
+Si tu organización limitó los modelos, el selector muestra **Tu organización eligió qué modelos se pueden usar.**
+
+## Costo y topes
+
+Cada respuesta de Contact AI consume créditos del saldo de la organización. El costo depende del modelo y de cuánto tuvo que leer y escribir. El mes va del día 1 al último, en hora UTC.
+
+En **Ajustes → Contact AI** un administrador ve el consumo del mes, la cantidad de respuestas y el promedio por respuesta, y configura:
+
+| Control | Qué hace |
+|---|---|
+| **Tope de la organización** | Cuando se alcanza, Contact AI deja de responder para todos. |
+| **Tope por persona** | Lo que cada persona puede gastar en el mes. |
+| Tope propio de una persona | En la tabla **Personas**: **El de todos**, **Propio** o **Sin tope**. |
+| **Acceso** | Activa o desactiva Contact AI para cada persona. |
+
+La respuesta que cruza un tope se entrega. La siguiente espera al mes próximo o a que un administrador suba el tope. Los cambios valen desde la próxima respuesta.
+
+## Memoria y contexto
+
+Contact AI recuerda cómo trabaja tu equipo para no preguntarlo cada vez. Lo ves y lo editás en **Memoria**, dentro del **Centro de contexto**.
+
+| Alcance | Quién lo ve |
+|---|---|
+| **Del equipo** | Toda la organización. Contact AI lo usa con cualquier persona. |
+| **Personal** | Solo vos: tus preferencias y tu forma de trabajar. |
+| **Sugeridos** | Propuestas de miembros para que valgan para todos. Un administrador las aprueba o las descarta. |
+
+- **Completar con IA** agrega contexto a partir de lo que ya hay en tu espacio de trabajo.
+- **Usar memoria en las respuestas** apaga la memoria: Contact AI no lee ni propone recuerdos.
+- No se guardan datos de clientes, teléfonos, correos ni claves.
+
+## Problemas frecuentes
+
+| Mensaje | Qué hacer |
+|---|---|
+| Contact AI todavía no está disponible para tu organización. | Consultá a soporte. |
+| Un administrador desactivó tu acceso a Contact AI. | Pedile a un administrador que lo active en **Ajustes → Contact AI → Personas**. |
+| Tu organización se quedó sin saldo. | Recargá créditos. Contact AI vuelve a responder con saldo. |
+| Contact AI está en pausa: se alcanzó el tope del mes | Un administrador sube el tope, o esperá al mes próximo. |
+| Enviaste muchos mensajes seguidos. | Esperá unos segundos y volvé a enviar. |
+| El mensaje con sus adjuntos es demasiado largo para leerlo de una vez. | Enviá un archivo más corto o dividilo en partes. |
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="¿Puedo hacer que Contact AI no cambie nada sin preguntarme?">
+    Sí. Elegí **Pedir siempre** en **Cuándo te pide aprobación**. Contact AI pide aprobación antes de cada cambio.
+  </Accordion>
+  <Accordion title="¿Quién puede cambiar los modelos y los topes?">
+    Las personas que administran Contact AI en la organización. El resto ve el selector de modelos ya filtrado y sus propios avisos de tope.
+  </Accordion>
+  <Accordion title="¿Qué pasa con una conversación cuando se alcanza el tope?">
+    Queda guardada tal como está. Contact AI vuelve a responder el mes próximo, o antes si un administrador sube el tope.
+  </Accordion>
+  <Accordion title="¿Qué modelo conviene dejar como predeterminado?">
+    La app recomienda Claude Haiku 5.5 para el uso diario. Cuando hay que escribir las instrucciones de un agente, pasa ese trabajo a un modelo más potente, si está encendido.
+  </Accordion>
+  <Accordion title="¿Eliminar una conversación deshace los cambios?">
+    No. La conversación sale de tu historial. Los cambios que Contact AI hizo en la plataforma se mantienen.
+  </Accordion>
+</AccordionGroup>
+
+## Ver también
+
+- [Qué puede hacer Contact AI](/es/contact-ai/que-puede-hacer)
+- [Contact AI en cada integración](/es/contact-ai/integraciones)
+- [Créditos y pagos](/es/facturacion/creditos-y-pagos)
+- [Roles y permisos](/es/organizacion/roles-y-permisos)

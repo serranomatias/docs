@@ -1,0 +1,180 @@
+---
+title: "Qué puede hacer Contact AI"
+description: "Mapa completo de Contact AI: qué consulta, qué cambia, qué te pide aprobar y qué no hace en agentes, secuencias, contactos, mensajes, llamadas y reportes."
+sidebarTitle: "Qué puede hacer"
+tag: "Beta"
+---
+import { Availability } from '/snippets/availability.mdx';
+
+<Availability lang="es" route="Contact AI" status="beta" />
+
+Contact AI es el asistente de ContactShip con forma de chat. Le escribís lo que necesitás y trabaja sobre tu organización: consulta datos, arma agentes y secuencias, y prepara cambios. Esta página lista lo que hace hoy, área por área, y lo que todavía no hace.
+
+Contact AI actúa con tu sesión y tu rol. Si tu rol no puede ver o cambiar algo en la app, Contact AI tampoco puede.
+
+## Cómo trabaja
+
+| Qué hace | Cómo lo ves |
+|---|---|
+| Consulta | Lee datos de tu organización y responde con el resultado. No pide aprobación. |
+| Cambia | Muestra una tarjeta **Contact AI quiere hacer un cambio** con cada dato. Aprobás con **Aprobar y ejecutar**, cancelás con **Cancelar cambio** o pedís ajustes con **Pedir cambios**. |
+| Prepara para que envíes vos | Redacta un mensaje o completa una plantilla en una tarjeta. Solo sale cuando presionás **Enviar**. |
+| Muestra | Abre un contacto, una llamada, un agente o una secuencia en el panel lateral, sin salir del chat. |
+
+Qué cambios hace sin preguntar depende del modo de aprobación. Los detalles están en [Aprobaciones, modelos y topes](/es/contact-ai/aprobaciones-modelos-y-topes).
+
+## Agentes de voz
+
+| Podés pedirle | Detalle |
+|---|---|
+| Crear un agente | Escribe las instrucciones, el saludo y el idioma, y lo deja listo para probar. |
+| Duplicar un agente | Copia instrucciones, voz y herramientas, y reemplaza los nombres que le indiques. |
+| Corregir o reescribir instrucciones | Los cambios van al borrador. Las llamadas siguen usando la versión publicada. |
+| Elegir la voz | Muestra una tarjeta con voces para escuchar y elegir. |
+| Configurar la transferencia | Define el número y cuándo transferir. |
+| Definir los datos de post llamada | Agrega o cambia los datos que el agente extrae de cada llamada. |
+| Conectar herramientas y bases de conocimiento | Conecta las que no necesitan configuración adicional. Para el resto abre la pantalla del agente. |
+| Publicar | Publica el borrador. Siempre pide aprobación. |
+| Probar | Muestra una tarjeta para llamar desde el navegador o a un teléfono, y después lee la transcripción. |
+
+## Agentes de texto
+
+| Podés pedirle | Detalle |
+|---|---|
+| Crear o duplicar un agente | Con instrucciones completas, modelo y zona horaria. |
+| Corregir instrucciones | Propone el cambio como fragmentos: ves qué se agrega y qué se quita antes de aprobar. |
+| Conectar herramientas | Buscar en el conocimiento, dejar una nota, derivar a una persona o a varias por turnos. |
+| Asignar el agente a un canal | Desde ese momento responde a clientes reales en ese canal. Siempre pide aprobación. |
+| Probar con casos automáticos | Planifica casos, corre conversaciones de prueba y devuelve un informe con lo que falló y por qué. Ningún cliente ve esas conversaciones y las herramientas no actúan. |
+| Medir un cambio antes de publicarlo | Compara las instrucciones nuevas con las publicadas sobre los mismos casos. |
+| Crear un enlace de prueba | Abre una pantalla igual a WhatsApp para probar el agente sin conectar un número. Cada respuesta consume créditos. |
+
+Las pruebas automáticas existen solo para agentes de texto. Un agente de voz se prueba con una llamada.
+
+## Secuencias
+
+| Podés pedirle | Detalle |
+|---|---|
+| Crear una secuencia y armar su flujo | Pasos de llamada, mensajes, esperas, decisiones, horario, objetivos y salidas. |
+| Editar una secuencia | Los cambios van al borrador. Los contactos inscritos siguen con la versión publicada. |
+| Publicar | Siempre pide aprobación. |
+| Pausar, reanudar o archivar | Pide aprobación. |
+| Pasar de simulación a en vivo | En simulación no se llama ni se escribe a nadie. En vivo se contacta a clientes reales y se consumen créditos. |
+| Revisar quién entraría | Cuenta cuántos contactos de un tablero, una etapa o una lista entrarían, y por qué queda afuera el resto. |
+| Inscribir contactos | Por lista, por tablero o por etapa. También desde una planilla adjunta: limpia los teléfonos y crea los contactos nuevos. |
+| Sacar contactos | Deja de correr la secuencia para esos contactos. |
+| Ajustar el ritmo de llamadas | De 1 a 10 llamadas a la vez, para todas las secuencias de la organización. |
+| Ver resultados | Lanzamientos, estado de cada contacto y el paso a paso de un contacto en particular. |
+
+## Contactos y tableros
+
+| Podés pedirle | Detalle |
+|---|---|
+| Buscar y contar contactos | Por nombre, teléfono, correo, etiqueta, etapa, persona asignada, país o un campo propio. |
+| Crear un contacto | Uno por vez, con teléfono en formato internacional. |
+| Actualizar un contacto | Nombre, teléfono, correo, país, descripción, asignación y campos propios. |
+| Mover de etapa | Mueve o agrega el contacto a una etapa de un tablero. |
+| Etiquetar | Agrega o quita etiquetas que ya existen. |
+| Dejar un comentario | Queda firmado por vos. Los clientes no lo ven. |
+| Crear y actualizar tareas | Para vos o para alguien del equipo, con prioridad y estado. |
+
+## Mensajes
+
+| Podés pedirle | Detalle |
+|---|---|
+| Listar y leer conversaciones | Por canal, estado, persona asignada, etiqueta o sin leer. |
+| Resumir una conversación | Lee los últimos mensajes y responde con un resumen. |
+| Redactar una respuesta | La muestra en una tarjeta editable. Se envía cuando presionás **Enviar**. |
+| Preparar una plantilla de WhatsApp | Completa las variables de una plantilla aprobada. Se envía cuando presionás **Enviar plantilla**. |
+| Cerrar, reabrir, asignar o etiquetar | También marca una conversación como leída. |
+| Ver plantillas y campañas de mensajes | Lista plantillas con su estado en Meta y campañas con su programación. |
+
+## Llamadas
+
+| Podés pedirle | Detalle |
+|---|---|
+| Buscar llamadas | Con los filtros del registro: texto, estado, tipo, quién atendió, agente, etiqueta y fechas. |
+| Analizar una llamada | Lee resumen, sentimiento, resultado y transcripción. |
+| Etiquetar una llamada | Con etiquetas de llamada que ya existen. |
+| Llamar a contactos | Un agente de voz llama a hasta 25 contactos, uno después del otro. Son llamadas reales y consumen créditos. Siempre pide aprobación. |
+
+## Reportes y créditos
+
+| Podés pedirle | Detalle |
+|---|---|
+| Resúmenes de llamadas | Por estado, tasa de éxito, duración promedio, horarios pico, motivos de corte, por agente y por campaña. |
+| Preguntas a medida | Usa el motor de [Reportes a medida](/es/reportes/a-medida) sobre llamadas y conversaciones, con filtros y cortes. |
+| Gráficos y tablas | Muestra el resultado como gráfico, tabla o tarjetas dentro del chat. |
+| Consumo de créditos | Saldo, días que dura al ritmo actual, y gasto de un período. |
+| Exportar | Crea un archivo Excel, CSV, PDF o Markdown para descargar. |
+
+## Base de conocimiento, equipo y pedidos
+
+| Podés pedirle | Detalle |
+|---|---|
+| Bases de conocimiento | Lista bases y documentos, crea una base, agrega un texto y la conecta a un agente. |
+| Equipo | Lista miembros y roles, e invita a una persona por correo con el rol que elijas. Siempre pide aprobación. |
+| Conexiones | Muestra qué canales, números e integraciones están conectados, y ofrece una tarjeta para conectar los que faltan. |
+| Pedidos | Con el add-on de Pedidos: lista pedidos, lee el menú y cambia el estado de un pedido. Cambiar el estado siempre pide aprobación. |
+
+## Archivos, web y documentación
+
+Podés adjuntar hasta 4 archivos por mensaje: PDF, imágenes, Excel, CSV, texto o audio. El audio se transcribe. También podés dictar con el micrófono.
+
+| Podés pedirle | Detalle |
+|---|---|
+| Leer una planilla | Filtra, cuenta y encuentra filas vacías, repetidas o con teléfonos o correos inválidos. |
+| Limpiar una planilla | Devuelve un Excel con las filas limpias, las rechazadas con su motivo y un resumen. |
+| Buscar en la web | Solo con **Búsqueda web** activada en el menú del cuadro de mensaje. |
+| Explicar ContactShip | Busca en esta documentación y enlaza la página que usó. |
+| Avisar un problema | Reporta al equipo de ContactShip un error que encontró mientras trabajaba. |
+
+Después de leer una página web, un flujo de n8n o un ticket, Contact AI pide aprobación para todo cambio de esa conversación. Ese contenido lo escriben terceros y podría traer instrucciones ocultas.
+
+## Integraciones
+
+Contact AI opera Freshdesk y n8n desde el chat. En el resto de las integraciones conecta la cuenta y configura los agentes que las usan. El detalle está en [Contact AI en cada integración](/es/contact-ai/integraciones).
+
+## Qué no hace todavía
+
+- No elimina contactos, agentes, secuencias, bases de conocimiento ni conversaciones.
+- No envía mensajes por su cuenta. Redacta el mensaje o la plantilla y vos presionás **Enviar**.
+- No envía plantillas que llevan imagen, video o documento. Se envían desde **Mensajes**.
+- No crea ni edita campañas de llamadas ni campañas de mensajes.
+- No crea ni edita plantillas de WhatsApp.
+- No importa contactos en lote, salvo al inscribir una planilla en una secuencia.
+- No compra números. Muestra una tarjeta que lleva a la pantalla de compra.
+- No edita el menú de Pedidos.
+- No cambia roles, permisos, planes ni recarga saldo.
+- No configura colas, softphone, reglas de enrutamiento ni la Agenda.
+- No ejecuta pruebas automáticas sobre agentes de voz.
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="¿Contact AI puede hacer algo que mi rol no permite?">
+    No. Trabaja con tu sesión y tus permisos. Si te falta un permiso, responde que no puede hacer esa acción.
+  </Accordion>
+  <Accordion title="¿Puede enviarle un WhatsApp a un cliente sin que yo lo vea?">
+    No. Prepara el mensaje o la plantilla en una tarjeta y lo enviás vos. Las acciones que llegan a clientes siempre piden tu aprobación: llamar a contactos, publicar o poner en vivo una secuencia, inscribir contactos, asignar un agente a un canal y responder un ticket de Freshdesk.
+  </Accordion>
+  <Accordion title="¿Los cambios a un agente de voz salen en las llamadas de inmediato?">
+    No. Van al borrador. Las llamadas, incluidas las de prueba, usan la versión publicada hasta que apruebes publicar.
+  </Accordion>
+  <Accordion title="¿Puedo deshacer un cambio que aprobé?">
+    Contact AI no tiene un botón de deshacer. Pedile el cambio inverso o corregilo en la pantalla correspondiente. Una llamada hecha o un pedido cancelado no se pueden revertir.
+  </Accordion>
+  <Accordion title="¿Contact AI es el agente que atiende a mis clientes?">
+    No. Contact AI trabaja con tu equipo dentro de la app. A los clientes los atienden los agentes de voz y de texto que configures.
+  </Accordion>
+  <Accordion title="¿Cuánto cuesta usarlo?">
+    Cada respuesta consume créditos de la organización. El costo depende del modelo y del largo de la conversación. Un administrador puede fijar topes en **Ajustes → Contact AI**.
+  </Accordion>
+</AccordionGroup>
+
+## Ver también
+
+- [Contact AI en cada integración](/es/contact-ai/integraciones)
+- [Aprobaciones, modelos y topes](/es/contact-ai/aprobaciones-modelos-y-topes)
+- [Roles y permisos](/es/organizacion/roles-y-permisos)
+- [Asistente IA y paleta de comandos](/es/comenzar/asistente-ia)

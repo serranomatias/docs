@@ -55,6 +55,15 @@
                 ]
               },
               {
+                "group": "Contact AI",
+                "icon": "message-bot",
+                "pages": [
+                  "es/contact-ai/que-puede-hacer",
+                  "es/contact-ai/integraciones",
+                  "es/contact-ai/aprobaciones-modelos-y-topes"
+                ]
+              },
+              {
                 "group": "Agentes de voz",
                 "icon": "phone",
                 "pages": [
@@ -422,6 +431,15 @@
                   "en/get-started/glossary",
                   "en/get-started/support",
                   "en/get-started/faq"
+                ]
+              },
+              {
+                "group": "Contact AI",
+                "icon": "message-bot",
+                "pages": [
+                  "en/contact-ai/what-it-can-do",
+                  "en/contact-ai/integrations",
+                  "en/contact-ai/approvals-models-and-caps"
                 ]
               },
               {
