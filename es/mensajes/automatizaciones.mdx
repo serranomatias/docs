@@ -1,6 +1,6 @@
 ---
 title: 'Automatizaciones del inbox'
-description: 'Reglas de automatización (Automation Rules) del inbox: disparadores propios y de HubSpot, condiciones y operadores, alcance por canal, las acciones agrupadas (Freshdesk, HubSpot, IA, conversación, organizar, personas, llamadas, espera, webhook, Google Sheets), variables de plantilla, presets, historial de ejecuciones con replay y métricas.'
+description: 'Reglas de automatización (Automation Rules) del inbox: disparadores propios, de la agenda y de HubSpot, condiciones y operadores, alcance por canal, las acciones agrupadas (Freshdesk, HubSpot, IA, conversación, organizar, personas, llamadas, espera, webhook, Google Sheets), variables de plantilla, presets, historial de ejecuciones con replay y métricas.'
 tag: 'Nuevo'
 ---
 import { Availability } from '/snippets/availability.mdx';
@@ -59,6 +59,8 @@ La barra **Rule Preview** de la derecha resume la regla y, arriba del editor, un
 | Contact | **Contact Created** | `contact.created` | Al crearse un contacto. |
 | Contact | **Contact Updated** | `contact.updated` | Al cambiar un dato del contacto. |
 | Board | **Card Moved** | `card.moved` | Al mover una tarjeta de columna. |
+| Agenda | **Appointment Booked** | `booking.created` | Al agendarse una cita, desde la [agenda](/es/contactos/agenda) o por un agente de IA. |
+| Agenda | **Appointment Completed** | `booking.completed` | Al marcar una cita como completada. |
 | HubSpot | **HubSpot: Contact Created** | `hubspot.contact.created` | Al crearse un contacto en HubSpot. |
 | HubSpot | **HubSpot: Contact Updated** | `hubspot.contact.updated` | Al cambiar una propiedad del contacto en HubSpot. |
 | HubSpot | **HubSpot: Contact Deleted** | `hubspot.contact.deleted` | Al borrarse un contacto en HubSpot. |
@@ -68,6 +70,8 @@ La barra **Rule Preview** de la derecha resume la regla y, arriba del editor, un
 | Time | **Schedule** | `schedule` | Por horario. El editor no tiene todavía un campo para configurar la frecuencia. |
 
 Cuando la cierra el agente de IA, el evento llega con `source: ai_follow_up`. Sirve para distinguir los cierres automáticos de los manuales, por ejemplo en un webhook o en n8n. Una regla de **Conversation Closed** que manda una encuesta de satisfacción, como un Flow de WhatsApp, también corre en las conversaciones que atendió y cerró la IA.
+
+Los disparadores de **Agenda** no tienen selector de canal. Sirven, por ejemplo, para que el tablero acompañe a la agenda: con **Move to Stage**, la tarjeta del contacto pasa a una columna como «Cita agendada» cuando se reserva y a «Atendida» cuando se completa. Con estos dos disparadores, **Move to Stage** solo mueve la tarjeta hacia adelante, según el orden de las columnas, y nunca crea una. Si el contacto no tiene tarjeta en ese tablero, si la cita no tiene contacto o si la tarjeta ya está más adelante, el paso queda como **Skipped** en **Run History**, con el motivo.
 
 ## Alcance por canal
 
@@ -84,6 +88,9 @@ Cada condición tiene un campo, un operador y un valor. Varias condiciones se co
 | `contact.tags` | Etiquetas del contacto. |
 | `thread.duration` | Duración de la conversación. |
 | `channel` | Canal de la conversación. |
+| `booking.service` | Servicio de la cita, por ejemplo «Consulta». Solo con los disparadores de **Agenda**. |
+| `booking.channel` | Por dónde se agendó la cita, por ejemplo `web` o `whatsapp`. Solo con los disparadores de **Agenda**. |
+| `booking.actor_type` | Quién la agendó, por ejemplo `user` (una persona del equipo) o `ai_agent` (un agente de IA). Solo con los disparadores de **Agenda**. |
 
 Operadores: **is**, **is not**, **greater than**, **less than** y **contains**. Al guardar, el editor conserva el campo y el valor de cada condición; al reabrir la regla, el operador vuelve a **is**.
 
@@ -141,7 +148,7 @@ Las automatizaciones que crea la pestaña de **Sincronización** ya cubren los c
 | **Add Tag to Conversation** | `tag.add_thread` | **Tags to add**: una o más etiquetas de conversación. Si la etiqueta no existe, se crea. |
 | **Add Tag to Contact** | `tag.add_contact` | **Tags to add**: una o más etiquetas de contacto. Podés crear una nueva desde el mismo selector. |
 | **Add to Board** | `board.add` | **Board** e **Initial stage (optional)**; sin etapa, entra en la primera. Si el contacto ya está en el tablero, no hace nada. |
-| **Move to Stage** | `board.move_stage` | **Board** y **Stage**. |
+| **Move to Stage** | `board.move_stage` | **Board** y **Stage**. Con los disparadores de **Agenda**, solo mueve hacia adelante y no crea tarjetas (ver [Disparadores](#disparadores)). |
 | **Remove from Board** | `board.remove` | **Board**. Quita la tarjeta del contacto. |
 
 ### People
@@ -186,10 +193,11 @@ Los campos de texto de las acciones aceptan variables entre llaves dobles. El pa
 |---|---|
 | Conversation | `{{thread.id}}`, `{{thread.channel}}`, `{{thread.message_count}}`, `{{thread.duration}}`, `{{thread.is_spam}}` |
 | Contact | `{{contact.full_name}}`, `{{contact.phone_number}}`, `{{contact.email}}`, `{{contact.tags}}` |
+| Appointment | `{{booking.service}}`, `{{booking.starts_at}}`, `{{booking.ends_at}}`, `{{booking.status}}`, `{{booking.channel}}`, `{{booking.id}}`. Solo con los disparadores de **Agenda**. |
 | AI | `{{ai.summary}}`, `{{ai.sentiment}}`, `{{ai.status}}` y cualquier `{{ai.nombre}}` que definas en **AI Conversation Analysis** |
 | System | `{{system.now}}`, `{{system.rule_id}}` |
 
-Las notas de Freshdesk suman `{{freshdesk.ticket_id}}` y `{{freshdesk.ticket_url}}`; el cuerpo del webhook admite `{{trigger.event}}`. Una variable `ai.*` solo tiene valor si antes corrió **AI Conversation Analysis** en la misma regla.
+Las notas de Freshdesk suman `{{freshdesk.ticket_id}}` y `{{freshdesk.ticket_url}}`; el cuerpo del webhook admite `{{trigger.event}}`. Una variable `ai.*` solo tiene valor si antes corrió **AI Conversation Analysis** en la misma regla. `{{booking.starts_at}}` y `{{booking.ends_at}}` vienen en formato ISO y en UTC, por ejemplo `2026-03-10T14:00:00+00:00`.
 
 ## Presets
 
@@ -260,6 +268,7 @@ Para esperar entre dos acciones de la misma regla usá **Wait / Delay**, que adm
 
 - La pestaña **Templates** está deshabilitada.
 - El disparador **Schedule** no tiene campo para configurar la frecuencia.
+- La agenda dispara reglas al agendar y al completar una cita. Cancelarla, reprogramarla o marcarla como no asistió no dispara ninguna.
 - Las condiciones solo se combinan con **AND**; no hay **OR** ni grupos.
 - Los operadores **is not**, **greater than**, **less than** y **contains** no se conservan al guardar: la condición vuelve a **is**.
 - No hay acciones para Cal.com, Make ni n8n. Para esos servicios usá **Send Webhook**.
