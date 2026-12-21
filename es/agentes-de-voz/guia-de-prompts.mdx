@@ -19,7 +19,7 @@ De ahí salen tres reglas:
 - Todo lo que el agente genera se convierte en voz. Escribí para el oído: nada de símbolos, siglas sin explicar, listas con viñetas ni signos de exclamación de apertura, que meten una pausa.
 - El agente no recuerda llamadas anteriores por sí solo. Si necesita historial, encendé **Historial de llamadas** en Contexto de entrada.
 
-Las instrucciones admiten hasta 28.000 caracteres. Podés escribirlas en español o inglés; configurá los idiomas en General y probá cómo responde el agente.
+Las instrucciones admiten hasta 40.000 caracteres. Podés escribirlas en español o inglés; configurá los idiomas en General y probá cómo responde el agente.
 
 ## Esqueleto recomendado
 
@@ -109,7 +109,7 @@ Ver [Versiones, publicación y pruebas](/es/agentes-de-voz/versiones-y-pruebas).
 |---|---|---|
 | Varias preguntas en un turno | La persona responde una y el agente pierde las otras. | Una pregunta por paso y "espera la respuesta" antes del siguiente. |
 | Instrucciones contradictorias | "Sé breve" al principio y "explica en detalle" al final: el comportamiento puede ser inconsistente. | Una sola regla por tema; borrá la versión vieja al cambiar de idea. |
-| Precios y horarios sueltos en la prosa | Cambian y nadie los encuentra en 28.000 caracteres. | Sección editable **Horarios y servicios**. |
+| Precios y horarios sueltos en la prosa | Cambian y nadie los encuentra en 40.000 caracteres. | Sección editable **Horarios y servicios**. |
 | Datos inventados | El agente ofrece un horario o un precio que no existe. | "Los horarios salen solo de `consultar_disponibilidad`. Si la herramienta no devuelve nada, no ofrezcas ninguno." |
 | Variable vacía leída en voz alta | El agente dice "hola, contact name". | Indicá qué hacer si la variable llega vacía y nunca leer texto entre llaves. |
 | Herramienta repetida | Agenda dos turnos porque la persona confirmó dos veces. | "Llama a `agendar_turno` una sola vez por pedido. Si ya respondió con éxito, no la vuelvas a llamar." |
@@ -182,7 +182,7 @@ Para adaptarlo: cambiá el rol y la sección editable, conectá tus herramientas
     Podés usar cualquiera de los dos; verificá el resultado con llamadas representativas. El agente habla en los idiomas configurados en General, no en el idioma del prompt.
   </Accordion>
   <Accordion title="¿Cuánto puede medir el prompt?">
-    Hasta 28.000 caracteres, con contador en el editor. Antes de llegar al límite, mové a la base de conocimiento lo que sea documento y dejá en el prompt solo lo que el agente necesita en todo momento.
+    Hasta 40.000 caracteres, con contador en el editor. Antes de llegar al límite, mové a la base de conocimiento lo que sea documento y dejá en el prompt solo lo que el agente necesita en todo momento.
   </Accordion>
   <Accordion title="¿Cómo evito que el agente invente datos?">
     Tres capas: en **Límites** decí qué no sabe y qué responde fuera de tema; en **Herramientas** aclará que los datos salen solo de las herramientas; y activá **No salirse del tema** en el Manual del agente. Para negocios con varias tareas, agentes especializados con triage se equivocan menos que un mega-agente.

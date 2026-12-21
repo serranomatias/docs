@@ -1,6 +1,6 @@
 ---
 title: 'Instrucciones'
-description: 'La pestaña Instrucciones del agente de voz: objetivo de la conversación de hasta 2.900 caracteres, prompt de hasta 28.000 caracteres, Generar con IA, los tres modos de apertura, el editor markdown con menciones @ a herramientas y secciones editables, y las variables de contexto.'
+description: 'La pestaña Instrucciones del agente de voz: objetivo de la conversación de hasta 2.900 caracteres, prompt de hasta 40.000 caracteres, Generar con IA, los tres modos de apertura, el editor markdown con menciones @ a herramientas y secciones editables, y las variables de contexto.'
 ---
 import { Availability } from '/snippets/availability.mdx';
 
@@ -15,7 +15,7 @@ La pestaña **Instrucciones** contiene el prompt: las instrucciones completas qu
 | Campo | Qué hace | Valores | Por defecto |
 |---|---|---|---|
 | **Objetivo de la conversación** | "Una línea sobre qué es una llamada exitosa." Es la base de **Generar con IA** y aparece en la lista como **Propósito de conversación**. | Texto, hasta 2.900 caracteres | vacío, o el de la plantilla |
-| **Prompt** | "Las instrucciones completas que sigue el agente durante la llamada." | Markdown, hasta 28.000 caracteres. El contador muestra el máximo vigente para tu organización. | vacío, o el de la plantilla |
+| **Prompt** | "Las instrucciones completas que sigue el agente durante la llamada." | Markdown, hasta 40.000 caracteres. El contador muestra el máximo vigente para tu organización. | vacío, o el de la plantilla |
 | **Cómo empieza la llamada** | "Quién habla primero y si el saludo es fijo." | Esperar a quien llama (user_initiates), El agente saluda con sus palabras (ai_dynamic), El agente lee un saludo fijo (ai_defined) | El agente saluda con sus palabras |
 | **Frase de apertura** | El saludo exacto que lee el agente. Solo aparece con **El agente lee un saludo fijo**. | Texto | vacío |
 
@@ -167,7 +167,7 @@ Si no sabes algo, di que lo vas a consultar y ofrece una devolución de llamada.
     No. Quedan en el borrador, que se guarda solo mientras escribís. Las llamadas siguen usando la versión publicada hasta que hagas clic en **Publicar**.
   </Accordion>
   <Accordion title="¿Puedo pegar un prompt escrito en otra herramienta?">
-    Sí. El editor acepta markdown y texto plano, hasta 28.000 caracteres. Las secciones editables y las menciones son opcionales: podés agregarlas después con **Convertir en sección** y `@`.
+    Sí. El editor acepta markdown y texto plano, hasta 40.000 caracteres. Las secciones editables y las menciones son opcionales: podés agregarlas después con **Convertir en sección** y `@`.
   </Accordion>
   <Accordion title="¿Qué pasa si uso una propiedad como variable y el contacto no la tiene?">
     La variable llega vacía. Indicale al agente qué hacer en ese caso, por ejemplo "si no hay número de pedido, pedilo".
